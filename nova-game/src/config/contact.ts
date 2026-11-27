@@ -1,0 +1,36 @@
+import type { CartItemClient } from "@/types";
+import { formatVnd } from "@/lib/format";
+
+export const CONTACT_3K = {
+  zaloPhone: "0914345789",
+  zaloUrl: "https://zalo.me/0914345789",
+  facebookUrl: "https://www.facebook.com/athoang.663155/",
+  facebookPageUrl: "https://www.facebook.com/profile.php?id=61579360471944",
+  discordUrl: "https://discord.gg/q6vT3jFNKu",
+  tiktokUid: "3k_Neh",
+  tiktokUrl: "https://www.tiktok.com/@3k_neh",
+  youtubeUrl: "https://www.youtube.com/@3Kneh",
+} as const;
+
+export function formatCartOrderText(
+  items: CartItemClient[],
+  totalVnd: number,
+  lang: "vi" | "en" = "vi"
+): string {
+  const header =
+    lang === "en"
+      ? "Hi 3K, I would like to top up the following packs:"
+      : "Xin chào 3K, mình muốn nạp các gói sau:";
+  const totalLabel = lang === "en" ? "Total" : "Tổng cộng";
+  const lines = [
+    header,
+    ...items.map(
+      (item) =>
+        `• ${item.gameName} — ${item.productName} x${item.quantity}: ${formatVnd(
+          item.unitPriceVnd * item.quantity
+        )}`
+    ),
+    `${totalLabel}: ${formatVnd(totalVnd)}`,
+  ];
+  return lines.join("\n");
+}

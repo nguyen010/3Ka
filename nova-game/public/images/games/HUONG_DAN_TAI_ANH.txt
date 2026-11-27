@@ -1,0 +1,16 @@
+﻿=== HƯỚNG DẪN TẢI ẢNH VÀO TỪNG THƯ MỤC GAME (3K GAME) ===
+
+Mỗi tựa game có 1 thư mục riêng ngay tại đây:
+  nova-game/public/images/games/<ten-game>/
+
+1. ĐỔI ICON GAME:
+   - Chỉ cần thả ảnh icon (.png, .jpg, .jpeg hoặc .webp) vào đúng thư mục của game đó.
+   - Đặt tên là icon.png hoặc icon.jpg (hoặc thả thẳng 1 ảnh bất kỳ không bắt đầu bằng chữ "banner", web sẽ TỰ ĐỘNG nhận ngay mà không cần sửa code!).
+
+2. ĐỔI BANNER GAME (ảnh bìa trang chi tiết):
+   - Thả ảnh tên banner.png / banner.jpg / banner.webp vào đúng thư mục của game đó.
+
+3. ẢNH GÓI NẠP:
+   - Thả vào thư mục con packs/ bên trong từng game nếu muốn dùng cho từng gói nạp.
+
+Sau khi thả ảnh vào, chỉ cần F5 tải lại trình duyệt là thấy ảnh mới ngay!

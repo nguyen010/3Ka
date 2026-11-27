@@ -1,0 +1,209 @@
+import fs from "fs";
+import path from "path";
+import crypto from "crypto";
+import { createInitialSeedData } from "@/config/seed-data";
+import {
+  resolveGameAssets,
+  resolveGameProducts,
+} from "@/lib/database/game-assets";
+import type {
+  AuditLog,
+  DatabaseState,
+  Game,
+  GameWithDetails,
+  Order,
+  OrderStatus,
+  UserPublic,
+  UserRecord,
+} from "@/types";
+
+const DATA_DIR = path.join(process.cwd(), ".data");
+const DB_FILE = path.join(DATA_DIR, "3k-game-db.json");
+
+let cachedDb: DatabaseState | null = null;
+
+function ensureDataDir() {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+}
+
+export function getDb(): DatabaseState {
+  if (cachedDb) return cachedDb;
+  ensureDataDir();
+  if (fs.existsSync(DB_FILE)) {
+    try {
+      const raw = fs.readFileSync(DB_FILE, "utf8");
+      cachedDb = JSON.parse(raw) as DatabaseState;
+      return cachedDb;
+    } catch {
+      // Fallback to fresh seed if file is corrupted
+    }
+  }
+  const initial = createInitialSeedData();
+  saveDb(initial);
+  return initial;
+}
+
+export function saveDb(state: DatabaseState): void {
+  ensureDataDir();
+  cachedDb = state;
+  const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(state, null, 2), "utf8");
+  fs.renameSync(tmpFile, DB_FILE);
+}
+
+export function toPublicUser(user: UserRecord): UserPublic {
+  return {
+    id: user.id,
+    email: user.email,
+    username: user.username,
+    fullName: user.fullName,
+    avatarUrl: user.avatarUrl,
+    phone: user.phone,
+    walletBalance: user.walletBalance,
+    role: user.role,
+    createdAt: user.createdAt,
+  };
+}
+
+export function generateId(prefix: string): string {
+  return `${prefix}_${crypto.randomBytes(6).toString("hex")}`;
+}
+
+export function generateOrderCode(): string {
+  const d = new Date();
+  const datePart = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(
+    d.getDate()
+  ).padStart(2, "0")}`;
+  const rand = crypto.randomInt(1000, 9999);
+  return `3KGAME-${datePart}-${rand}`;
+}
+
+export function recordAuditLog(
+  db: DatabaseState,
+  entry: Omit<AuditLog, "id" | "createdAt">
+) {
+  db.auditLogs.unshift({
+    ...entry,
+    id: generateId("aud"),
+    createdAt: new Date().toISOString(),
+  });
+  if (db.auditLogs.length > 250) {
+    db.auditLogs = db.auditLogs.slice(0, 250);
+  }
+}
+
+export function getResolvedGames(db: DatabaseState): Game[] {
+  return db.games.map(resolveGameAssets);
+}
+
+export function getGameWithDetailsBySlug(slug: string): GameWithDetails | null {
+  const db = getDb();
+  const rawGame = db.games.find((g) => g.slug === slug && g.isActive);
+  if (!rawGame) return null;
+  const game = resolveGameAssets(rawGame);
+  const productCategories = db.productCategories
+    .filter((pc) => pc.gameId === game.id)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const rawProducts = db.products
+    .filter((p) => p.gameId === game.id)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const products = resolveGameProducts(game, rawProducts);
+  return { ...game, productCategories, products };
+}
+
+export function calculateCouponDiscount(
+  db: DatabaseState,
+  code: string | undefined,
+  subtotalVnd: number
+): { valid: boolean; discountVnd: number; message: string; couponCode?: string } {
+  if (!code || !code.trim()) {
+    return { valid: true, discountVnd: 0, message: "" };
+  }
+  const normalized = code.trim().toUpperCase();
+  const coupon = db.coupons.find((c) => c.code.toUpperCase() === normalized);
+  if (!coupon || !coupon.isActive) {
+    return { valid: false, discountVnd: 0, message: "Mã giảm giá không tồn tại hoặc đã tắt." };
+  }
+  if (coupon.expiresAt && new Date(coupon.expiresAt).getTime() < Date.now()) {
+    return { valid: false, discountVnd: 0, message: "Mã giảm giá đã hết hạn sử dụng." };
+  }
+  if (coupon.usageLimit && coupon.usedCount >= coupon.usageLimit) {
+    return { valid: false, discountVnd: 0, message: "Mã giảm giá đã hết lượt sử dụng." };
+  }
+  if (subtotalVnd < coupon.minOrderVnd) {
+    return {
+      valid: false,
+      discountVnd: 0,
+      message: `Đơn hàng tối thiểu ${new Intl.NumberFormat("vi-VN").format(
+        coupon.minOrderVnd
+      )} đ mới áp dụng được mã ${coupon.code}.`,
+    };
+  }
+
+  let discount = 0;
+  if (coupon.discountType === "PERCENT") {
+    discount = Math.round((subtotalVnd * coupon.discountValue) / 100);
+    if (coupon.maxDiscountVnd && discount > coupon.maxDiscountVnd) {
+      discount = coupon.maxDiscountVnd;
+    }
+  } else {
+    discount = Math.min(coupon.discountValue, subtotalVnd);
+  }
+
+  return {
+    valid: true,
+    discountVnd: discount,
+    couponCode: coupon.code,
+    message: `Áp dụng thành công mã ${coupon.code} (-${new Intl.NumberFormat("vi-VN").format(
+      discount
+    )} đ)`,
+  };
+}
+
+export function getDashboardStats(db: DatabaseState) {
+  const paidStatuses: OrderStatus[] = ["PAID", "PROCESSING", "COMPLETED"];
+  const totalRevenueVnd = db.orders
+    .filter((o) => paidStatuses.includes(o.fulfillmentStatus))
+    .reduce((sum, o) => sum + o.totalVnd, 0);
+  const totalOrders = db.orders.length;
+  const pendingOrders = db.orders.filter(
+    (o) => o.fulfillmentStatus === "PENDING_PAYMENT" || o.fulfillmentStatus === "PROCESSING"
+  ).length;
+  const completedOrders = db.orders.filter(
+    (o) => o.fulfillmentStatus === "COMPLETED"
+  ).length;
+  const registeredCustomers = db.users.filter((u) => u.role === "CUSTOMER").length;
+  const popularGames = [...db.games]
+    .sort((a, b) => b.salesCount - a.salesCount)
+    .slice(0, 5)
+    .map((g) => ({
+      id: g.id,
+      slug: g.slug,
+      name: g.name,
+      topUpType: g.topUpType,
+      salesCount: g.salesCount,
+      iconUrl: g.iconUrl,
+    }));
+
+  return {
+    totalRevenueVnd,
+    totalOrders,
+    pendingOrders,
+    completedOrders,
+    registeredCustomers,
+    popularGames,
+  };
+}
+
+export function maskEmail(email: string): string {
+  const [local, domain] = email.split("@");
+  if (!domain) return email;
+  const visible = local.slice(0, Math.min(3, local.length));
+  return `${visible}***@${domain}`;
+}
+
+export function sanitizeOrderForCustomer(order: Order): Order {
+  return { ...order };
+}

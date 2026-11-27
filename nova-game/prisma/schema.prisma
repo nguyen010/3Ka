@@ -1,0 +1,379 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TopUpType {
+  LOGIN
+  UID
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PROCESSING
+  COMPLETED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  FAILED
+  REFUNDED
+  DEMO_SIMULATED
+}
+
+enum TransactionType {
+  DEPOSIT
+  ORDER_PAYMENT
+  REFUND
+  ADJUSTMENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED_VND
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique // "ADMIN" | "CUSTOMER" | "STAFF"
+  description String?
+  permissions String[] @default([])
+  users       User[]
+  createdAt   DateTime @default(now())
+}
+
+model User {
+  id            String          @id @default(cuid())
+  email         String          @unique
+  username      String          @unique
+  fullName      String
+  passwordHash  String
+  avatarUrl     String?
+  phone         String?
+  walletBalance Int             @default(0) // Stored as integer VND
+  roleId        String
+  role          Role            @relation(fields: [roleId], references: [id])
+  isActive      Boolean         @default(true)
+  resetToken    String?
+  resetExpires  DateTime?
+  carts         Cart[]
+  orders        Order[]
+  transactions  Transaction[]
+  notifications Notification[]
+  tickets       SupportTicket[]
+  auditLogs     AuditLog[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([email])
+  @@index([roleId])
+}
+
+model GameCategory {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  topUpType   TopUpType
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  games       Game[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Game {
+  id                String            @id @default(cuid())
+  slug              String            @unique
+  name              String
+  subtitle          String?
+  topUpType         TopUpType
+  categoryId        String
+  category          GameCategory      @relation(fields: [categoryId], references: [id])
+  iconUrl           String
+  bannerUrl         String
+  shortDescription  String
+  fullDescription   String?
+  accentColor       String            @default("#8B5CF6")
+  rating            Float             @default(4.9)
+  salesCount        Int               @default(0)
+  isFeatured        Boolean           @default(false)
+  isPopular         Boolean           @default(false)
+  isActive          Boolean           @default(true)
+  servers           String[]          @default([])
+  features          String[]          @default([])
+  notices           String[]          @default([])
+  productCategories ProductCategory[]
+  products          Product[]
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([slug])
+  @@index([topUpType])
+  @@index([categoryId])
+}
+
+model ProductCategory {
+  id        String    @id @default(cuid())
+  gameId    String
+  game      Game      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  slug      String
+  name      String
+  sortOrder Int       @default(0)
+  products  Product[]
+
+  @@unique([gameId, slug])
+  @@index([gameId])
+}
+
+model Product {
+  id                String           @id @default(cuid())
+  gameId            String
+  game              Game             @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  productCategoryId String?
+  productCategory   ProductCategory? @relation(fields: [productCategoryId], references: [id], onDelete: SetNull)
+  sku               String           @unique
+  name              String
+  description       String?
+  bonusLabel        String?
+  imageUrl          String?
+  priceVnd          Int              // Stored as integer VND
+  originalPriceVnd  Int?             // Stored as integer VND
+  discountPercent   Int?
+  isAvailable       Boolean          @default(true)
+  stockCount        Int?             // Null means unlimited digital supply
+  badge             String?
+  sortOrder         Int              @default(0)
+  cartItems         CartItem[]
+  orderItems        OrderItem[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([gameId])
+  @@index([productCategoryId])
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String?    @unique
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId String?    @unique
+  items     CartItem[]
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cartId    String
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+
+  @@unique([cartId, productId])
+}
+
+model Order {
+  id                  String      @id @default(cuid())
+  orderCode           String      @unique // e.g. NOVA-20261127-XXXX
+  userId              String?
+  user                User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerEmail       String
+  customerContact     String      // Facebook / Zalo / Phone
+  gameId              String
+  gameName            String
+  topUpType           TopUpType
+  gameUid             String?
+  gameServer          String?
+  loginAccountEmail   String?     // Never store game passwords in plaintext
+  authWorkflowMethod  String?     // "OTP_ASSISTED" | "OFFICIAL_AUTH"
+  consentAccepted     Boolean     @default(false)
+  customerNote        String?
+  subtotalVnd         Int
+  discountVnd         Int         @default(0)
+  couponDiscountVnd   Int         @default(0)
+  couponCode          String?
+  totalVnd            Int
+  paymentMethod       String
+  paymentStatus       PaymentStatus @default(PENDING)
+  fulfillmentStatus   OrderStatus   @default(PENDING_PAYMENT)
+  isDemoOrder         Boolean     @default(true)
+  items               OrderItem[]
+  payments            Payment[]
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+
+  @@index([orderCode])
+  @@index([userId])
+  @@index([fulfillmentStatus])
+}
+
+model OrderItem {
+  id              String  @id @default(cuid())
+  orderId         String
+  order           Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       String
+  product         Product @relation(fields: [productId], references: [id])
+  gameName        String
+  productName     String
+  unitPriceVnd    Int
+  quantity        Int
+  subtotalVnd     Int
+
+  @@index([orderId])
+}
+
+model Payment {
+  id                 String        @id @default(cuid())
+  orderId            String
+  order              Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider           String        // VNPAY | MOMO | ZALOPAY | BANK_TRANSFER | CARD
+  amountVnd          Int
+  status             PaymentStatus @default(PENDING)
+  providerRef        String?
+  webhookVerified    Boolean       @default(false)
+  isDemoMode         Boolean       @default(true)
+  rawMetadata        Json?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([orderId])
+}
+
+model Transaction {
+  id          String          @id @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        TransactionType
+  amountVnd   Int             // Positive or negative integer VND
+  balanceAfterVnd Int
+  reference   String?
+  description String
+  createdAt   DateTime        @default(now())
+
+  @@index([userId])
+}
+
+model Coupon {
+  id            String       @id @default(cuid())
+  code          String       @unique
+  description   String
+  discountType  DiscountType
+  discountValue Int          // Percent (1-100) or VND integer
+  minOrderVnd   Int          @default(0)
+  maxDiscountVnd Int?
+  usageLimit    Int?
+  usedCount     Int          @default(0)
+  expiresAt     DateTime?
+  isActive      Boolean      @default(true)
+  createdAt     DateTime     @default(now())
+}
+
+model Promotion {
+  id          String   @id @default(cuid())
+  title       String
+  subtitle    String
+  badge       String
+  couponCode  String?
+  bannerUrl   String?
+  ctaLabel    String   @default("Khám phá ngay")
+  ctaHref     String   @default("/games")
+  expiresAt   DateTime
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String?  // Null for broadcast announcement
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   @default("INFO") // INFO | ORDER | PROMO | SYSTEM
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model SupportTicket {
+  id          String       @id @default(cuid())
+  ticketCode  String       @unique
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderCode   String?
+  subject     String
+  message     String
+  adminReply  String?
+  status      TicketStatus @default(OPEN)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([userId])
+}
+
+model SiteSettings {
+  id                    String   @id @default("default")
+  siteName              String   @default("3K Game")
+  heroTitle             String   @default("3K Game")
+  heroTagline           String   @default("Nạp game nhanh chóng – An toàn – Giá tốt nhất!")
+  heroDescription       String
+  heroBannerUrl         String   @default("/images/hero-cosmic.png")
+  ownerName             String   @default("3K")
+  ownerSubtitle         String   @default("GAMING SERVICES")
+  ownerAvatarUrl        String   @default("/images/owner-3k.jpg")
+  ownerDescription      String
+  ownerAdditionalService String
+  ownerSupportMessage   String
+  donationTitle         String   @default("💛 Ủng hộ cho 3K")
+  donationDescription   String
+  donationButtonLabel   String   @default("Donate qua ngân hàng / WeScan")
+  donationButtonUrl     String   @default("https://wescan.vn/3K")
+  donationQrUrl         String   @default("/images/donate-qr.png")
+  donationQrLabel       String   @default("QUÉT QR ĐỂ ỦNG HỘ")
+  footerDescription     String
+  bankInfo              Json?
+  paymentMethods        Json?
+  updatedAt             DateTime @updatedAt
+}
+
+model SocialLink {
+  id        String  @id @default(cuid())
+  platform  String  // FACEBOOK | FACEBOOK_PAGE | YOUTUBE | DISCORD | TIKTOK
+  label     String
+  url       String
+  isActive  Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorName  String
+  action     String   // e.g. ORDER_STATUS_UPDATED, PRODUCT_UPDATED, SETTINGS_UPDATED
+  entityType String
+  entityId   String
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

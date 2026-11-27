@@ -1,0 +1,45 @@
+﻿import { Suspense } from "react";
+import type { Metadata } from "next";
+import { getDb, getResolvedGames } from "@/lib/database/store";
+import { GameCatalogClient } from "@/components/games/GameCatalogClient";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Danh Sách Game Nạp Chính Hãng",
+  description:
+    "Tìm kiếm và chọn tựa game nạp LOGIN hoặc UID tại 3K Game: Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE...",
+};
+
+export default function GamesCatalogPage() {
+  const db = getDb();
+  const activeGames = getResolvedGames(db)
+    .filter((g) => g.isActive)
+    .map((g) => {
+      const gameProducts = db.products.filter((p) => p.gameId === g.id);
+      const minPriceVnd =
+        gameProducts.length > 0
+          ? Math.min(...gameProducts.map((p) => p.priceVnd))
+          : 0;
+      return {
+        ...g,
+        minPriceVnd,
+        productCount: gameProducts.length,
+      };
+    });
+
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-[#A5A0B8]">
+          Đang tải danh sách tựa game...
+        </div>
+      }
+    >
+      <GameCatalogClient
+        games={activeGames}
+        categories={db.gameCategories.filter((c) => c.isActive)}
+      />
+    </Suspense>
+  );
+}
