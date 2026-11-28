@@ -6,17 +6,23 @@ import { withBasePath } from "@/lib/asset";
 const GAMES_PUBLIC_DIR = path.join(process.cwd(), "public", "images", "games");
 const RASTER_EXTS = [".png", ".jpg", ".jpeg", ".webp"];
 
+function isUploadedOrExternalUrl(url?: string): boolean {
+  return Boolean(url && (/^https?:\/\//i.test(url) || url.startsWith("/uploads/")));
+}
+
 /**
  * Automatically resolves custom images dropped by the owner into:
  *   public/images/games/<slug>/
  */
 export function resolveGameAssets(game: Game): Game {
+  const keepCustomIcon = isUploadedOrExternalUrl(game.iconUrl);
+  const keepCustomBanner = isUploadedOrExternalUrl(game.bannerUrl);
   const dir = path.join(GAMES_PUBLIC_DIR, game.slug);
-  if (!fs.existsSync(dir)) {
+  if (!fs.existsSync(dir) || (keepCustomIcon && keepCustomBanner)) {
     return {
       ...game,
-      iconUrl: withBasePath(game.iconUrl),
-      bannerUrl: withBasePath(game.bannerUrl),
+      iconUrl: keepCustomIcon ? game.iconUrl : withBasePath(game.iconUrl),
+      bannerUrl: keepCustomBanner ? game.bannerUrl : withBasePath(game.bannerUrl),
     };
   }
 
@@ -26,8 +32,8 @@ export function resolveGameAssets(game: Game): Game {
   } catch {
     return {
       ...game,
-      iconUrl: withBasePath(game.iconUrl),
-      bannerUrl: withBasePath(game.bannerUrl),
+      iconUrl: keepCustomIcon ? game.iconUrl : withBasePath(game.iconUrl),
+      bannerUrl: keepCustomBanner ? game.bannerUrl : withBasePath(game.bannerUrl),
     };
   }
 
@@ -37,46 +43,50 @@ export function resolveGameAssets(game: Game): Game {
   }
 
   let resolvedIcon = game.iconUrl;
-  let foundCustomIcon = false;
+  let foundCustomIcon = keepCustomIcon;
 
-  for (const ext of RASTER_EXTS) {
-    const hit = lowerMap.get(`icon${ext}`);
-    if (hit) {
-      resolvedIcon = `/images/games/${game.slug}/${hit}`;
-      foundCustomIcon = true;
-      break;
+  if (!keepCustomIcon) {
+    for (const ext of RASTER_EXTS) {
+      const hit = lowerMap.get(`icon${ext}`);
+      if (hit) {
+        resolvedIcon = `/images/games/${game.slug}/${hit}`;
+        foundCustomIcon = true;
+        break;
+      }
     }
-  }
 
-  if (!foundCustomIcon) {
-    const anyRaster = files.find((f) => {
-      const lower = f.toLowerCase();
-      if (lower.startsWith("banner")) return false;
-      return RASTER_EXTS.some((ext) => lower.endsWith(ext));
-    });
-    if (anyRaster) {
-      resolvedIcon = `/images/games/${game.slug}/${anyRaster}`;
-      foundCustomIcon = true;
+    if (!foundCustomIcon) {
+      const anyRaster = files.find((f) => {
+        const lower = f.toLowerCase();
+        if (lower.startsWith("banner")) return false;
+        return RASTER_EXTS.some((ext) => lower.endsWith(ext));
+      });
+      if (anyRaster) {
+        resolvedIcon = `/images/games/${game.slug}/${anyRaster}`;
+        foundCustomIcon = true;
+      }
     }
-  }
 
-  if (!foundCustomIcon && lowerMap.has("icon.svg")) {
-    resolvedIcon = `/images/games/${game.slug}/${lowerMap.get("icon.svg")}`;
+    if (!foundCustomIcon && lowerMap.has("icon.svg")) {
+      resolvedIcon = `/images/games/${game.slug}/${lowerMap.get("icon.svg")}`;
+    }
   }
 
   let resolvedBanner = game.bannerUrl;
-  for (const ext of RASTER_EXTS) {
-    const hit = lowerMap.get(`banner${ext}`);
-    if (hit) {
-      resolvedBanner = `/images/games/${game.slug}/${hit}`;
-      break;
+  if (!keepCustomBanner) {
+    for (const ext of RASTER_EXTS) {
+      const hit = lowerMap.get(`banner${ext}`);
+      if (hit) {
+        resolvedBanner = `/images/games/${game.slug}/${hit}`;
+        break;
+      }
     }
   }
 
   return {
     ...game,
-    iconUrl: withBasePath(resolvedIcon),
-    bannerUrl: withBasePath(resolvedBanner),
+    iconUrl: keepCustomIcon ? resolvedIcon : withBasePath(resolvedIcon),
+    bannerUrl: keepCustomBanner ? resolvedBanner : withBasePath(resolvedBanner),
   };
 }
 
@@ -106,7 +116,12 @@ export function resolveGameProducts(game: Game, products: Product[]): Product[] 
   );
 
   return products.map((p) => {
-    // 1. Direct override by SKU filename in packs/ (e.g. GI-WELKIN.png)
+    // 1. Respect explicit uploaded or external custom image URLs first (Admin edits)
+    if (isUploadedOrExternalUrl(p.imageUrl)) {
+      return { ...p };
+    }
+
+    // 2. Direct override by SKU filename in packs/ (e.g. GI-WELKIN.png)
     const skuKey = p.sku.toLowerCase();
     for (const ext of RASTER_EXTS) {
       const hit = lowerPackMap.get(`${skuKey}${ext}`);
@@ -118,12 +133,12 @@ export function resolveGameProducts(game: Game, products: Product[]): Product[] 
       }
     }
 
-    // 2. Keep configured imageUrl if present
+    // 3. Keep configured imageUrl if present
     if (p.imageUrl) {
       return { ...p, imageUrl: withBasePath(p.imageUrl) };
     }
 
-    // 3. Fallback to first pack image in game's packs/ folder, or game icon
+    // 4. Fallback to first pack image in game's packs/ folder, or game icon
     if (firstPackImage) {
       return {
         ...p,

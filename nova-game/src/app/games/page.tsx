@@ -1,7 +1,9 @@
 ﻿import { Suspense } from "react";
 import type { Metadata } from "next";
-import { getDb, getResolvedGames } from "@/lib/database/store";
+import { getLiveDb, getResolvedGames } from "@/lib/database/store";
 import { GameCatalogClient } from "@/components/games/GameCatalogClient";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Danh Sách Game Nạp Chính Hãng",
@@ -9,8 +11,8 @@ export const metadata: Metadata = {
     "Tìm kiếm và chọn tựa game nạp LOGIN hoặc UID tại 3Knapgame: Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE...",
 };
 
-export default function GamesCatalogPage() {
-  const db = getDb();
+export default async function GamesCatalogPage() {
+  const db = await getLiveDb();
   const activeGames = getResolvedGames(db)
     .filter((g) => g.isActive)
     .map((g) => {

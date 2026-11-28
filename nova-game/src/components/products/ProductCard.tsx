@@ -1,7 +1,7 @@
 "use client";
 
 import { memo } from "react";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Pencil, Plus, Trash2 } from "lucide-react";
 import { useCartStore } from "@/hooks/useCartStore";
 import { useAuthStore } from "@/hooks/useAuthStore";
 import { formatVnd } from "@/lib/format";
@@ -11,11 +11,17 @@ import type { Game, Product } from "@/types";
 interface ProductCardProps {
   game: Game;
   product: Product;
+  isAdminEdit?: boolean;
+  onAdminEdit?: (product: Product) => void;
+  onAdminDelete?: (product: Product) => void;
 }
 
 export const ProductCard = memo(function ProductCard({
   game,
   product,
+  isAdminEdit = false,
+  onAdminEdit,
+  onAdminDelete,
 }: ProductCardProps) {
   // Atomic selector: re-renders ONLY this card when its own quantity changes
   const quantity = useCartStore(
@@ -73,8 +79,41 @@ export const ProductCard = memo(function ProductCard({
           : isSelected
             ? "cursor-pointer border-[#A855F7] bg-[#221948] shadow-[0_0_24px_-10px_rgba(168,85,247,0.65)] active:scale-[0.97]"
             : "cursor-pointer border-white/[0.08] bg-[#15112C] hover:-translate-y-1 hover:border-[#8B5CF6]/75 hover:bg-[#1B1638] active:scale-[0.97]"
-      }`}
+      } ${isAdminEdit ? "ring-1 ring-[#A855F7]/30 hover:ring-[#C084FC]" : ""}`}
     >
+      {/* Private Admin inline action controls (hidden for regular visitors) */}
+      {isAdminEdit && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="absolute top-2 left-2 z-20 flex items-center gap-1"
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onAdminEdit?.(product);
+            }}
+            className="k3-press flex h-7 w-7 items-center justify-center rounded-lg border border-[#A855F7]/65 bg-[#181234]/95 text-[#E9D5FF] shadow-md hover:bg-[#8B5CF6] hover:text-white"
+            aria-label={`Sửa ${product.name}`}
+            title="Sửa giá / tên / ảnh gói này"
+          >
+            <Pencil className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onAdminDelete?.(product);
+            }}
+            className="k3-press flex h-7 w-7 items-center justify-center rounded-lg border border-rose-500/50 bg-[#251020]/95 text-rose-300 shadow-md hover:bg-rose-500 hover:text-white"
+            aria-label={`Xóa ${product.name}`}
+            title="Xóa gói này"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
       {/* Selected count badge */}
       {isSelected && (
         <span

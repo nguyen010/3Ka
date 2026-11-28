@@ -10,14 +10,19 @@ export interface ToastMessage {
   variant: "success" | "error" | "info";
 }
 
+const ADMIN_EDIT_STORAGE_KEY = "3k-admin-edit-mode";
+
 interface AuthUIState {
   user: UserPublic | null;
   isLoaded: boolean;
+  adminEditMode: boolean;
   notifications: NotificationItem[];
   language: "vi" | "en";
   toasts: ToastMessage[];
   fetchMe: () => Promise<void>;
   setUser: (user: UserPublic | null) => void;
+  setAdminEditMode: (enabled: boolean) => void;
+  toggleAdminEditMode: () => void;
   logout: () => Promise<void>;
   setLanguage: (lang: "vi" | "en") => void;
   markAllNotificationsRead: () => Promise<void>;
@@ -28,6 +33,7 @@ interface AuthUIState {
 export const useAuthStore = create<AuthUIState>((set, get) => ({
   user: null,
   isLoaded: false,
+  adminEditMode: true,
   notifications: [],
   language: "vi",
   toasts: [],
@@ -49,12 +55,29 @@ export const useAuthStore = create<AuthUIState>((set, get) => ({
     }
   },
   setUser: (user) => set({ user }),
+  setAdminEditMode: (enabled) => {
+    set({ adminEditMode: enabled });
+    if (typeof window !== "undefined") {
+      try {
+        window.sessionStorage.setItem(
+          ADMIN_EDIT_STORAGE_KEY,
+          enabled ? "1" : "0"
+        );
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  },
+  toggleAdminEditMode: () => {
+    const next = !get().adminEditMode;
+    get().setAdminEditMode(next);
+  },
   logout: async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     set({ user: null });
     get().pushToast({
       title: "Đã đăng xuất",
-      description: "Hẹn gặp lại bạn tại 3Knapgame!",
+      description: "Chế độ Admin đã được tắt an toàn.",
       variant: "info",
     });
   },
@@ -73,7 +96,9 @@ export const useAuthStore = create<AuthUIState>((set, get) => ({
     set((s) => ({
       notifications: s.notifications.map((n) => ({ ...n, isRead: true })),
     }));
-    await fetch("/api/account/notifications", { method: "PATCH" }).catch(() => {});
+    await fetch("/api/account/notifications", { method: "PATCH" }).catch(
+      () => {}
+    );
   },
   pushToast: (toast) => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;

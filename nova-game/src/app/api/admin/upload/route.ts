@@ -1,8 +1,10 @@
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
+import { put } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth/session";
+import { hasBlobStorage } from "@/lib/database/catalog-overrides";
 
 const ALLOWED_MIME: Record<string, string> = {
   "image/png": ".png",
@@ -41,14 +43,31 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const safeName = `3kgame-${Date.now()}-${crypto.randomBytes(4).toString("hex")}${ext}`;
+    const buffer = Buffer.from(await file.arrayBuffer());
+
+    if (hasBlobStorage()) {
+      const blob = await put(`3knapgame/uploads/${safeName}`, buffer, {
+        access: "public",
+        contentType: file.type,
+        addRandomSuffix: false,
+      });
+      return NextResponse.json({ url: blob.url }, { status: 201 });
+    }
+
+    if (process.env.VERCEL === "1") {
+      return NextResponse.json(
+        { error: "Chưa kết nối Vercel Blob để lưu ảnh tải lên." },
+        { status: 503 }
+      );
+    }
+
     const uploadsDir = path.join(process.cwd(), "public", "uploads");
     if (!fs.existsSync(uploadsDir)) {
       fs.mkdirSync(uploadsDir, { recursive: true });
     }
 
-    const safeName = `3kgame-${Date.now()}-${crypto.randomBytes(4).toString("hex")}${ext}`;
     const fullPath = path.join(uploadsDir, safeName);
-    const buffer = Buffer.from(await file.arrayBuffer());
     fs.writeFileSync(fullPath, buffer);
 
     return NextResponse.json({ url: `/uploads/${safeName}` }, { status: 201 });

@@ -13,8 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/games`, lastModified: new Date(), priority: 0.9 },
     { url: `${baseUrl}/cay-thue`, lastModified: new Date(), priority: 0.85 },
     { url: `${baseUrl}/cart`, lastModified: new Date(), priority: 0.6 },
-    { url: `${baseUrl}/checkout`, lastModified: new Date(), priority: 0.6 },
-    { url: `${baseUrl}/account`, lastModified: new Date(), priority: 0.5 },
   ];
 
   const gameRoutes: MetadataRoute.Sitemap = db.games

@@ -314,35 +314,6 @@ export function AccountClient() {
                 >
                   {busy ? "Đang xác thực..." : "Đăng nhập tài khoản"}
                 </button>
-
-                {/* Quick Demo Account Fillers for Easy Local Testing */}
-                <div className="rounded-2xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 p-4 text-xs">
-                  <p className="font-bold text-[#E9D5FF]">
-                    Tài khoản dùng thử cục bộ (Test nhanh):
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIdentifier("gamer@3kgame.vn");
-                        setPassword("3KGameUser@2026");
-                      }}
-                      className="rounded-xl border border-white/15 bg-[#080817]/80 px-3 py-2 font-semibold text-white transition hover:border-[#C084FC]"
-                    >
-                      Điền Khách hàng (gamer@3kgame.vn)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIdentifier("admin@3kgame.vn");
-                        setPassword("3KGameAdmin@2026");
-                      }}
-                      className="rounded-xl border border-[#EC4899]/40 bg-[#EC4899]/15 px-3 py-2 font-semibold text-pink-200 transition hover:bg-[#EC4899]/25"
-                    >
-                      Điền Quản trị viên (admin@3kgame.vn)
-                    </button>
-                  </div>
-                </div>
               </form>
             )}
 

@@ -12,22 +12,26 @@ export async function setSessionCookie(user: UserRecord): Promise<void> {
     role: user.role,
     exp: Date.now() + SESSION_MAX_AGE_SEC * 1000,
   });
+  const isSecure =
+    process.env.VERCEL === "1" || process.env.COOKIE_SECURE === "true";
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isSecure,
     path: "/",
     maxAge: SESSION_MAX_AGE_SEC,
   });
 }
 
 export async function clearSessionCookie(): Promise<void> {
+  const isSecure =
+    process.env.VERCEL === "1" || process.env.COOKIE_SECURE === "true";
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, "", {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isSecure,
     path: "/",
     maxAge: 0,
   });

@@ -3,6 +3,13 @@ import path from "path";
 import crypto from "crypto";
 import { createInitialSeedData } from "@/config/seed-data";
 import {
+  type CatalogOverrides,
+  isPersistentStorageReady,
+  loadCatalogOverrides,
+  loadLocalOverridesSync,
+  saveCatalogOverrides,
+} from "@/lib/database/catalog-overrides";
+import {
   resolveGameAssets,
   resolveGameProducts,
 } from "@/lib/database/game-assets";
@@ -16,6 +23,8 @@ import type {
   UserPublic,
   UserRecord,
 } from "@/types";
+
+export { isPersistentStorageReady };
 
 const DATA_DIR = path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DATA_DIR, "3k-game-db.json");
@@ -146,8 +155,155 @@ export function getResolvedGames(db: DatabaseState): Game[] {
   return db.games.map(resolveGameAssets);
 }
 
+export function applyOverridesToDb(
+  base: DatabaseState,
+  ov: CatalogOverrides
+): DatabaseState {
+  const deletedGameSet = new Set(ov.deletedGameIds);
+  const deletedProdSet = new Set(ov.deletedProductIds);
+
+  const gameCategories = [...base.gameCategories];
+  for (const cat of ov.addedGameCategories) {
+    if (!gameCategories.some((c) => c.id === cat.id)) {
+      gameCategories.push(cat);
+    }
+  }
+
+  const productCategories = [...base.productCategories].filter(
+    (c) => !deletedGameSet.has(c.gameId)
+  );
+  for (const pcat of ov.addedProductCategories) {
+    if (
+      !deletedGameSet.has(pcat.gameId) &&
+      !productCategories.some((c) => c.id === pcat.id)
+    ) {
+      productCategories.push(pcat);
+    }
+  }
+
+  const baseGames = base.games
+    .filter((g) => !deletedGameSet.has(g.id))
+    .map((g) => {
+      const patch = ov.updatedGames[g.id];
+      return patch ? { ...g, ...patch } : g;
+    });
+
+  const extraGames = ov.addedGames
+    .filter(
+      (g) =>
+        !deletedGameSet.has(g.id) &&
+        !baseGames.some((bg) => bg.id === g.id || bg.slug === g.slug)
+    )
+    .map((g) => {
+      const patch = ov.updatedGames[g.id];
+      return patch ? { ...g, ...patch } : g;
+    });
+
+  const games = [...baseGames, ...extraGames];
+
+  const baseProducts = base.products
+    .filter((p) => !deletedProdSet.has(p.id) && !deletedGameSet.has(p.gameId))
+    .map((p) => {
+      const patch = ov.updatedProducts[p.id];
+      return patch ? { ...p, ...patch } : p;
+    });
+
+  const extraProducts = ov.addedProducts
+    .filter(
+      (p) =>
+        !deletedProdSet.has(p.id) &&
+        !deletedGameSet.has(p.gameId) &&
+        !baseProducts.some((bp) => bp.id === p.id)
+    )
+    .map((p) => {
+      const patch = ov.updatedProducts[p.id];
+      return patch ? { ...p, ...patch } : p;
+    });
+
+  const products = [...baseProducts, ...extraProducts];
+
+  const settings = ov.updatedSettings
+    ? {
+        ...base.settings,
+        ...ov.updatedSettings,
+        bankInfo: ov.updatedSettings.bankInfo
+          ? { ...base.settings.bankInfo, ...ov.updatedSettings.bankInfo }
+          : base.settings.bankInfo,
+      }
+    : base.settings;
+
+  return {
+    ...base,
+    gameCategories,
+    productCategories,
+    games,
+    products,
+    settings,
+  };
+}
+
+export async function getLiveDb(forceRefresh = false): Promise<DatabaseState> {
+  const base = createInitialSeedData();
+  const ov = await loadCatalogOverrides(forceRefresh);
+  const merged = applyOverridesToDb(base, ov);
+  // Preserve any in-memory runtime orders/tickets/users when local file DB exists
+  const current = getDb();
+  return {
+    ...merged,
+    users: current.users,
+    orders: current.orders,
+    transactions: current.transactions,
+    tickets: current.tickets,
+    notifications: current.notifications,
+    coupons: current.coupons,
+    auditLogs: current.auditLogs,
+  };
+}
+
+export async function mutateCatalogOverrides(
+  mutator: (ov: CatalogOverrides, currentDb: DatabaseState) => void
+): Promise<DatabaseState> {
+  const ov = await loadCatalogOverrides(true);
+  const base = createInitialSeedData();
+  const currentDb = applyOverridesToDb(base, ov);
+  mutator(ov, currentDb);
+  await saveCatalogOverrides(ov);
+  const nextDb = applyOverridesToDb(createInitialSeedData(), ov);
+  // Sync local runtime cache so getDb() also reflects latest overrides
+  if (cachedDb) {
+    cachedDb = {
+      ...cachedDb,
+      gameCategories: nextDb.gameCategories,
+      productCategories: nextDb.productCategories,
+      games: nextDb.games,
+      products: nextDb.products,
+      settings: nextDb.settings,
+    };
+  }
+  return nextDb;
+}
+
+export async function getLiveGameWithDetailsBySlug(
+  slug: string
+): Promise<GameWithDetails | null> {
+  const db = await getLiveDb();
+  const rawGame = db.games.find((g) => g.slug === slug && g.isActive);
+  if (!rawGame) return null;
+  const game = resolveGameAssets(rawGame);
+  const productCategories = db.productCategories
+    .filter((pc) => pc.gameId === game.id)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const rawProducts = db.products
+    .filter((p) => p.gameId === game.id)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const products = resolveGameProducts(game, rawProducts);
+  return { ...game, productCategories, products };
+}
+
 export function getGameWithDetailsBySlug(slug: string): GameWithDetails | null {
-  const db = getDb();
+  const baseDb = getDb();
+  const ov = loadLocalOverridesSync();
+  const db = applyOverridesToDb(baseDb, ov);
   const rawGame = db.games.find((g) => g.slug === slug && g.isActive);
   if (!rawGame) return null;
   const game = resolveGameAssets(rawGame);

@@ -2,18 +2,24 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   BarChart3,
+  CheckCircle2,
   CreditCard,
+  Database,
   Gamepad2,
+  Loader2,
+  Lock,
+  LogOut,
   Package,
+  Pencil,
   Plus,
   RefreshCw,
   Save,
   Search,
   Settings,
-  ShieldAlert,
   ShoppingBag,
   Trash2,
   Upload,
@@ -38,6 +44,8 @@ import type {
 } from "@/types";
 
 interface AdminOverviewData {
+  persistentStorage?: boolean;
+  blobConnected?: boolean;
   stats: {
     totalRevenueVnd: number;
     totalOrders: number;
@@ -64,11 +72,18 @@ interface AdminOverviewData {
 }
 
 export function AdminDashboardClient() {
+  const router = useRouter();
   const pushToast = useAuthStore((s) => s.pushToast);
+  const setUser = useAuthStore((s) => s.setUser);
+  const logout = useAuthStore((s) => s.logout);
 
   const [data, setData] = useState<AdminOverviewData | null>(null);
   const [forbidden, setForbidden] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loginIdent, setLoginIdent] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loginBusy, setLoginBusy] = useState(false);
+  const [loginError, setLoginError] = useState("");
   const [activeTab, setActiveTab] = useState<
     "overview" | "orders" | "games" | "products" | "homepage" | "payments"
   >("overview");
@@ -321,36 +336,118 @@ export function AdminDashboardClient() {
     }
   };
 
+  const handleAdminLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginBusy(true);
+    setLoginError("");
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          identifier: loginIdent.trim(),
+          password: loginPassword,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setLoginError(json.error || "Sai tài khoản hoặc mật khẩu.");
+        return;
+      }
+      if (json.user?.role !== "ADMIN") {
+        setLoginError("Tài khoản này không có quyền quản trị.");
+        return;
+      }
+      setUser(json.user);
+      setLoginPassword("");
+      pushToast({
+        title: "Đăng nhập Admin thành công",
+        description: "Bạn đã có thể sửa giá, thêm hoặc xóa gói trực tiếp trên web!",
+        variant: "success",
+      });
+      await fetchOverview();
+      router.refresh();
+    } catch {
+      setLoginError("Không thể kết nối máy chủ xác thực.");
+    } finally {
+      setLoginBusy(false);
+    }
+  };
+
+  const handleLogoutAdmin = async () => {
+    await logout();
+    setData(null);
+    setForbidden(true);
+    router.refresh();
+  };
+
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-[#A5A0B8]">
-        Đang tải bảng điều khiển quản trị 3Knapgame...
+        Đang kiểm tra phiên quản trị 3Knapgame...
       </div>
     );
   }
 
   if (forbidden || !data) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-16">
-        <div className="k3-glass rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-300">
-            <ShieldAlert className="h-7 w-7" />
+      <div className="mx-auto max-w-md px-4 py-16 sm:py-20">
+        <div className="k3-glass k3-modal-in rounded-3xl border border-[#A855F7]/35 p-6 shadow-2xl sm:p-8">
+          <div className="text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#A855F7]/40 bg-[#8B5CF6]/15 text-[#C084FC]">
+              <Lock className="h-6 w-6" />
+            </div>
+            <h1 className="font-heading mt-4 text-xl font-bold text-white sm:text-2xl">
+              Đăng Nhập Quản Trị
+            </h1>
+            <p className="mt-1.5 text-xs text-[#A5A0B8]">
+              Khu vực riêng tư dành cho chủ shop 3Knapgame.
+            </p>
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-white">
-            Yêu Cầu Quyền Quản Trị Viên
-          </h1>
-          <p className="mt-2 text-sm text-[#A5A0B8]">
-            Khu vực <code>/admin</code> được bảo vệ bằng phân quyền RBAC phía
-            máy chủ. Vui lòng đăng nhập bằng tài khoản Quản trị viên (
-            <code>admin@3kgame.vn</code> / <code>3KGameAdmin@2026</code>) để
-            kiểm thử.
-          </p>
-          <Link
-            href="/account"
-            className="k3-btn-primary mt-6 inline-flex rounded-2xl px-6 py-3 text-sm font-extrabold"
-          >
-            Đi tới trang Đăng nhập
-          </Link>
+
+          <form onSubmit={handleAdminLogin} className="mt-6 space-y-4">
+            {loginError && (
+              <div className="rounded-xl border border-rose-500/40 bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-200">
+                {loginError}
+              </div>
+            )}
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[#E2DCF7]">
+                Tên đăng nhập
+              </label>
+              <input
+                type="text"
+                required
+                autoComplete="username"
+                value={loginIdent}
+                onChange={(e) => setLoginIdent(e.target.value)}
+                placeholder="Nhập tài khoản quản trị..."
+                className="w-full rounded-xl border border-white/15 bg-[#080817]/90 px-3.5 py-2.5 text-sm text-white focus:border-[#A855F7] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[#E2DCF7]">
+                Mật khẩu
+              </label>
+              <input
+                type="password"
+                required
+                autoComplete="current-password"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="Nhập mật khẩu..."
+                className="w-full rounded-xl border border-white/15 bg-[#080817]/90 px-3.5 py-2.5 text-sm text-white focus:border-[#A855F7] focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loginBusy}
+              className="k3-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-extrabold disabled:opacity-60"
+            >
+              {loginBusy && <Loader2 className="h-4 w-4 animate-spin" />}
+              <span>{loginBusy ? "Đang xác thực..." : "Đăng nhập Admin"}</span>
+            </button>
+          </form>
         </div>
       </div>
     );
@@ -374,25 +471,59 @@ export function AdminDashboardClient() {
   const gameProducts = data.products.filter((p) => p.gameId === selectedGameId);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold tracking-[0.22em] text-[#EC4899] uppercase">
             ✦ 3KNAPGAME COMMAND CENTER
           </span>
-          <h1 className="mt-1 text-3xl font-extrabold text-white">
+          <h1 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
             Bảng Điều Khiển Quản Trị
           </h1>
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+            {data.blobConnected ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 font-semibold text-emerald-200">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#22C55E]" />
+                Vercel Blob: Đã kết nối (Lưu vĩnh viễn)
+              </span>
+            ) : data.persistentStorage ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A855F7]/35 bg-[#8B5CF6]/15 px-3 py-1 font-semibold text-[#E9D5FF]">
+                <Database className="h-3.5 w-3.5 text-[#C084FC]" />
+                Local Storage (Đang chạy cục bộ)
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-1 font-semibold text-amber-200">
+                Chưa gắn Vercel Blob — sửa trên Vercel chưa lưu vĩnh viễn
+              </span>
+            )}
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={fetchOverview}
-          className="k3-btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold"
-        >
-          <RefreshCw className="h-4 w-4" />
-          Làm mới dữ liệu
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/"
+            className="k3-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold"
+          >
+            <Pencil className="h-4 w-4" />
+            <span>Ra web sửa giá trực tiếp</span>
+          </Link>
+          <button
+            type="button"
+            onClick={fetchOverview}
+            className="k3-btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold"
+          >
+            <RefreshCw className="h-4 w-4" />
+            Làm mới
+          </button>
+          <button
+            type="button"
+            onClick={handleLogoutAdmin}
+            className="k3-press inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/15 px-3.5 py-2.5 text-xs font-bold text-rose-200 hover:bg-rose-500/25"
+          >
+            <LogOut className="h-4 w-4" />
+            Đăng xuất
+          </button>
+        </div>
       </div>
 
       {/* Navigation Tabs */}
@@ -824,17 +955,17 @@ export function AdminDashboardClient() {
                   <input
                     type="number"
                     required
-                    min={1000}
-                    step={1000}
+                    min={0}
+                    step={500}
                     value={newProdPrice}
                     onChange={(e) => setNewProdPrice(e.target.value)}
-                    placeholder="Giá bán (VND)"
+                    placeholder="Giá bán (0 = Liên hệ)"
                     className="w-full rounded-xl border border-white/15 bg-[#080817]/80 px-3 py-2.5 text-xs text-white focus:border-[#A855F7] focus:outline-none"
                   />
                   <input
                     type="number"
-                    min={1000}
-                    step={1000}
+                    min={0}
+                    step={500}
                     value={newProdOrigPrice}
                     onChange={(e) => setNewProdOrigPrice(e.target.value)}
                     placeholder="Giá gốc (tùy chọn)"
@@ -1187,23 +1318,31 @@ function ProductAdminRow({
   onSave: (p: Product, patch: Partial<Product>) => void;
   onDelete: (p: Product) => void;
 }) {
+  const [name, setName] = useState(product.name);
   const [price, setPrice] = useState(String(product.priceVnd));
   const [available, setAvailable] = useState(product.isAvailable);
 
   return (
     <div className="k3-glass flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 space-y-1.5">
         <p className="text-xs font-mono text-[#C084FC]">{product.sku}</p>
-        <p className="text-sm font-bold text-white">{product.name}</p>
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          aria-label="Tên gói"
+          className="w-full max-w-sm rounded-xl border border-white/15 bg-[#080817] px-3 py-1.5 text-xs font-bold text-white"
+        />
         <p className="text-xs text-[#A5A0B8]">
-          Giá hiện tại: {formatVnd(product.priceVnd)}
+          Giá hiện tại:{" "}
+          {product.priceVnd > 0 ? formatVnd(product.priceVnd) : "Liên hệ"}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <input
           type="number"
-          min={1000}
-          step={1000}
+          min={0}
+          step={500}
           value={price}
           onChange={(e) => setPrice(e.target.value)}
           aria-label="Giá VND"
@@ -1222,7 +1361,8 @@ function ProductAdminRow({
           type="button"
           onClick={() =>
             onSave(product, {
-              priceVnd: Number(price),
+              name: name.trim() || product.name,
+              priceVnd: Math.max(0, Number(price) || 0),
               isAvailable: available,
             })
           }

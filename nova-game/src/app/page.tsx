@@ -1,10 +1,12 @@
-import { getDb, getResolvedGames } from "@/lib/database/store";
+import { getLiveDb, getResolvedGames } from "@/lib/database/store";
 import { OwnerProfileAndDonation } from "@/components/profile/OwnerProfileAndDonation";
 import { GameDirectorySection } from "@/components/home/GameDirectorySection";
 import { PriceNoticeBanner } from "@/components/common/PriceNoticeBanner";
 
-export default function HomePage() {
-  const db = getDb();
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const db = await getLiveDb();
   const activeGames = getResolvedGames(db).filter((g) => g.isActive);
   const loginGames = activeGames.filter((g) => g.topUpType === "LOGIN");
   const uidGames = activeGames.filter((g) => g.topUpType === "UID");
@@ -19,8 +21,12 @@ export default function HomePage() {
         <PriceNoticeBanner />
       </div>
 
-      {/* NẠP GAME: Phân chia rõ NẠP LOGIN (18 game) + NẠP UID (6 game) */}
-      <GameDirectorySection loginGames={loginGames} uidGames={uidGames} />
+      {/* NẠP GAME: Phân chia rõ NẠP LOGIN + NẠP UID */}
+      <GameDirectorySection
+        loginGames={loginGames}
+        uidGames={uidGames}
+        categories={db.gameCategories.filter((c) => c.isActive)}
+      />
     </div>
   );
 }

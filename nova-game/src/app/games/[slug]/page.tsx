@@ -1,14 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getDb, getGameWithDetailsBySlug } from "@/lib/database/store";
+import { getLiveGameWithDetailsBySlug } from "@/lib/database/store";
 import { GameDetailClient } from "@/components/games/GameDetailClient";
 
-export function generateStaticParams() {
-  const db = getDb();
-  return db.games
-    .filter((g) => g.isActive)
-    .map((g) => ({ slug: g.slug }));
-}
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -16,7 +11,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const game = getGameWithDetailsBySlug(slug);
+  const game = await getLiveGameWithDetailsBySlug(slug);
   if (!game) {
     return { title: "Không tìm thấy tựa game" };
   }
@@ -31,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function GameDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const game = getGameWithDetailsBySlug(slug);
+  const game = await getLiveGameWithDetailsBySlug(slug);
   if (!game) {
     notFound();
   }

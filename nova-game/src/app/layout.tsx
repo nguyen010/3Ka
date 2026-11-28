@@ -5,7 +5,9 @@ import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ToastViewport } from "@/components/layout/ToastViewport";
 import { MobileCartDrawer } from "@/components/cart/MobileCartDrawer";
-import { getDb, getResolvedGames } from "@/lib/database/store";
+import { AdminSessionProvider } from "@/components/admin/AdminSessionProvider";
+import { AdminToolbar } from "@/components/admin/AdminToolbar";
+import { getLiveDb, getResolvedGames } from "@/lib/database/store";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://3knapgame.vercel.app";
@@ -42,12 +44,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const db = getDb();
+  const db = await getLiveDb();
 
   return (
     <html lang="vi">
@@ -73,6 +75,8 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer settings={db.settings} />
         </div>
+        <AdminSessionProvider />
+        <AdminToolbar />
         <MobileCartDrawer />
         <ToastViewport />
       </body>

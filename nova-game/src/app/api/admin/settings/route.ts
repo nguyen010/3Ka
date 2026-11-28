@@ -1,7 +1,12 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { sanitizeText } from "@/lib/auth/crypto";
 import { requireAdmin } from "@/lib/auth/session";
-import { getDb, recordAuditLog, saveDb } from "@/lib/database/store";
+import {
+  isPersistentStorageReady,
+  mutateCatalogOverrides,
+} from "@/lib/database/store";
+import type { SiteSettings } from "@/types";
 
 export async function PUT(req: NextRequest) {
   const admin = await requireAdmin();
@@ -11,8 +16,6 @@ export async function PUT(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const db = getDb();
-    const s = db.settings;
 
     const textFields = [
       "heroTitle",
@@ -36,48 +39,83 @@ export async function PUT(req: NextRequest) {
       "announcementText",
     ] as const;
 
+    const patch: Partial<SiteSettings> = {};
     for (const field of textFields) {
       if (typeof body[field] === "string" && body[field].trim()) {
-        s[field] = sanitizeText(body[field]);
+        patch[field] = sanitizeText(body[field]);
       }
     }
 
     if (Array.isArray(body.socialLinks)) {
-      s.socialLinks = body.socialLinks.map((item: { id: string; platform: string; label: string; url: string; isActive: boolean; sortOrder: number }, idx: number) => ({
-        id: item.id || `soc_${idx}`,
-        platform: item.platform as typeof s.socialLinks[number]["platform"],
-        label: sanitizeText(String(item.label || "")),
-        url: String(item.url || "").trim(),
-        isActive: Boolean(item.isActive),
-        sortOrder: idx + 1,
-      }));
+      patch.socialLinks = body.socialLinks.map(
+        (
+          item: {
+            id: string;
+            platform: string;
+            label: string;
+            url: string;
+            isActive: boolean;
+            sortOrder: number;
+          },
+          idx: number
+        ) => ({
+          id: item.id || `soc_${idx}`,
+          platform:
+            item.platform as SiteSettings["socialLinks"][number]["platform"],
+          label: sanitizeText(String(item.label || "")),
+          url: String(item.url || "").trim(),
+          isActive: Boolean(item.isActive),
+          sortOrder: idx + 1,
+        })
+      );
     }
 
     if (Array.isArray(body.paymentMethods)) {
-      s.paymentMethods = body.paymentMethods;
+      patch.paymentMethods = body.paymentMethods;
     }
 
-    if (body.bankInfo && typeof body.bankInfo === "object") {
-      s.bankInfo = {
-        bankName: sanitizeText(String(body.bankInfo.bankName || s.bankInfo.bankName)),
-        accountNumber: sanitizeText(String(body.bankInfo.accountNumber || s.bankInfo.accountNumber)),
-        accountHolder: sanitizeText(String(body.bankInfo.accountHolder || s.bankInfo.accountHolder)),
-        branch: sanitizeText(String(body.bankInfo.branch || s.bankInfo.branch)),
-        transferNotePrefix: sanitizeText(String(body.bankInfo.transferNotePrefix || s.bankInfo.transferNotePrefix)),
+    const nextDb = await mutateCatalogOverrides((ov, currentDb) => {
+      if (body.bankInfo && typeof body.bankInfo === "object") {
+        patch.bankInfo = {
+          bankName: sanitizeText(
+            String(body.bankInfo.bankName || currentDb.settings.bankInfo.bankName)
+          ),
+          accountNumber: sanitizeText(
+            String(
+              body.bankInfo.accountNumber ||
+                currentDb.settings.bankInfo.accountNumber
+            )
+          ),
+          accountHolder: sanitizeText(
+            String(
+              body.bankInfo.accountHolder ||
+                currentDb.settings.bankInfo.accountHolder
+            )
+          ),
+          branch: sanitizeText(
+            String(body.bankInfo.branch || currentDb.settings.bankInfo.branch)
+          ),
+          transferNotePrefix: sanitizeText(
+            String(
+              body.bankInfo.transferNotePrefix ||
+                currentDb.settings.bankInfo.transferNotePrefix
+            )
+          ),
+        };
+      }
+
+      ov.updatedSettings = {
+        ...(ov.updatedSettings || {}),
+        ...patch,
       };
-    }
-
-    recordAuditLog(db, {
-      actorId: admin.id,
-      actorName: admin.fullName,
-      action: "SITE_SETTINGS_UPDATED",
-      entityType: "SiteSettings",
-      entityId: "default",
-      details: { updatedKeys: Object.keys(body) },
     });
 
-    saveDb(db);
-    return NextResponse.json({ settings: db.settings });
+    revalidatePath("/");
+    revalidatePath("/cay-thue");
+    return NextResponse.json({
+      settings: nextDb.settings,
+      persistentStorage: isPersistentStorageReady(),
+    });
   } catch {
     return NextResponse.json({ error: "Không thể lưu cài đặt." }, { status: 500 });
   }

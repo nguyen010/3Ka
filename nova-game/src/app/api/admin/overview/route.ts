@@ -2,10 +2,12 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth/session";
 import {
   getDashboardStats,
-  getDb,
+  getLiveDb,
   getResolvedGames,
+  isPersistentStorageReady,
   toPublicUser,
 } from "@/lib/database/store";
+import { hasBlobStorage } from "@/lib/database/catalog-overrides";
 
 export const dynamic = "force-dynamic";
 
@@ -18,8 +20,10 @@ export async function GET() {
     );
   }
 
-  const db = getDb();
+  const db = await getLiveDb(true);
   return NextResponse.json({
+    persistentStorage: isPersistentStorageReady(),
+    blobConnected: hasBlobStorage(),
     stats: getDashboardStats(db),
     gameCategories: db.gameCategories,
     games: getResolvedGames(db),
