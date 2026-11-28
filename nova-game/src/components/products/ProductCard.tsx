@@ -74,7 +74,7 @@ export const ProductCard = memo(function ProductCard({
     >
       {/* Selected count badge */}
       {isSelected && (
-        <span className="absolute top-2 right-2 rounded-full bg-[#8B5CF6] px-2 py-0.5 text-[10px] font-extrabold text-white">
+        <span className="font-tech absolute top-2 right-2 rounded-full bg-[#8B5CF6] px-2 py-0.5 text-[11px] font-semibold text-white">
           ×{quantity}
         </span>
       )}
@@ -94,16 +94,16 @@ export const ProductCard = memo(function ProductCard({
 
       {/* Title + Single Clean Price */}
       <div className="flex flex-1 flex-col justify-between">
-        <h3 className="line-clamp-2 text-xs font-semibold leading-snug text-white sm:text-[13px]">
+        <h3 className="font-heading line-clamp-2 text-xs font-medium leading-snug text-white sm:text-[13px]">
           {displayName}
         </h3>
 
         <div className="mt-2.5 flex items-center justify-between gap-2">
-          <span className="text-sm font-extrabold text-[#C084FC]">
+          <span className="font-tech text-sm font-semibold text-[#C084FC]">
             {formatVnd(product.priceVnd)}
           </span>
           {unavailable && (
-            <span className="text-[10px] font-bold text-[#A5A0B8]">
+            <span className="text-[11px] font-medium text-[#A5A0B8]">
               {isEn ? "Out of stock" : "Hết hàng"}
             </span>
           )}
@@ -123,7 +123,9 @@ export const ProductCard = memo(function ProductCard({
             >
               <Minus className="h-3 w-3" />
             </button>
-            <span className="text-xs font-extrabold text-white">{quantity}</span>
+            <span className="font-tech text-xs font-semibold text-white">
+              {quantity}
+            </span>
             <button
               type="button"
               onClick={() => updateQuantity(product.id, quantity + 1)}

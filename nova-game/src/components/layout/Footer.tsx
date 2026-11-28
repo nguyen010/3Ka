@@ -96,14 +96,14 @@ export function Footer({ settings }: FooterProps) {
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] via-[#A855F7] to-[#EC4899] shadow-[0_0_20px_rgba(139,92,246,0.45)]">
                 <Sparkles className="h-5 w-5 text-white" />
               </div>
-              <span className="text-xl font-extrabold tracking-wider text-white">
+              <span className="font-tech text-xl font-bold tracking-tight text-white">
                 3K <span className="text-[#C084FC]">Game</span>
               </span>
             </Link>
-            <p className="text-sm leading-relaxed text-[#A5A0B8]">
+            <p className="text-sm font-normal leading-relaxed text-[#A5A0B8]">
               {footerDesc}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/30 bg-[#17132F]/80 px-3 py-1.5 text-xs text-[#C084FC]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/30 bg-[#17132F]/80 px-3 py-1.5 text-xs font-medium text-[#C084FC]">
               <Clock className="h-3.5 w-3.5" />
               {isEn ? "Support:" : "Hỗ trợ:"} {supportHours}
             </div>
@@ -111,13 +111,13 @@ export function Footer({ settings }: FooterProps) {
 
           {/* Quick Links */}
           <div>
-            <h3 className="mb-4 text-sm font-bold tracking-wider text-white uppercase">
-              {isEn ? "Top-Up Price List" : "Bảng giá nạp game"}
+            <h3 className="font-heading mb-4 text-sm font-semibold text-white">
+              {isEn ? "Top-up price list" : "Bảng giá nạp game"}
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#A5A0B8]">
+            <ul className="space-y-2.5 text-sm font-normal text-[#A5A0B8]">
               <li>
                 <Link href="/games" className="transition hover:text-[#C084FC]">
-                  {isEn ? "All 24 Games" : "Tất cả 24 tựa game"}
+                  {isEn ? "All 24 games" : "Tất cả 24 tựa game"}
                 </Link>
               </li>
               <li>
@@ -125,7 +125,7 @@ export function Footer({ settings }: FooterProps) {
                   href="/games?type=LOGIN"
                   className="transition hover:text-[#C084FC]"
                 >
-                  {isEn ? "Official LOGIN Top-Up" : "Nạp LOGIN chính hãng"}
+                  {isEn ? "Official LOGIN top-up" : "Nạp LOGIN chính hãng"}
                 </Link>
               </li>
               <li>
@@ -133,7 +133,7 @@ export function Footer({ settings }: FooterProps) {
                   href="/games?type=UID"
                   className="transition hover:text-[#C084FC]"
                 >
-                  {isEn ? "Instant UID Top-Up" : "Nạp UID siêu tốc"}
+                  {isEn ? "Instant UID top-up" : "Nạp UID siêu tốc"}
                 </Link>
               </li>
               <li>
@@ -157,16 +157,16 @@ export function Footer({ settings }: FooterProps) {
 
           {/* Direct Contact Links */}
           <div>
-            <h3 className="mb-4 text-sm font-bold tracking-wider text-white uppercase">
-              {isEn ? "Contact 3K Directly" : "Liên hệ trực tiếp 3K"}
+            <h3 className="font-heading mb-4 text-sm font-semibold text-white">
+              {isEn ? "Contact 3K directly" : "Liên hệ trực tiếp 3K"}
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#A5A0B8]">
+            <ul className="space-y-2.5 text-sm font-normal text-[#A5A0B8]">
               <li>
                 <a
                   href={CONTACT_3K.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold text-sky-300 transition hover:text-white"
+                  className="inline-flex items-center gap-2 font-medium text-sky-300 transition hover:text-white"
                 >
                   <BrandAppLogo brand="ZALO" size={18} />
                   <span>Zalo: {CONTACT_3K.zaloPhone}</span>
@@ -198,15 +198,15 @@ export function Footer({ settings }: FooterProps) {
 
           {/* Policies & Support */}
           <div>
-            <h3 className="mb-4 text-sm font-bold tracking-wider text-white uppercase">
-              {isEn ? "Guides & Policies" : "Hướng dẫn & Chính sách"}
+            <h3 className="font-heading mb-4 text-sm font-semibold text-white">
+              {isEn ? "Guides & policies" : "Hướng dẫn & chính sách"}
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#A5A0B8]">
+            <ul className="space-y-2.5 text-sm font-normal text-[#A5A0B8]">
               <li>
                 <Link href="/cart" className="transition hover:text-[#C084FC]">
                   {isEn
-                    ? "Cart & Screenshot Order for 3K"
-                    : "Giỏ hàng & Chụp đơn gửi 3K"}
+                    ? "Cart & screenshot order for 3K"
+                    : "Giỏ hàng & chụp đơn gửi 3K"}
                 </Link>
               </li>
               <li>
@@ -214,7 +214,7 @@ export function Footer({ settings }: FooterProps) {
                   href="/cay-thue"
                   className="transition hover:text-[#C084FC]"
                 >
-                  {isEn ? "Game Boosting Price Sheet" : "Bảng giá Cày thuê game"}
+                  {isEn ? "Game boosting price sheet" : "Bảng giá cày thuê game"}
                 </Link>
               </li>
               <li>
@@ -223,7 +223,7 @@ export function Footer({ settings }: FooterProps) {
                   onClick={() => setPolicyModal("terms")}
                   className="transition hover:text-[#C084FC]"
                 >
-                  {isEn ? "How to Order" : "Hướng dẫn đặt nạp"}
+                  {isEn ? "How to order" : "Hướng dẫn đặt nạp"}
                 </button>
               </li>
               <li>
@@ -232,7 +232,7 @@ export function Footer({ settings }: FooterProps) {
                   onClick={() => setPolicyModal("privacy")}
                   className="transition hover:text-[#C084FC]"
                 >
-                  {isEn ? "Privacy Policy" : "Chính sách bảo mật"}
+                  {isEn ? "Privacy policy" : "Chính sách bảo mật"}
                 </button>
               </li>
               <li>
@@ -241,7 +241,7 @@ export function Footer({ settings }: FooterProps) {
                   onClick={() => setPolicyModal("refund")}
                   className="transition hover:text-[#C084FC]"
                 >
-                  {isEn ? "Refund Policy" : "Chính sách hoàn tiền"}
+                  {isEn ? "Refund policy" : "Chính sách hoàn tiền"}
                 </button>
               </li>
             </ul>

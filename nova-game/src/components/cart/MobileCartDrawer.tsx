@@ -31,7 +31,7 @@ export function MobileCartDrawer() {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="k3-btn-primary flex w-full items-center justify-between rounded-2xl px-5 py-3.5 text-sm font-extrabold shadow-2xl"
+            className="k3-btn-primary flex w-full items-center justify-between rounded-2xl px-5 py-3.5 text-sm font-semibold shadow-2xl"
           >
             <span className="flex items-center gap-2">
               <ShoppingCart className="h-4 w-4" />
@@ -39,7 +39,7 @@ export function MobileCartDrawer() {
                 ? `Cart (${summary.totalQuantity} ${summary.totalQuantity === 1 ? "pack" : "packs"})`
                 : `Giỏ hàng (${summary.totalQuantity} gói)`}
             </span>
-            <span className="flex items-center gap-1.5">
+            <span className="font-tech flex items-center gap-1.5 font-semibold">
               {formatVnd(summary.subtotalVnd)}
               <ArrowRight className="h-4 w-4" />
             </span>
@@ -58,7 +58,7 @@ export function MobileCartDrawer() {
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <div className="flex items-center gap-2.5">
                 <ShoppingCart className="h-5 w-5 text-[#C084FC]" />
-                <h2 className="text-base font-extrabold text-white">
+                <h2 className="font-heading text-base font-semibold text-white">
                   {isEn ? "Cart" : "Giỏ hàng"} ({summary.totalQuantity})
                 </h2>
               </div>
@@ -77,12 +77,12 @@ export function MobileCartDrawer() {
                 <div className="space-y-6">
                   <div className="rounded-2xl border border-dashed border-white/15 bg-[#080817]/40 px-4 py-8 text-center">
                     <ShoppingCart className="mx-auto h-10 w-10 text-[#A5A0B8]/40" />
-                    <p className="mt-3 text-base font-bold text-white">
+                    <p className="font-heading mt-3 text-base font-semibold text-white">
                       {isEn
                         ? "Your cart is empty"
                         : "Giỏ hàng của bạn đang trống"}
                     </p>
-                    <p className="mt-1 text-xs text-[#A5A0B8]">
+                    <p className="mt-1 text-xs font-normal leading-relaxed text-[#A5A0B8]">
                       {isEn
                         ? "Browse game top-up prices and add packs you want to screenshot for 3K!"
                         : "Khám phá bảng giá game và thêm gói muốn mua để chụp gửi cho 3K nhé!"}
@@ -90,7 +90,7 @@ export function MobileCartDrawer() {
                     <Link
                       href="/games"
                       onClick={() => setDrawerOpen(false)}
-                      className="k3-btn-primary mt-5 inline-flex rounded-xl px-5 py-2.5 text-xs font-bold"
+                      className="k3-btn-primary mt-5 inline-flex rounded-xl px-5 py-2.5 text-xs font-semibold"
                     >
                       {isEn ? "Browse game prices" : "Khám phá bảng giá game"}
                     </Link>
@@ -126,10 +126,10 @@ export function MobileCartDrawer() {
                           <div className="min-w-0 flex-1">
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <p className="text-[10px] font-bold text-[#C084FC] uppercase">
+                                <p className="text-[11px] font-medium text-[#C084FC]">
                                   {gName}
                                 </p>
-                                <p className="text-xs font-bold text-white">
+                                <p className="font-heading text-xs font-medium text-white">
                                   {pName}
                                 </p>
                               </div>
@@ -158,7 +158,7 @@ export function MobileCartDrawer() {
                                 >
                                   <Minus className="h-3 w-3" />
                                 </button>
-                                <span className="min-w-[20px] text-center text-xs font-bold">
+                                <span className="font-tech min-w-[20px] text-center text-xs font-semibold">
                                   {item.quantity}
                                 </span>
                                 <button
@@ -175,7 +175,7 @@ export function MobileCartDrawer() {
                                   <Plus className="h-3 w-3" />
                                 </button>
                               </div>
-                              <span className="text-sm font-extrabold text-white">
+                              <span className="font-tech text-sm font-semibold text-white">
                                 {formatVnd(item.unitPriceVnd * item.quantity)}
                               </span>
                             </div>
@@ -188,10 +188,10 @@ export function MobileCartDrawer() {
                   {/* Subtotal + Direct Contact */}
                   <div className="rounded-2xl border border-white/10 bg-[#0D0A20] p-4">
                     <div className="mb-3 flex items-center justify-between text-sm">
-                      <span className="font-bold text-white">
+                      <span className="font-heading font-semibold text-white">
                         {isEn ? "Total" : "Tổng cộng"}
                       </span>
-                      <span className="text-lg font-extrabold text-[#C084FC]">
+                      <span className="font-tech text-lg font-bold text-[#C084FC]">
                         {formatVnd(summary.subtotalVnd)}
                       </span>
                     </div>
@@ -211,14 +211,14 @@ export function MobileCartDrawer() {
                   <Link
                     href="/cart"
                     onClick={() => setDrawerOpen(false)}
-                    className="k3-btn-secondary flex-1 rounded-xl py-2.5 text-center text-xs font-bold"
+                    className="k3-btn-secondary flex-1 rounded-xl py-2.5 text-center text-xs font-medium"
                   >
-                    {isEn ? "Open Cart Page" : "Mở trang giỏ hàng"}
+                    {isEn ? "Open cart page" : "Mở trang giỏ hàng"}
                   </Link>
                   <button
                     type="button"
                     onClick={clearCart}
-                    className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-500/20"
+                    className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
                   >
                     {isEn ? "Clear all" : "Xóa hết"}
                   </button>

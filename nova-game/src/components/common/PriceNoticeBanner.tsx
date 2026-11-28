@@ -30,16 +30,16 @@ export function PriceNoticeBanner({
         </div>
         <div className="min-w-0 flex-1 leading-relaxed">
           <p
-            className={`font-extrabold text-amber-300 ${
+            className={`font-heading font-semibold text-amber-300 ${
               compact ? "text-xs sm:text-[13px]" : "text-sm"
             }`}
           >
             {isEn
-              ? "Important Notice About Top-Up Prices:"
+              ? "Important notice about top-up prices:"
               : "Lưu ý quan trọng về giá nạp:"}
           </p>
           <p
-            className={`mt-0.5 text-amber-50/95 ${
+            className={`mt-0.5 font-normal text-amber-50/90 ${
               compact ? "text-xs" : "text-xs sm:text-sm"
             }`}
           >
@@ -47,7 +47,7 @@ export function PriceNoticeBanner({
               <>
                 Top-up prices may change over time if 3K hasn&apos;t had a chance to
                 update them yet. Please{" "}
-                <strong className="font-extrabold text-amber-200 underline decoration-amber-300/60 underline-offset-2">
+                <strong className="font-semibold text-amber-200 underline decoration-amber-300/60 underline-offset-2">
                   message us directly to confirm the latest price
                 </strong>{" "}
                 via{" "}
@@ -55,7 +55,7 @@ export function PriceNoticeBanner({
                   href={CONTACT_3K.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-sky-300 hover:underline"
+                  className="font-medium text-sky-300 hover:underline"
                 >
                   Zalo {CONTACT_3K.zaloPhone}
                 </a>
@@ -64,7 +64,7 @@ export function PriceNoticeBanner({
                   href={CONTACT_3K.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-sky-300 hover:underline"
+                  className="font-medium text-sky-300 hover:underline"
                 >
                   Facebook
                 </a>
@@ -73,7 +73,7 @@ export function PriceNoticeBanner({
                   href={CONTACT_3K.discordUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-indigo-300 hover:underline"
+                  className="font-medium text-indigo-300 hover:underline"
                 >
                   Discord
                 </a>{" "}
@@ -82,7 +82,7 @@ export function PriceNoticeBanner({
                   href={CONTACT_3K.tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-pink-300 hover:underline"
+                  className="font-medium text-pink-300 hover:underline"
                 >
                   TikTok {CONTACT_3K.tiktokUid}
                 </a>{" "}
@@ -92,7 +92,7 @@ export function PriceNoticeBanner({
               <>
                 Giá nạp có thể thay đổi theo thời gian do 3K chưa kịp chỉnh sửa
                 hoặc giá chưa cập nhật kịp. Mọi người vui lòng{" "}
-                <strong className="font-extrabold text-amber-200 underline decoration-amber-300/60 underline-offset-2">
+                <strong className="font-semibold text-amber-200 underline decoration-amber-300/60 underline-offset-2">
                   nhắn tin liên hệ trực tiếp để xác nhận lại giá
                 </strong>{" "}
                 qua{" "}
@@ -100,7 +100,7 @@ export function PriceNoticeBanner({
                   href={CONTACT_3K.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-sky-300 hover:underline"
+                  className="font-medium text-sky-300 hover:underline"
                 >
                   Zalo {CONTACT_3K.zaloPhone}
                 </a>
@@ -109,7 +109,7 @@ export function PriceNoticeBanner({
                   href={CONTACT_3K.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-sky-300 hover:underline"
+                  className="font-medium text-sky-300 hover:underline"
                 >
                   Facebook
                 </a>
@@ -118,7 +118,7 @@ export function PriceNoticeBanner({
                   href={CONTACT_3K.discordUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-indigo-300 hover:underline"
+                  className="font-medium text-indigo-300 hover:underline"
                 >
                   Discord
                 </a>{" "}
@@ -127,7 +127,7 @@ export function PriceNoticeBanner({
                   href={CONTACT_3K.tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-pink-300 hover:underline"
+                  className="font-medium text-pink-300 hover:underline"
                 >
                   TikTok {CONTACT_3K.tiktokUid}
                 </a>{" "}

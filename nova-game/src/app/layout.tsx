@@ -9,11 +9,11 @@ import { getDb, getResolvedGames } from "@/lib/database/store";
 
 export const metadata: Metadata = {
   title: {
-    default: "3K Game | Nền Tảng Nạp Game Đa Tựa Game Chuyên Nghiệp",
+    default: "3K Game | Nền tảng nạp đa tựa game chuyên nghiệp",
     template: "%s | 3K Game",
   },
   description:
-    "Nạp game nhanh chóng – An toàn – Giá tốt nhất! Hỗ trợ Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE qua LOGIN & UID chính hãng bởi 3K Gaming Services.",
+    "Nạp game nhanh chóng, an toàn và giá tốt nhất. Hỗ trợ Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE qua LOGIN & UID chính hãng bởi 3K Gaming Services.",
   keywords: [
     "3K Game",
     "nạp game",
@@ -49,7 +49,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>

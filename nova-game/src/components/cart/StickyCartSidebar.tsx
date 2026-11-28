@@ -24,10 +24,10 @@ export function StickyCartSidebar() {
         <div className="flex items-center gap-2">
           <span className="h-5 w-1 rounded-full bg-gradient-to-b from-[#8B5CF6] to-[#EC4899]" />
           <div>
-            <h2 className="text-sm font-extrabold text-white">
-              {isEn ? "Order Summary" : "Thông tin đơn hàng"}
+            <h2 className="font-heading text-sm font-semibold text-white">
+              {isEn ? "Order summary" : "Thông tin đơn hàng"}
             </h2>
-            <p className="text-[11px] text-[#A5A0B8]">
+            <p className="text-[11px] font-normal text-[#A5A0B8]">
               {isEn
                 ? `${summary.totalQuantity} ${summary.totalQuantity === 1 ? "pack" : "packs"} selected`
                 : `${summary.totalQuantity} gói đã chọn`}
@@ -38,7 +38,7 @@ export function StickyCartSidebar() {
           <button
             type="button"
             onClick={clearCart}
-            className="text-xs font-semibold text-rose-300 transition hover:text-rose-200"
+            className="text-xs font-medium text-rose-300 transition hover:text-rose-200"
           >
             {isEn ? "Clear all" : "Xóa hết"}
           </button>
@@ -48,10 +48,10 @@ export function StickyCartSidebar() {
       {items.length === 0 ? (
         <div className="my-5 rounded-2xl border border-dashed border-white/15 bg-[#080817]/40 px-4 py-7 text-center">
           <ShoppingCart className="mx-auto h-8 w-8 text-[#A5A0B8]/50" />
-          <p className="mt-2.5 text-sm font-bold text-white">
+          <p className="font-heading mt-2.5 text-sm font-semibold text-white">
             {isEn ? "Cart is empty" : "Giỏ hàng trống"}
           </p>
-          <p className="mt-1 text-xs text-[#A5A0B8]">
+          <p className="mt-1 text-xs font-normal leading-relaxed text-[#A5A0B8]">
             {isEn
               ? "Select packs on the left to calculate your total and screenshot for 3K."
               : "Chọn gói nạp bên trái để tính tổng giá và chụp gửi cho 3K."}
@@ -70,13 +70,13 @@ export function StickyCartSidebar() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <span className="text-[10px] font-bold tracking-wider text-[#C084FC] uppercase">
+                      <span className="text-[11px] font-medium text-[#C084FC]">
                         {gName.includes(`(${item.topUpType}`) ||
-                        gName.includes("(STANDARD LOGIN")
+                        gName.includes("LOGIN)")
                           ? gName
                           : `${gName} · ${item.topUpType}`}
                       </span>
-                      <p className="mt-0.5 text-xs font-bold text-white">
+                      <p className="font-heading mt-0.5 text-xs font-medium text-white">
                         {pName}
                       </p>
                     </div>
@@ -102,7 +102,7 @@ export function StickyCartSidebar() {
                       >
                         <Minus className="h-3 w-3" />
                       </button>
-                      <span className="min-w-[20px] text-center text-xs font-bold text-white">
+                      <span className="font-tech min-w-[20px] text-center text-xs font-semibold text-white">
                         {item.quantity}
                       </span>
                       <button
@@ -116,7 +116,7 @@ export function StickyCartSidebar() {
                         <Plus className="h-3 w-3" />
                       </button>
                     </div>
-                    <span className="text-sm font-extrabold text-white">
+                    <span className="font-tech text-sm font-semibold text-white">
                       {formatVnd(item.unitPriceVnd * item.quantity)}
                     </span>
                   </div>
@@ -132,15 +132,15 @@ export function StickyCartSidebar() {
                   ? `Subtotal (${summary.totalQuantity} ${summary.totalQuantity === 1 ? "pack" : "packs"})`
                   : `Tạm tính (${summary.totalQuantity} gói)`}
               </span>
-              <span className="font-semibold text-white">
+              <span className="font-tech font-medium text-white">
                 {formatVnd(summary.subtotalVnd)}
               </span>
             </div>
             <div className="flex items-center justify-between border-t border-white/10 pt-2.5 text-sm">
-              <span className="font-bold text-white">
+              <span className="font-heading font-semibold text-white">
                 {isEn ? "Total" : "Tổng cộng"}
               </span>
-              <span className="text-lg font-extrabold text-[#C084FC]">
+              <span className="font-tech text-lg font-bold text-[#C084FC]">
                 {formatVnd(summary.subtotalVnd)}
               </span>
             </div>
@@ -160,7 +160,7 @@ export function StickyCartSidebar() {
       {items.length > 0 && (
         <Link
           href="/cart"
-          className="k3-btn-secondary mt-2.5 flex items-center justify-center rounded-xl py-2.5 text-xs font-bold"
+          className="k3-btn-secondary mt-2.5 flex items-center justify-center rounded-xl py-2.5 text-xs font-medium"
         >
           {isEn
             ? "Open cart page (easy screenshot)"

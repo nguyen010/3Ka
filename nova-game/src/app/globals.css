@@ -13,7 +13,9 @@
   --color-text-secondary: #A5A0B8;
   --color-success: #22C55E;
   --color-warning: #FBBF24;
-  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-tech: "Space Grotesk", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
 }
 
 :root {
@@ -37,10 +39,30 @@ html {
 body {
   background-color: #0A0B12;
   color: #ffffff;
-  font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeSpeed;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Heading & Tech Typography Hierarchy */
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.font-tech {
+  font-family: var(--font-tech);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
 }
 
 /* Zero-lag translucent dark glass surface letting Hsin wallpaper shine cleanly around & behind cards */

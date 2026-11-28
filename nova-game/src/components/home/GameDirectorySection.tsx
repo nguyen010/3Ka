@@ -29,7 +29,7 @@ function GameIconTile({ game, lang }: { game: Game; lang: "vi" | "en" }) {
           className="h-full w-full object-cover"
         />
       </div>
-      <span className="mt-2 line-clamp-2 text-xs font-semibold leading-snug text-[#E2DCF7] transition-colors group-hover:text-white sm:mt-2.5 sm:text-[13px]">
+      <span className="mt-2 line-clamp-2 text-xs font-medium leading-snug text-[#E2DCF7] transition-colors group-hover:text-white sm:mt-2.5 sm:text-[13px]">
         {displayName}
       </span>
     </Link>
@@ -50,8 +50,8 @@ export function GameDirectorySection({
     >
       {/* Main Section Title */}
       <div className="mb-8 text-center sm:mb-10">
-        <h2 className="text-2xl font-extrabold tracking-wider text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-3xl">
-          {isEn ? "GAME TOP-UP" : "NẠP GAME"}
+        <h2 className="font-tech text-2xl font-bold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-3xl">
+          {isEn ? "Game top-up" : "Nạp game"}
         </h2>
         <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#EC4899]" />
       </div>
@@ -60,23 +60,21 @@ export function GameDirectorySection({
         {/* BLOCK 1: LOGIN TOP-UP */}
         <div>
           <div className="mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-            <h3 className="flex flex-wrap items-center gap-1.5 text-sm font-extrabold tracking-wide text-white uppercase sm:gap-2 sm:text-lg">
+            <h3 className="font-heading flex flex-wrap items-center gap-1.5 text-base font-semibold text-white sm:gap-2 sm:text-xl">
               <Flame className="h-4 w-4 shrink-0 text-amber-400 sm:h-5 sm:w-5" />
               <span>
                 {isEn
-                  ? "HOTTEST & MOST POPULAR TOP-UP GAMES"
-                  : "CÁC TỰA GAME HOT - ĐƯỢC SĂN ĐÓN - NẠP NHIỀU NHẤT"}
+                  ? "Most popular top-up games"
+                  : "Các tựa game hot được săn đón nhiều nhất"}
               </span>
-              <Flame className="h-4 w-4 shrink-0 text-amber-400 sm:h-5 sm:w-5" />
             </h3>
-            <p className="mt-1 flex items-start gap-1.5 text-[11px] font-bold tracking-wide text-amber-200 uppercase sm:items-center sm:text-[13px]">
+            <p className="mt-1 flex items-start gap-1.5 text-xs font-medium text-amber-200/95 sm:items-center sm:text-sm">
               <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FBBF24] sm:mt-0" />
               <span>
                 {isEn
-                  ? `LOGIN TOP-UP CHEAPER THAN UID · PROCESSED VIA OFFICIAL CHANNELS (${loginGames.length} GAMES)`
-                  : `NẠP LOGIN RẺ HƠN UID - XỬ LÝ QUA NHÀ PHÁT HÀNH CHÍNH THỨC (${loginGames.length} TỰA GAME)`}
+                  ? `LOGIN top-up at better rates than UID — processed via official channels (${loginGames.length} games)`
+                  : `Nạp LOGIN tiết kiệm hơn UID — xử lý qua nhà phát hành chính thức (${loginGames.length} tựa game)`}
               </span>
-              <Sparkles className="mt-0.5 hidden h-3.5 w-3.5 shrink-0 text-[#FBBF24] sm:inline" />
             </p>
           </div>
 
@@ -92,23 +90,21 @@ export function GameDirectorySection({
         {/* BLOCK 2: UID TOP-UP */}
         <div>
           <div className="mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-            <h3 className="flex flex-wrap items-center gap-1.5 text-sm font-extrabold tracking-wide text-white uppercase sm:gap-2 sm:text-lg">
+            <h3 className="font-heading flex flex-wrap items-center gap-1.5 text-base font-semibold text-white sm:gap-2 sm:text-xl">
               <Flame className="h-4 w-4 shrink-0 text-amber-400 sm:h-5 sm:w-5" />
               <span>
                 {isEn
-                  ? "INSTANT UID TOP-UP GAMES"
-                  : "CÁC TỰA GAME HOT - ĐƯỢC SĂN ĐÓN - NẠP NHIỀU NHẤT"}
+                  ? "Instant UID top-up games"
+                  : "Các tựa game nạp UID siêu tốc"}
               </span>
-              <Flame className="h-4 w-4 shrink-0 text-amber-400 sm:h-5 sm:w-5" />
             </h3>
-            <p className="mt-1 flex items-start gap-1.5 text-[11px] font-bold tracking-wide text-pink-300 uppercase sm:items-center sm:text-[13px]">
+            <p className="mt-1 flex items-start gap-1.5 text-xs font-medium text-pink-200/95 sm:items-center sm:text-sm">
               <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FBBF24] sm:mt-0" />
               <span>
                 {isEn
-                  ? `INSTANT 1S UID TOP-UP · PROCESSED VIA OFFICIAL CHANNELS (${uidGames.length} GAMES)`
-                  : `NẠP UID TỐC ĐỘ 1S - XỬ LÝ QUA NHÀ PHÁT HÀNH CHÍNH THỨC (${uidGames.length} TỰA GAME)`}
+                  ? `Instant 1s UID top-up — processed via official channels (${uidGames.length} games)`
+                  : `Nạp UID tốc độ 1 giây — xử lý qua nhà phát hành chính thức (${uidGames.length} tựa game)`}
               </span>
-              <Sparkles className="mt-0.5 hidden h-3.5 w-3.5 shrink-0 text-[#FBBF24] sm:inline" />
             </p>
           </div>
 

@@ -533,7 +533,7 @@ export function createInitialSeedData(): DatabaseState {
   const gameZzz: Game = {
     id: "game_zzz",
     slug: "zenless-zone-zero",
-    name: "Zenless Zone Zero (LOGIN THƯỜNG)",
+    name: "Zenless Zone Zero (LOGIN thường)",
     subtitle: "HoYoverse · New Eridu Monochrome",
     topUpType: "LOGIN",
     categoryId: "cat_login",
@@ -636,7 +636,7 @@ export function createInitialSeedData(): DatabaseState {
   const gameZzzSteam: Game = {
     id: "game_zzz_steam",
     slug: "zenless-zone-zero-steam",
-    name: "Zenless Zone Zero (LOGIN STEAM)",
+    name: "Zenless Zone Zero (LOGIN Steam)",
     subtitle: "HoYoverse · Kênh LOGIN Steam Giá Tốt",
     topUpType: "LOGIN",
     categoryId: "cat_login",
@@ -866,9 +866,9 @@ export function createInitialSeedData(): DatabaseState {
       {
         id: "cat_login",
         slug: "login-top-up",
-        name: "NẠP LOGIN",
+        name: "Nạp LOGIN",
         description:
-          "NẠP LOGIN RẺ HƠN UID - XỬ LÝ QUA NHÀ PHÁT HÀNH CHÍNH THỨC",
+          "Nạp LOGIN tiết kiệm hơn UID — xử lý qua nhà phát hành chính thức",
         topUpType: "LOGIN",
         sortOrder: 1,
         isActive: true,
@@ -876,9 +876,9 @@ export function createInitialSeedData(): DatabaseState {
       {
         id: "cat_uid",
         slug: "uid-top-up",
-        name: "NẠP UID",
+        name: "Nạp UID",
         description:
-          "NẠP UID TỐC ĐỘ 1S - XỬ LÝ QUA NHÀ PHÁT HÀNH CHÍNH THỨC",
+          "Nạp UID tốc độ 1 giây — xử lý qua nhà phát hành chính thức",
         topUpType: "UID",
         sortOrder: 2,
         isActive: true,
@@ -3212,10 +3212,10 @@ export function createInitialSeedData(): DatabaseState {
         "Nền tảng nạp đa tựa game chuẩn quốc tế dành cho cộng đồng game thủ Việt. Hỗ trợ cả LOGIN & UID chính hãng, theo dõi đơn hàng theo thời gian thực và chăm sóc 1-1 bởi đội ngũ 3K.",
       heroBannerUrl: "/images/hero-cosmic.jpg",
       ownerName: "3K",
-      ownerSubtitle: "GAMING SERVICES",
+      ownerSubtitle: "Dịch vụ gaming 3K",
       ownerAvatarUrl: "/images/owner-3k.jpg",
       ownerBadgeUrl: "/images/owner-badge.png",
-      ownerDescription: "Nạp game WUWA, GENSHIN, ZZZ, HSR, PGR",
+      ownerDescription: "Nạp game WuWa, Genshin, ZZZ, HSR, PGR",
       ownerAdditionalService: "Cày map và sự kiện theo yêu cầu",
       ownerSupportMessage: "Hỗ trợ tận tâm · Xử lý minh bạch · Có thể cấp bill đầy đủ 💜",
       donationTitle: "💛 Ủng hộ cho 3K",
@@ -3224,7 +3224,7 @@ export function createInitialSeedData(): DatabaseState {
       donationButtonLabel: "Donate qua ngân hàng / WeScan",
       donationButtonUrl: "https://wescan.vn/3K",
       donationQrUrl: "/images/donate-qr.png",
-      donationQrLabel: "QUÉT QR ĐỂ ỦNG HỘ",
+      donationQrLabel: "Quét mã QR để ủng hộ",
       footerDescription:
         "3K Game tự hào là nền tảng nạp game & dịch vụ game uy tín dành cho cộng đồng game thủ Việt. Minh bạch giá cả, quy trình an toàn, bảo mật tài khoản tối đa và hỗ trợ tận tình mỗi ngày.",
       supportHours: "08:00 – 02:00 hàng ngày",

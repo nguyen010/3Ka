@@ -4,7 +4,8 @@ export type Language = "vi" | "en";
 
 const GAME_NAME_EN: Record<string, string> = {
   "thien-tinh-ky-vuc": "Miliastra Wonderland (LOGIN)",
-  "zenless-zone-zero": "Zenless Zone Zero (STANDARD LOGIN)",
+  "zenless-zone-zero": "Zenless Zone Zero (Standard LOGIN)",
+  "zenless-zone-zero-steam": "Zenless Zone Zero (Steam LOGIN)",
   "dau-la-dai-luc-the-gioi-san-hon": "Soul Land: Hunter World (LOGIN)",
   "honor-of-kings": "Honor Of Kings - Global (UID)",
 };
@@ -106,8 +107,10 @@ const CATEGORY_NAME_EN: Record<string, string> = {
   "Ridu Chào Đón": "Eridu Welcome Gift",
   "Thẻ Tháng & Companion Handbook": "Monthly Pass & Companion Handbook",
   "Riftcrystal (x2 Lần Đầu)": "Riftcrystal (x2 First-Time)",
-  "NẠP LOGIN": "LOGIN TOP-UP",
-  "NẠP UID": "UID TOP-UP",
+  "NẠP LOGIN": "LOGIN top-up",
+  "NẠP UID": "UID top-up",
+  "Nạp LOGIN": "LOGIN top-up",
+  "Nạp UID": "UID top-up",
 };
 
 const PRODUCT_EXACT_EN: Record<string, string> = {
@@ -227,7 +230,10 @@ export function localizeStoredGameName(rawName: string, lang: Language): string 
   if (lang === "vi") return rawName;
   return rawName
     .replace("Thiên Tinh Kỳ Vực", "Miliastra Wonderland")
-    .replace("LOGIN THƯỜNG", "STANDARD LOGIN")
+    .replace("LOGIN THƯỜNG", "Standard LOGIN")
+    .replace("LOGIN thường", "Standard LOGIN")
+    .replace("LOGIN STEAM", "Steam LOGIN")
+    .replace("LOGIN Steam", "Steam LOGIN")
     .replace("Đấu La Đại Lục: Thế Giới Săn Hồn", "Soul Land: Hunter World")
     .replace("Quốc Tế", "Global");
 }

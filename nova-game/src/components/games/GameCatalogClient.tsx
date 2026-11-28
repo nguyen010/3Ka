@@ -97,16 +97,16 @@ export function GameCatalogClient({
       >
         <div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.22em] text-[#C084FC] uppercase">
+            <span className="font-tech inline-flex items-center gap-1.5 text-xs font-medium text-[#C084FC]">
               <Sparkles className="h-3.5 w-3.5 text-[#EC4899]" />
-              3K GAME CATALOG
+              {isEn ? "3K Game catalog" : "Danh mục 3K Game"}
             </span>
-            <h1 className="mt-2 text-2xl font-extrabold text-white sm:text-4xl">
+            <h1 className="font-heading mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
               {isEn
-                ? "Official Game Top-Up Catalog"
-                : "Kho Tựa Game Nạp Chính Hãng"}
+                ? "Official game top-up catalog"
+                : "Kho tựa game nạp chính hãng"}
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-[#A5A0B8]">
+            <p className="mt-2 max-w-2xl text-sm font-normal leading-relaxed text-[#A5A0B8]">
               {isEn
                 ? "Pick your favorite game to view detailed pack prices, add packs to your cart, and contact 3K directly."
                 : "Chọn tựa game yêu thích để xem bảng giá chi tiết theo từng mốc, thêm nhiều gói vào giỏ hàng và liên hệ 3K nhanh chóng."}
@@ -114,11 +114,11 @@ export function GameCatalogClient({
           </div>
 
           <div className="flex flex-wrap gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-3.5 py-1.5 font-semibold text-[#E9D5FF]">
+            <span className="font-tech inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-3.5 py-1.5 font-medium text-[#E9D5FF]">
               <Flame className="h-3.5 w-3.5 text-[#FBBF24]" />
               {games.length} {isEn ? "games" : "tựa game"}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-semibold text-[#A5A0B8]">
+            <span className="font-tech inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-medium text-[#A5A0B8]">
               <Clock className="h-3.5 w-3.5 text-[#22C55E]" />
               {isEn ? "From " : "Giá từ "}
               {formatVnd(Math.min(...games.map((g) => g.minPriceVnd)))}
@@ -151,7 +151,7 @@ export function GameCatalogClient({
                 key={t}
                 type="button"
                 onClick={() => setTypeFilter(t)}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
+                className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition ${
                   typeFilter === t
                     ? "border-[#A855F7] bg-[#8B5CF6]/25 text-white shadow-[0_0_16px_rgba(139,92,246,0.3)]"
                     : "border-white/10 bg-[#080817]/60 text-[#A5A0B8] hover:text-white"
@@ -171,26 +171,26 @@ export function GameCatalogClient({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
               aria-label={isEn ? "Sort games" : "Sắp xếp game"}
-              className="w-full appearance-none rounded-xl border border-white/12 bg-[#080817]/80 py-2.5 pr-4 pl-9 text-xs font-semibold text-white focus:border-[#A855F7] focus:outline-none"
+              className="w-full appearance-none rounded-xl border border-white/12 bg-[#080817]/80 py-2.5 pr-4 pl-9 text-xs font-medium text-white focus:border-[#A855F7] focus:outline-none"
             >
               <option value="popular">
-                {isEn ? "Most Popular" : "Phổ biến nhất"}
+                {isEn ? "Most popular" : "Phổ biến nhất"}
               </option>
               <option value="featured">
-                {isEn ? "Featured" : "Nổi bật (Featured)"}
+                {isEn ? "Featured" : "Nổi bật"}
               </option>
               <option value="price_asc">
                 {isEn
-                  ? "Starting Price: Low → High"
-                  : "Giá khởi điểm: Thấp → Cao"}
+                  ? "Starting price: Low to high"
+                  : "Giá khởi điểm: Thấp đến cao"}
               </option>
               <option value="price_desc">
                 {isEn
-                  ? "Starting Price: High → Low"
-                  : "Giá khởi điểm: Cao → Thấp"}
+                  ? "Starting price: High to low"
+                  : "Giá khởi điểm: Cao đến thấp"}
               </option>
               <option value="recent">
-                {isEn ? "Recently Added" : "Mới thêm gần đây"}
+                {isEn ? "Recently added" : "Mới thêm gần đây"}
               </option>
             </select>
           </div>
@@ -202,7 +202,7 @@ export function GameCatalogClient({
             <button
               type="button"
               onClick={() => setCategoryFilter("ALL")}
-              className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
+              className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
                 categoryFilter === "ALL"
                   ? "bg-[#8B5CF6] text-white"
                   : "bg-white/5 text-[#A5A0B8] hover:bg-white/10 hover:text-white"
@@ -215,7 +215,7 @@ export function GameCatalogClient({
                 key={cat.id}
                 type="button"
                 onClick={() => setCategoryFilter(cat.id)}
-                className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
                   categoryFilter === cat.id
                     ? "bg-[#8B5CF6] text-white"
                     : "bg-white/5 text-[#A5A0B8] hover:bg-white/10 hover:text-white"
@@ -231,12 +231,12 @@ export function GameCatalogClient({
       {/* Results Grid */}
       {filteredGames.length === 0 ? (
         <div className="k3-glass rounded-3xl p-12 text-center">
-          <p className="text-lg font-bold text-white">
+          <p className="font-heading text-lg font-semibold text-white">
             {isEn
               ? "No games match your filters"
               : "Không tìm thấy tựa game nào khớp bộ lọc"}
           </p>
-          <p className="mt-2 text-sm text-[#A5A0B8]">
+          <p className="mt-2 text-sm font-normal text-[#A5A0B8]">
             {isEn
               ? 'Try clearing your search keyword or switching back to "All" to view the full catalog.'
               : 'Thử xóa từ khóa hoặc chuyển về "Tất cả" để xem toàn bộ danh sách game.'}
@@ -248,7 +248,7 @@ export function GameCatalogClient({
               setTypeFilter("ALL");
               setCategoryFilter("ALL");
             }}
-            className="k3-btn-primary mt-5 rounded-xl px-5 py-2.5 text-xs font-bold"
+            className="k3-btn-primary mt-5 rounded-xl px-5 py-2.5 text-xs font-semibold"
           >
             {isEn ? "Reset filters" : "Đặt lại bộ lọc"}
           </button>

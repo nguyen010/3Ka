@@ -23,30 +23,30 @@ interface CayThueClientProps {
 
 const SERVICES_VI = [
   {
-    title: "Chạy Map 100% & Khám Phá Thế Giới",
+    title: "Chạy map 100% & khám phá thế giới",
     desc: "Thu thập rương, Sonance Casket / Thần Đồng, điểm dịch chuyển cho Wuthering Waves, Genshin Impact.",
   },
   {
-    title: "Cày Sự Kiện & Nhiệm Vụ Cốt Truyện",
+    title: "Cày sự kiện & nhiệm vụ cốt truyện",
     desc: "Hoàn thành nhanh các sự kiện giới hạn thời gian để bạn không bỏ lỡ bất kỳ nguyên thạch / Astrites nào.",
   },
   {
-    title: "Chăm Acc & Đẩy Tiến Độ Hàng Ngày",
+    title: "Chăm acc & đẩy tiến độ hàng ngày",
     desc: "Xả nhựa/Waveplate, làm nhiệm vụ ngày, vượt Tháp / La Hoàn / Vũ Trụ Mô Phỏng thủ công 100%.",
   },
 ];
 
 const SERVICES_EN = [
   {
-    title: "100% Map Exploration & Collectibles",
+    title: "100% map exploration & collectibles",
     desc: "Chests, Sonance Caskets / Oculi, resonance beacons & waypoints for Wuthering Waves & Genshin Impact.",
   },
   {
-    title: "Limited Events & Story Quests",
+    title: "Limited events & story quests",
     desc: "Fast completion of time-limited events and story chapters so you never miss any Astrites or Primogems.",
   },
   {
-    title: "Daily Maintenance & Endgame Clears",
+    title: "Daily maintenance & endgame clears",
     desc: "Waveplate/Resin spending, daily commissions, Tower of Adversity / Spiral Abyss / Simulated Universe 100% by hand.",
   },
 ];
@@ -62,26 +62,26 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
       <div className="mb-5">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#101119]/85 px-3.5 py-2 text-xs font-bold text-slate-100 transition-colors hover:border-[#C084FC]/60 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#101119]/85 px-3.5 py-2 text-xs font-medium text-slate-100 transition-colors hover:border-[#C084FC]/60 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          {isEn ? "Back to Home" : "Quay lại Trang chủ"}
+          {isEn ? "Back to home" : "Quay lại trang chủ"}
         </Link>
       </div>
 
       <div className="k3-glass rounded-3xl p-5 sm:p-8">
         <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A855F7]/40 bg-[#8B5CF6]/15 px-3 py-1 text-[11px] font-bold tracking-wider text-[#C084FC] uppercase">
+            <span className="font-tech inline-flex items-center gap-1.5 rounded-full border border-[#A855F7]/40 bg-[#8B5CF6]/15 px-3 py-1 text-xs font-medium text-[#C084FC]">
               <Swords className="h-3.5 w-3.5" />
               {isEn ? "Service by 3K" : "Dịch vụ bởi 3K"}
             </span>
-            <h1 className="mt-2.5 text-2xl font-extrabold text-white sm:text-3xl">
+            <h1 className="font-heading mt-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               {isEn
-                ? "Game Boosting – Map Exploration & Events"
-                : "Cày Thuê Game – Chạy Map & Sự Kiện"}
+                ? "Game boosting – Map exploration & events"
+                : "Cày thuê game – Chạy map & sự kiện"}
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-[#A5A0B8]">
+            <p className="mt-1.5 max-w-2xl text-sm font-normal leading-relaxed text-[#A5A0B8]">
               {isEn
                 ? "100% hand-played with zero third-party tools. Supporting Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero & PGR."
                 : "Cày tay 100%, không dùng phần mềm thứ ba, hỗ trợ Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero và PGR."}
@@ -93,7 +93,7 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
               href={CONTACT_3K.zaloUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#0068FF]/50 bg-[#0068FF]/18 px-3.5 py-2.5 text-xs font-extrabold text-white transition-colors hover:border-[#0068FF] hover:bg-[#0068FF]/30 sm:px-4"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#0068FF]/50 bg-[#0068FF]/18 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#0068FF] hover:bg-[#0068FF]/30 sm:px-4"
             >
               <BrandAppLogo brand="ZALO" size={20} />
               <span>Zalo: {CONTACT_3K.zaloPhone}</span>
@@ -103,7 +103,7 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
               href={facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#1877F2]/45 bg-[#1877F2]/15 px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:border-[#1877F2] hover:bg-[#1877F2]/28 sm:px-4"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#1877F2]/45 bg-[#1877F2]/15 px-3.5 py-2.5 text-xs font-medium text-white transition-colors hover:border-[#1877F2] hover:bg-[#1877F2]/28 sm:px-4"
             >
               <BrandAppLogo brand="FACEBOOK" size={20} />
               <span>Facebook 3K</span>
@@ -113,7 +113,7 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
               href={CONTACT_3K.facebookPageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:border-sky-400 hover:bg-sky-500/25 sm:px-4"
+              className="inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3.5 py-2.5 text-xs font-medium text-white transition-colors hover:border-sky-400 hover:bg-sky-500/25 sm:px-4"
             >
               <BrandAppLogo brand="FACEBOOK_PAGE" size={20} />
               <span>Fanpage</span>
@@ -123,7 +123,7 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
               href={discordUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#5865F2]/45 bg-[#5865F2]/15 px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:border-[#5865F2] hover:bg-[#5865F2]/28 sm:px-4"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#5865F2]/45 bg-[#5865F2]/15 px-3.5 py-2.5 text-xs font-medium text-white transition-colors hover:border-[#5865F2] hover:bg-[#5865F2]/28 sm:px-4"
             >
               <BrandAppLogo brand="DISCORD" size={20} />
               <span>Discord Server</span>
@@ -133,7 +133,7 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
               href={CONTACT_3K.tiktokUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#FF0050]/45 bg-[#FF0050]/14 px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:border-[#FF0050] hover:bg-[#FF0050]/25 sm:px-4"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#FF0050]/45 bg-[#FF0050]/14 px-3.5 py-2.5 text-xs font-medium text-white transition-colors hover:border-[#FF0050] hover:bg-[#FF0050]/25 sm:px-4"
             >
               <BrandAppLogo brand="TIKTOK" size={20} />
               <span>TikTok: {CONTACT_3K.tiktokUid}</span>
@@ -149,11 +149,11 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
               key={item.title}
               className="rounded-2xl border border-white/10 bg-[#100D25] p-4"
             >
-              <p className="flex items-center gap-2 text-sm font-bold text-white">
+              <p className="font-heading flex items-center gap-2 text-sm font-semibold text-white">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22C55E]" />
                 {item.title}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#A5A0B8]">
+              <p className="mt-1.5 text-xs font-normal leading-relaxed text-[#A5A0B8]">
                 {item.desc}
               </p>
             </div>
@@ -163,15 +163,15 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
         {/* Real Price Board Image */}
         <div className="mt-8">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h2 className="text-base font-extrabold text-white">
+            <h2 className="font-heading text-base font-semibold text-white sm:text-lg">
               {isEn
-                ? "Detailed Boosting Price Sheet"
-                : "Bảng Giá Cày Thuê Chi Tiết"}
+                ? "Detailed boosting price sheet"
+                : "Bảng giá cày thuê chi tiết"}
             </h2>
             <button
               type="button"
               onClick={() => setZoomOpen(true)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-[#E2DCF7] hover:bg-[#8B5CF6]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-[#E2DCF7] hover:bg-[#8B5CF6]"
             >
               <ZoomIn className="h-3.5 w-3.5" />
               {isEn ? "Enlarge" : "Xem phóng to"}

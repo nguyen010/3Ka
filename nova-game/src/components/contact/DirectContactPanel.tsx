@@ -69,7 +69,7 @@ export function DirectContactPanel({
                 : "Bạn chỉ cần dán hoặc chụp ảnh gửi qua Zalo / Facebook / Discord / TikTok cho 3K!"
             )
           }
-          className="k3-btn-primary flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-extrabold whitespace-nowrap"
+          className="k3-btn-primary flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold whitespace-nowrap"
         >
           {copiedKey === "order" ? (
             <>
@@ -87,23 +87,23 @@ export function DirectContactPanel({
 
       {/* Screenshot / Direct Contact Box */}
       <div className="rounded-2xl border border-[#8B5CF6]/30 bg-[#100D25]/95 p-3">
-        <div className="flex items-center gap-1.5 text-xs font-extrabold text-white">
+        <div className="font-heading flex items-center gap-1.5 text-xs font-semibold text-white">
           <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#C084FC]" />
           <span>
             {isEn
-              ? "Contact 3K to Order & Get Bank Info"
+              ? "Contact 3K to order & get bank info"
               : "Liên hệ 3K đặt nạp & nhận STK"}
           </span>
         </div>
-        <p className="mt-1 flex items-start gap-1.5 text-[11px] leading-relaxed text-[#A5A0B8]">
+        <p className="mt-1 flex items-start gap-1.5 text-[11px] font-normal leading-relaxed text-[#A5A0B8]">
           <Camera className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#EC4899]" />
           {isEn ? (
             <span>
               This site is for price browsing only. Please{" "}
-              <strong className="text-white">screenshot your cart</strong> or{" "}
-              <strong className="text-white">copy your order</strong> and send it
+              <strong className="font-medium text-white">screenshot your cart</strong> or{" "}
+              <strong className="font-medium text-white">copy your order</strong> and send it
               to 3K to{" "}
-              <strong className="text-amber-300">
+              <strong className="font-medium text-amber-300">
                 confirm the latest price
               </strong>{" "}
               &amp; receive transfer info:
@@ -111,9 +111,9 @@ export function DirectContactPanel({
           ) : (
             <span>
               Web chỉ để xem giá. Hãy{" "}
-              <strong className="text-white">chụp giỏ hàng</strong> hoặc{" "}
-              <strong className="text-white">sao chép đơn</strong> gửi 3K để{" "}
-              <strong className="text-amber-300">
+              <strong className="font-medium text-white">chụp giỏ hàng</strong> hoặc{" "}
+              <strong className="font-medium text-white">sao chép đơn</strong> gửi 3K để{" "}
+              <strong className="font-medium text-amber-300">
                 xác nhận lại giá mới nhất
               </strong>{" "}
               &amp; nhận thông tin chuyển khoản:
@@ -131,8 +131,8 @@ export function DirectContactPanel({
               className="flex min-w-0 flex-1 items-center gap-2 text-white"
             >
               <BrandAppLogo brand="ZALO" size={18} />
-              <span className="whitespace-nowrap text-xs font-bold">
-                Zalo: <span className="text-sky-300">{CONTACT_3K.zaloPhone}</span>
+              <span className="whitespace-nowrap text-xs font-medium">
+                Zalo: <span className="font-tech font-semibold text-sky-300">{CONTACT_3K.zaloPhone}</span>
               </span>
             </a>
             <button
@@ -167,7 +167,7 @@ export function DirectContactPanel({
               href={CONTACT_3K.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#1877F2]/40 bg-[#1877F2]/12 px-2 py-2 text-xs font-bold whitespace-nowrap text-white transition-colors hover:border-[#1877F2]/80 hover:bg-[#1877F2]/22"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#1877F2]/40 bg-[#1877F2]/12 px-2 py-2 text-xs font-medium whitespace-nowrap text-white transition-colors hover:border-[#1877F2]/80 hover:bg-[#1877F2]/22"
             >
               <BrandAppLogo brand="FACEBOOK" size={18} />
               <span>Facebook</span>
@@ -176,7 +176,7 @@ export function DirectContactPanel({
               href={CONTACT_3K.facebookPageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/12 px-2 py-2 text-xs font-bold whitespace-nowrap text-white transition-colors hover:border-sky-400/75 hover:bg-sky-500/22"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/12 px-2 py-2 text-xs font-medium whitespace-nowrap text-white transition-colors hover:border-sky-400/75 hover:bg-sky-500/22"
             >
               <BrandAppLogo brand="FACEBOOK_PAGE" size={18} />
               <span>Fanpage</span>
@@ -188,7 +188,7 @@ export function DirectContactPanel({
             href={CONTACT_3K.discordUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-2 rounded-xl border border-[#5865F2]/40 bg-[#5865F2]/14 px-2.5 py-2 text-xs font-bold text-white transition-colors hover:border-[#5865F2]/80 hover:bg-[#5865F2]/25"
+            className="flex items-center justify-between gap-2 rounded-xl border border-[#5865F2]/40 bg-[#5865F2]/14 px-2.5 py-2 text-xs font-medium text-white transition-colors hover:border-[#5865F2]/80 hover:bg-[#5865F2]/25"
           >
             <span className="flex min-w-0 items-center gap-2">
               <BrandAppLogo brand="DISCORD" size={18} />
@@ -206,9 +206,9 @@ export function DirectContactPanel({
               className="flex min-w-0 flex-1 items-center gap-2 text-white"
             >
               <BrandAppLogo brand="TIKTOK" size={18} />
-              <span className="whitespace-nowrap text-xs font-bold">
+              <span className="whitespace-nowrap text-xs font-medium">
                 TikTok:{" "}
-                <span className="text-pink-300">{CONTACT_3K.tiktokUid}</span>
+                <span className="font-tech font-semibold text-pink-300">{CONTACT_3K.tiktokUid}</span>
               </span>
             </a>
             <button

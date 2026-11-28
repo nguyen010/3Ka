@@ -37,10 +37,11 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
   }, [game.products, activeCategory]);
 
   const localizedName = localizeGameName(game, language);
-  const displayName = localizedName.includes(`(${game.topUpType}`) ||
-    localizedName.includes("(STANDARD LOGIN")
-    ? localizedName
-    : `${localizedName} (${game.topUpType})`;
+  const displayName =
+    localizedName.includes(`(${game.topUpType}`) ||
+    localizedName.includes("LOGIN)")
+      ? localizedName
+      : `${localizedName} (${game.topUpType})`;
 
   const notices = localizeGameNotices(game, language);
   const fullDesc = localizeGameFullDesc(game, language);
@@ -50,17 +51,17 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="mb-4 inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-white/12 bg-[#101119]/85 px-3 py-1.5 text-xs text-slate-200"
+        className="mb-4 inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-white/12 bg-[#101119]/85 px-3 py-1.5 text-xs font-normal text-slate-200"
       >
         <Link href="/" className="transition-colors hover:text-white">
           {isEn ? "Home" : "Trang chủ"}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <Link href="/games" className="transition-colors hover:text-white">
-          {isEn ? "Game Top-Up" : "Nạp game"}
+          {isEn ? "Game top-up" : "Nạp game"}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="font-semibold text-[#C084FC]">{displayName}</span>
+        <span className="font-medium text-[#C084FC]">{displayName}</span>
       </nav>
 
       {/* Sleek Horizontal Game Header Banner with Hot Character Art */}
@@ -107,27 +108,27 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
           </div>
 
           <div className="relative flex-1">
-            <h1 className="text-xl font-extrabold text-white sm:text-2xl">
+            <h1 className="font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">
               {displayName}
             </h1>
 
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-lg border border-[#8B5CF6]/45 bg-[#8B5CF6]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#E9D5FF]">
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-lg border border-[#8B5CF6]/45 bg-[#8B5CF6]/20 px-2.5 py-0.5 text-xs font-medium text-[#E9D5FF]">
                 <ShieldCheck className="h-3 w-3 text-[#C084FC]" />
-                {isEn ? "Official Reseller" : "Đại lý chính thức"}
+                {isEn ? "Official reseller" : "Đại lý chính thức"}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-lg border border-[#22C55E]/35 bg-[#22C55E]/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
+              <span className="inline-flex items-center gap-1 rounded-lg border border-[#22C55E]/35 bg-[#22C55E]/15 px-2.5 py-0.5 text-xs font-medium text-emerald-200">
                 <CheckCircle2 className="h-3 w-3 text-[#22C55E]" />
-                {isEn ? "Safe · Receipt Available" : "An toàn · Có cấp bill"}
+                {isEn ? "Safe · Receipt available" : "An toàn · Có cấp bill"}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-lg border border-[#EC4899]/35 bg-[#EC4899]/15 px-2.5 py-0.5 text-[11px] font-bold text-pink-200">
+              <span className="inline-flex items-center gap-1 rounded-lg border border-[#EC4899]/35 bg-[#EC4899]/15 px-2.5 py-0.5 text-xs font-medium text-pink-200">
                 <Zap className="h-3 w-3 text-[#FBBF24]" />
                 {game.topUpType === "UID"
                   ? isEn
-                    ? "Instant 1s UID Top-Up"
-                    : "Nạp UID tốc độ 1s"
+                    ? "Instant 1s UID top-up"
+                    : "Nạp UID tốc độ 1 giây"
                   : isEn
-                    ? "Fast Processing"
+                    ? "Fast processing"
                     : "Xử lý nhanh chóng"}
               </span>
             </div>
@@ -142,11 +143,11 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
           <div className="k3-glass rounded-2xl p-4 sm:p-6">
             {/* Section Title */}
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-              <h2 className="flex items-center gap-2.5 text-base font-extrabold text-white">
+              <h2 className="font-heading flex items-center gap-2.5 text-base font-semibold text-white sm:text-lg">
                 <span className="h-5 w-1 rounded-full bg-gradient-to-b from-[#8B5CF6] to-[#EC4899]" />
-                {isEn ? "Select Top-Up Pack" : "Chọn gói nạp"}
+                {isEn ? "Select top-up pack" : "Chọn gói nạp"}
               </h2>
-              <span className="text-xs text-[#A5A0B8]">
+              <span className="text-xs font-normal text-[#A5A0B8]">
                 {isEn
                   ? "Tap any pack to add to cart"
                   : "Bấm trực tiếp vào gói để thêm vào giỏ"}
@@ -158,7 +159,7 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
 
             {/* Compact Notices inside Chọn gói nạp */}
             {notices.length > 0 && (
-              <div className="mb-5 rounded-xl border border-white/10 bg-[#0E0B22]/90 p-3.5 text-xs leading-relaxed text-[#D8D2EC]">
+              <div className="mb-5 rounded-xl border border-white/10 bg-[#0E0B22]/90 p-3.5 text-xs font-normal leading-relaxed text-[#D8D2EC]">
                 <div className="flex items-start gap-2">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
                   <div className="space-y-1">
@@ -176,7 +177,7 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
                 <button
                   type="button"
                   onClick={() => setActiveCategory("ALL")}
-                  className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors sm:px-3.5 ${
+                  className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
                     activeCategory === "ALL"
                       ? "border-[#A855F7] bg-[#8B5CF6] text-white"
                       : "border-white/10 bg-[#100D25] text-[#A5A0B8] hover:text-white"
@@ -193,7 +194,7 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
                       key={cat.id}
                       type="button"
                       onClick={() => setActiveCategory(cat.id)}
-                      className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors sm:px-3.5 ${
+                      className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
                         activeCategory === cat.id
                           ? "border-[#A855F7] bg-[#8B5CF6] text-white"
                           : "border-white/10 bg-[#100D25] text-[#A5A0B8] hover:text-white"
@@ -216,21 +217,21 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
 
           {/* Description Card */}
           <div className="k3-glass rounded-2xl p-5">
-            <h3 className="flex items-center gap-2.5 text-sm font-extrabold text-white">
+            <h3 className="font-heading flex items-center gap-2.5 text-sm font-semibold text-white sm:text-base">
               <span className="h-4 w-1 rounded-full bg-gradient-to-b from-[#8B5CF6] to-[#EC4899]" />
-              {isEn ? "Service Description" : "Mô tả dịch vụ"}
+              {isEn ? "Service description" : "Mô tả dịch vụ"}
             </h3>
-            <p className="mt-2.5 text-xs leading-relaxed text-[#A5A0B8] sm:text-sm">
+            <p className="mt-2.5 text-xs font-normal leading-relaxed text-[#A5A0B8] sm:text-sm">
               {fullDesc}
             </p>
             <div className="mt-3.5 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-[#C084FC]">
+              <span className="text-xs font-medium text-[#C084FC]">
                 {isEn ? "Supported servers:" : "Máy chủ hỗ trợ:"}
               </span>
               {game.servers.map((srv) => (
                 <span
                   key={srv}
-                  className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-white"
+                  className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs font-normal text-white"
                 >
                   {localizeServerName(srv, language)}
                 </span>

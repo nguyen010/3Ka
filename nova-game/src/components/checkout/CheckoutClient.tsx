@@ -202,12 +202,12 @@ export function CheckoutClient({
         <div className="k3-glass rounded-3xl p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/15 px-3 py-1 text-xs font-bold text-fuchsia-200">
+              <span className="font-tech inline-flex items-center gap-1.5 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/15 px-3 py-1 text-xs font-medium text-fuchsia-200">
                 <FlaskConical className="h-3.5 w-3.5" />
-                CHẾ ĐỘ THỬ NGHIỆM (DEMO MODE)
+                Chế độ thử nghiệm (Demo Mode)
               </span>
-              <h1 className="mt-2.5 text-2xl font-extrabold text-white">
-                Đơn Hàng Đã Được Khởi Tạo
+              <h1 className="font-heading mt-2.5 text-2xl font-bold text-white">
+                Đơn hàng đã được khởi tạo
               </h1>
               <p className="mt-1 text-sm text-[#A5A0B8]">
                 Mã đơn:{" "}
@@ -241,7 +241,7 @@ export function CheckoutClient({
 
           {/* Order Items */}
           <div className="mt-5 rounded-2xl border border-white/10 bg-[#100D25]/80 p-4">
-            <h3 className="text-xs font-bold tracking-wider text-[#A5A0B8] uppercase">
+            <h3 className="font-heading text-xs font-semibold text-[#A5A0B8]">
               Chi tiết sản phẩm ({createdOrder.gameName} · {createdOrder.topUpType})
             </h3>
             <div className="mt-3 space-y-2 text-sm">
@@ -250,7 +250,7 @@ export function CheckoutClient({
                   <span className="text-[#E2DCF7]">
                     {it.productName} × {it.quantity}
                   </span>
-                  <span className="font-bold text-white">
+                  <span className="font-tech font-semibold text-white">
                     {formatVnd(it.subtotalVnd)}
                   </span>
                 </div>
@@ -258,12 +258,12 @@ export function CheckoutClient({
               {createdOrder.couponDiscountVnd > 0 && (
                 <div className="flex justify-between text-xs text-[#22C55E]">
                   <span>Mã giảm giá ({createdOrder.couponCode})</span>
-                  <span>-{formatVnd(createdOrder.couponDiscountVnd)}</span>
+                  <span className="font-tech">-{formatVnd(createdOrder.couponDiscountVnd)}</span>
                 </div>
               )}
-              <div className="flex justify-between border-t border-white/10 pt-3 text-base font-extrabold">
-                <span className="text-white">Tổng thanh toán</span>
-                <span className="text-[#C084FC]">
+              <div className="flex justify-between border-t border-white/10 pt-3 text-base">
+                <span className="font-heading font-semibold text-white">Tổng thanh toán</span>
+                <span className="font-tech font-bold text-[#C084FC]">
                   {formatVnd(createdOrder.totalVnd)}
                 </span>
               </div>
@@ -295,7 +295,7 @@ export function CheckoutClient({
                 type="button"
                 onClick={handleTestDemoCallback}
                 disabled={simulatingDemoWebhook}
-                className="k3-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-extrabold disabled:opacity-60"
+                className="k3-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-semibold disabled:opacity-60"
               >
                 <FlaskConical className="h-4 w-4" />
                 {simulatingDemoWebhook
@@ -326,16 +326,16 @@ export function CheckoutClient({
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
         <div className="k3-glass rounded-3xl p-10">
-          <h1 className="text-2xl font-extrabold text-white">
+          <h1 className="font-heading text-2xl font-bold text-white">
             Chưa có gói nạp nào trong giỏ hàng
           </h1>
-          <p className="mt-2 text-sm text-[#A5A0B8]">
+          <p className="mt-2 text-sm font-normal text-[#A5A0B8]">
             Vui lòng chọn ít nhất một gói nạp game trước khi tiến hành thanh
             toán.
           </p>
           <Link
             href="/games"
-            className="k3-btn-primary mt-6 inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold"
+            className="k3-btn-primary mt-6 inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold"
           >
             Chọn tựa game ngay
             <ArrowRight className="h-4 w-4" />
@@ -348,12 +348,12 @@ export function CheckoutClient({
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-7">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.2em] text-[#C084FC] uppercase">
+        <span className="font-tech inline-flex items-center gap-1.5 text-xs font-medium text-[#C084FC]">
           <Sparkles className="h-3.5 w-3.5 text-[#EC4899]" />
-          SECURE CHECKOUT
+          Thanh toán an toàn
         </span>
-        <h1 className="mt-1.5 text-3xl font-extrabold text-white">
-          Thanh Toán Đơn Hàng
+        <h1 className="font-heading mt-1.5 text-3xl font-bold tracking-tight text-white">
+          Thanh toán đơn hàng
         </h1>
       </div>
 
@@ -371,7 +371,7 @@ export function CheckoutClient({
                 ) : (
                   <Fingerprint className="h-5 w-5 text-[#EC4899]" />
                 )}
-                <h2 className="text-lg font-extrabold text-white">
+                <h2 className="font-heading text-lg font-semibold text-white">
                   1. Thông tin nhận gói nạp ({topUpType})
                 </h2>
               </div>
@@ -579,12 +579,12 @@ export function CheckoutClient({
           {/* Payment Methods */}
           <div className="k3-glass rounded-3xl p-6">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-lg font-extrabold text-white">
+              <h2 className="font-heading flex items-center gap-2 text-lg font-semibold text-white">
                 <CreditCard className="h-5 w-5 text-[#C084FC]" />
                 2. Phương thức thanh toán
               </h2>
-              <span className="rounded-full border border-fuchsia-400/40 bg-fuchsia-500/15 px-2.5 py-0.5 text-[10px] font-bold text-fuchsia-200">
-                DEMO MODE
+              <span className="font-tech rounded-full border border-fuchsia-400/40 bg-fuchsia-500/15 px-2.5 py-0.5 text-[11px] font-medium text-fuchsia-200">
+                Demo Mode
               </span>
             </div>
 
@@ -629,7 +629,7 @@ export function CheckoutClient({
 
           {/* Final Summary */}
           <div className="k3-glass rounded-3xl p-6">
-            <h3 className="text-base font-extrabold text-white">
+            <h3 className="font-heading text-base font-semibold text-white">
               Tóm tắt đơn hàng ({summary.totalQuantity} gói)
             </h3>
 
@@ -640,13 +640,13 @@ export function CheckoutClient({
                   className="flex items-start justify-between gap-2"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-white">
+                    <p className="font-medium text-white">
                       {item.productName}{" "}
-                      <span className="text-[#C084FC]">×{item.quantity}</span>
+                      <span className="font-tech text-[#C084FC]">×{item.quantity}</span>
                     </p>
                     <p className="text-[11px] text-[#A5A0B8]">{item.gameName}</p>
                   </div>
-                  <span className="shrink-0 font-bold text-white">
+                  <span className="font-tech shrink-0 font-semibold text-white">
                     {formatVnd(item.unitPriceVnd * item.quantity)}
                   </span>
                 </div>
@@ -662,13 +662,13 @@ export function CheckoutClient({
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                   placeholder="Mã giảm giá (VD: 3KGAME5)"
-                  className="w-full rounded-xl border border-white/15 bg-[#080817]/80 py-2 pr-3 pl-8 text-xs font-bold text-white uppercase placeholder-[#A5A0B8] focus:border-[#A855F7] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#080817]/80 py-2 pr-3 pl-8 text-xs font-medium text-white placeholder-[#A5A0B8] focus:border-[#A855F7] focus:outline-none"
                 />
               </div>
               <button
                 type="button"
                 onClick={handleApplyCoupon}
-                className="k3-btn-secondary rounded-xl px-3.5 py-2 text-xs font-bold"
+                className="k3-btn-secondary rounded-xl px-3.5 py-2 text-xs font-medium"
               >
                 Áp dụng
               </button>
@@ -677,7 +677,7 @@ export function CheckoutClient({
             <div className="mt-4 space-y-2 text-sm">
               <div className="flex justify-between text-[#A5A0B8]">
                 <span>Tạm tính</span>
-                <span className="font-semibold text-white">
+                <span className="font-tech font-medium text-white">
                   {formatVnd(summary.subtotalVnd)}
                 </span>
               </div>
@@ -687,23 +687,23 @@ export function CheckoutClient({
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Mã {couponCode}
                   </span>
-                  <span className="font-bold">
+                  <span className="font-tech font-semibold">
                     -{formatVnd(summary.couponDiscountVnd)}
                   </span>
                 </div>
               )}
               <div className="flex items-center justify-between border-t border-white/10 pt-3">
-                <span className="font-extrabold text-white">
+                <span className="font-heading font-semibold text-white">
                   Tổng thanh toán
                 </span>
-                <span className="text-xl font-extrabold text-[#C084FC]">
+                <span className="font-tech text-xl font-bold text-[#C084FC]">
                   {formatVnd(summary.finalTotalVnd)}
                 </span>
               </div>
             </div>
 
             <div className="mt-4 rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-100">
-              <strong>Demo Mode:</strong> Chưa cấu hình cổng thanh toán thật.
+              <strong className="font-semibold">Demo Mode:</strong> Chưa cấu hình cổng thanh toán thật.
               Đơn hàng sẽ được tạo trên máy chủ ở trạng thái{" "}
               <em>Chờ thanh toán</em> để kiểm thử quy trình.
             </div>
@@ -711,7 +711,7 @@ export function CheckoutClient({
             <button
               type="submit"
               disabled={submitting}
-              className="k3-btn-primary mt-5 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-extrabold disabled:opacity-65"
+              className="k3-btn-primary mt-5 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-semibold disabled:opacity-65"
             >
               <ShieldCheck className="h-4 w-4" />
               {submitting ? "Đang xử lý đơn hàng..." : "Xác nhận thanh toán"}

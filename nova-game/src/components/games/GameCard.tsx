@@ -45,7 +45,7 @@ export const GameCard = memo(function GameCard({
         {/* Top badges */}
         <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
           <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+            className={`font-tech inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
               game.topUpType === "LOGIN"
                 ? "border-[#A855F7]/50 bg-[#1B123A]/90 text-[#F3E8FF]"
                 : "border-[#EC4899]/50 bg-[#2C1030]/90 text-pink-100"
@@ -60,9 +60,9 @@ export const GameCard = memo(function GameCard({
           </span>
 
           {game.isPopular && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-[#2B1F0B]/90 px-2.5 py-0.5 text-[11px] font-bold text-amber-200">
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-[#2B1F0B]/90 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
               <Flame className="h-3 w-3 text-amber-300" />
-              HOT
+              {isEn ? "Popular" : "Nổi bật"}
             </span>
           )}
         </div>
@@ -84,15 +84,15 @@ export const GameCard = memo(function GameCard({
           </div>
         </div>
 
-        <h3 className="text-base font-bold text-white transition-colors group-hover:text-[#C084FC]">
+        <h3 className="font-heading text-base font-semibold text-white transition-colors group-hover:text-[#C084FC]">
           {displayName}
         </h3>
-        <p className="mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-[#A5A0B8]">
+        <p className="mt-1 line-clamp-2 flex-1 text-xs font-normal leading-relaxed text-[#A5A0B8]">
           {shortDesc}
         </p>
 
         <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-          <span className="text-xs font-semibold text-[#C084FC]">
+          <span className="text-xs font-medium text-[#C084FC]">
             {isEn ? "View prices" : "Xem bảng giá"}
           </span>
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#8B5CF6]/20 text-[#C084FC] transition-colors group-hover:bg-[#8B5CF6] group-hover:text-white">

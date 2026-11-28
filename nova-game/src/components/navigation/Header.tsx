@@ -55,8 +55,8 @@ export function Header({ games }: HeaderProps) {
     if (pathname === "/") {
       document.title =
         language === "en"
-          ? "3K Game | Multi-Game Official Top-Up Store"
-          : "3K Game | Nền Tảng Nạp Game Đa Tựa Game Chuyên Nghiệp";
+          ? "3K Game | Multi-game official top-up store"
+          : "3K Game | Nền tảng nạp đa tựa game chuyên nghiệp";
     }
   }, [language, pathname]);
 
@@ -108,7 +108,7 @@ export function Header({ games }: HeaderProps) {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#8B5CF6] via-[#A855F7] to-[#EC4899]">
                 <Sparkles className="h-4 w-4 text-white" />
               </div>
-              <span className="whitespace-nowrap text-[15px] font-extrabold tracking-wide text-white sm:text-lg">
+              <span className="font-tech whitespace-nowrap text-[16px] font-bold tracking-tight text-white sm:text-lg">
                 3K <span className="text-[#C084FC]">Game</span>
               </span>
             </Link>
@@ -119,7 +119,7 @@ export function Header({ games }: HeaderProps) {
             >
               <Link
                 href="/cay-thue"
-                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors sm:gap-1.5 sm:px-3 sm:text-sm ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:gap-1.5 sm:px-3 sm:text-sm ${
                   isCayThue
                     ? "bg-[#8B5CF6]/20 text-white"
                     : "text-[#D4CEE6] hover:bg-white/[0.06] hover:text-white"
@@ -130,7 +130,7 @@ export function Header({ games }: HeaderProps) {
                   {isEn ? "Boost" : "Cày thuê"}
                 </span>
                 <span className="hidden sm:inline">
-                  {isEn ? "Game Boosting" : "Cày thuê game"}
+                  {isEn ? "Game boosting" : "Cày thuê game"}
                 </span>
               </Link>
             </nav>
@@ -153,7 +153,7 @@ export function Header({ games }: HeaderProps) {
             <button
               type="button"
               onClick={handleToggleLanguage}
-              className={`inline-flex h-9 items-center gap-1 rounded-lg border px-2 text-xs font-extrabold transition-colors sm:gap-1.5 sm:px-2.5 ${
+              className={`font-tech inline-flex h-9 items-center gap-1 rounded-lg border px-2 text-xs font-semibold transition-colors sm:gap-1.5 sm:px-2.5 ${
                 isEn
                   ? "border-[#C084FC]/65 bg-[#8B5CF6]/25 text-white"
                   : "border-white/15 bg-white/[0.05] text-[#E2DCF7] hover:border-[#C084FC]/50 hover:bg-white/[0.1] hover:text-white"
@@ -252,7 +252,7 @@ export function Header({ games }: HeaderProps) {
                       className="h-11 w-11 rounded-xl object-cover ring-1 ring-white/15"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-bold text-white">
+                      <p className="font-heading truncate text-sm font-semibold text-white">
                         {localizeGameName(g, language)}
                       </p>
                       <p className="truncate text-xs text-[#A5A0B8]">
@@ -260,7 +260,7 @@ export function Header({ games }: HeaderProps) {
                       </p>
                     </div>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                      className={`font-tech rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                         g.topUpType === "LOGIN"
                           ? "bg-[#8B5CF6]/20 text-[#C084FC]"
                           : "bg-[#EC4899]/20 text-pink-300"
