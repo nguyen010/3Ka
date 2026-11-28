@@ -54,8 +54,26 @@ export function MobileCartDrawer() {
             onClick={() => setDrawerOpen(false)}
             className="absolute inset-0 bg-black/75"
           />
-          <div className="relative flex h-full w-full max-w-md flex-col border-l border-[#8B5CF6]/30 bg-[#100D25] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+          <div className="relative flex h-full w-full max-w-md flex-col overflow-hidden border-l border-[#8B5CF6]/35 bg-[#0D0B1E] shadow-2xl">
+            {/* Full-bleed 4K Aemeath (Wuthering Waves) Cart Background */}
+            <img
+              src={withBasePath("/images/aemeath-cart-bg.webp")}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom select-none"
+            />
+            {/* Balanced dark gradient scrim: strong readability at top, clear Aemeath showcase at bottom */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(10, 9, 22, 0.52) 0%, rgba(12, 10, 26, 0.34) 48%, rgba(10, 9, 22, 0.12) 78%, rgba(10, 9, 22, 0.35) 100%)",
+              }}
+            />
+
+            <div className="relative z-10 flex items-center justify-between border-b border-white/12 bg-[#0D0B1E]/60 px-5 py-4 backdrop-blur-sm">
               <div className="flex items-center gap-2.5">
                 <ShoppingCart className="h-5 w-5 text-[#C084FC]" />
                 <h2 className="font-heading text-base font-semibold text-white">
@@ -65,24 +83,24 @@ export function MobileCartDrawer() {
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-xl bg-white/5 p-2 text-[#A5A0B8] hover:bg-white/10 hover:text-white"
+                className="rounded-xl bg-white/10 p-2 text-[#D4CEE6] hover:bg-white/15 hover:text-white"
                 aria-label={isEn ? "Close cart" : "Đóng giỏ hàng"}
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5">
+            <div className="relative z-10 flex-1 overflow-y-auto p-5">
               {items.length === 0 ? (
-                <div className="space-y-6">
-                  <div className="rounded-2xl border border-dashed border-white/15 bg-[#080817]/40 px-4 py-8 text-center">
-                    <ShoppingCart className="mx-auto h-10 w-10 text-[#A5A0B8]/40" />
+                <div className="space-y-4">
+                  <div className="rounded-2xl border border-dashed border-white/20 bg-[#0C0B1B]/62 px-4 py-6 text-center backdrop-blur-sm">
+                    <ShoppingCart className="mx-auto h-9 w-9 text-[#C084FC]/70" />
                     <p className="font-heading mt-3 text-base font-semibold text-white">
                       {isEn
                         ? "Your cart is empty"
                         : "Giỏ hàng của bạn đang trống"}
                     </p>
-                    <p className="mt-1 text-xs font-normal leading-relaxed text-[#A5A0B8]">
+                    <p className="mt-1 text-xs font-normal leading-relaxed text-[#D8D2EC]">
                       {isEn
                         ? "Browse game top-up prices and add packs you want to screenshot for 3K!"
                         : "Khám phá bảng giá game và thêm gói muốn mua để chụp gửi cho 3K nhé!"}
@@ -90,7 +108,7 @@ export function MobileCartDrawer() {
                     <Link
                       href="/games"
                       onClick={() => setDrawerOpen(false)}
-                      className="k3-btn-primary mt-5 inline-flex rounded-xl px-5 py-2.5 text-xs font-semibold"
+                      className="k3-btn-primary mt-4 inline-flex rounded-xl px-5 py-2.5 text-xs font-semibold"
                     >
                       {isEn ? "Browse game prices" : "Khám phá bảng giá game"}
                     </Link>
@@ -112,7 +130,7 @@ export function MobileCartDrawer() {
                       return (
                         <div
                           key={item.productId}
-                          className="flex gap-3 rounded-2xl border border-white/10 bg-[#17132F] p-3.5"
+                          className="flex gap-3 rounded-2xl border border-white/15 bg-[#121026]/82 p-3.5 backdrop-blur-sm"
                         >
                           <img
                             src={withBasePath(
@@ -186,7 +204,7 @@ export function MobileCartDrawer() {
                   </div>
 
                   {/* Subtotal + Direct Contact */}
-                  <div className="rounded-2xl border border-white/10 bg-[#0D0A20] p-4">
+                  <div className="rounded-2xl border border-white/15 bg-[#0C0B1B]/80 p-4 backdrop-blur-sm">
                     <div className="mb-3 flex items-center justify-between text-sm">
                       <span className="font-heading font-semibold text-white">
                         {isEn ? "Total" : "Tổng cộng"}
@@ -206,7 +224,7 @@ export function MobileCartDrawer() {
             </div>
 
             {items.length > 0 && (
-              <div className="border-t border-white/10 bg-[#0D0A20] px-5 py-3.5">
+              <div className="relative z-10 border-t border-white/12 bg-[#0D0B1E]/80 px-5 py-3.5 backdrop-blur-sm">
                 <div className="flex gap-2">
                   <Link
                     href="/cart"

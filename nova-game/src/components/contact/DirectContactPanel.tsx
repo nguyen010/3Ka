@@ -86,7 +86,7 @@ export function DirectContactPanel({
       )}
 
       {/* Screenshot / Direct Contact Box */}
-      <div className="rounded-2xl border border-[#8B5CF6]/30 bg-[#100D25]/95 p-3">
+      <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#0F0D22]/68 p-3 backdrop-blur-sm">
         <div className="font-heading flex items-center gap-1.5 text-xs font-semibold text-white">
           <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#C084FC]" />
           <span>

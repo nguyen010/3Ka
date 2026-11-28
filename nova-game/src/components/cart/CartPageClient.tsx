@@ -186,38 +186,56 @@ export function CartPageClient() {
         </div>
 
         {/* Right: Order Summary + Direct Contact with 3K */}
-        <div className="k3-glass sticky top-20 rounded-3xl p-6 lg:col-span-5 xl:col-span-4">
-          <h2 className="font-heading text-lg font-semibold text-white">
-            {isEn ? "Order summary" : "Tóm tắt đơn hàng"}
-          </h2>
+        <div className="k3-glass sticky top-20 overflow-hidden rounded-3xl p-6 lg:col-span-5 xl:col-span-4">
+          <img
+            src={withBasePath("/images/aemeath-cart-bg.webp")}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom opacity-70 select-none"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(11, 10, 24, 0.78) 0%, rgba(12, 11, 26, 0.66) 55%, rgba(11, 10, 24, 0.78) 100%)",
+            }}
+          />
 
-          <div className="mt-4 space-y-2.5 border-t border-white/10 pt-4 text-sm">
-            <div className="flex justify-between text-[#A5A0B8]">
-              <span>{isEn ? "Total items" : "Tổng số lượng"}</span>
-              <span className="font-tech font-medium text-white">
-                {isEn
-                  ? `${summary.totalQuantity} ${summary.totalQuantity === 1 ? "pack" : "packs"}`
-                  : `${summary.totalQuantity} gói`}
-              </span>
-            </div>
-            <div className="flex justify-between text-[#A5A0B8]">
-              <span>{isEn ? "Subtotal" : "Tạm tính"}</span>
-              <span className="font-tech font-medium text-white">
-                {formatVnd(summary.subtotalVnd)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between border-t border-white/10 pt-3.5">
-              <span className="font-heading font-semibold text-white">
-                {isEn ? "Total" : "Tổng cộng"}
-              </span>
-              <span className="font-tech text-xl font-bold text-[#C084FC]">
-                {formatVnd(summary.subtotalVnd)}
-              </span>
-            </div>
-          </div>
+          <div className="relative z-10">
+            <h2 className="font-heading text-lg font-semibold text-white">
+              {isEn ? "Order summary" : "Tóm tắt đơn hàng"}
+            </h2>
 
-          <div className="mt-5">
-            <DirectContactPanel items={items} totalVnd={summary.subtotalVnd} />
+            <div className="mt-4 space-y-2.5 border-t border-white/12 pt-4 text-sm">
+              <div className="flex justify-between text-[#D8D2EC]">
+                <span>{isEn ? "Total items" : "Tổng số lượng"}</span>
+                <span className="font-tech font-medium text-white">
+                  {isEn
+                    ? `${summary.totalQuantity} ${summary.totalQuantity === 1 ? "pack" : "packs"}`
+                    : `${summary.totalQuantity} gói`}
+                </span>
+              </div>
+              <div className="flex justify-between text-[#D8D2EC]">
+                <span>{isEn ? "Subtotal" : "Tạm tính"}</span>
+                <span className="font-tech font-medium text-white">
+                  {formatVnd(summary.subtotalVnd)}
+                </span>
+              </div>
+              <div className="flex items-center justify-between border-t border-white/12 pt-3.5">
+                <span className="font-heading font-semibold text-white">
+                  {isEn ? "Total" : "Tổng cộng"}
+                </span>
+                <span className="font-tech text-xl font-bold text-[#C084FC]">
+                  {formatVnd(summary.subtotalVnd)}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <DirectContactPanel items={items} totalVnd={summary.subtotalVnd} />
+            </div>
           </div>
         </div>
       </div>

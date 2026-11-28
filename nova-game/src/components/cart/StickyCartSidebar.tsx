@@ -5,6 +5,7 @@ import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { computeCartSummary, useCartStore } from "@/hooks/useCartStore";
 import { useAuthStore } from "@/hooks/useAuthStore";
 import { formatVnd } from "@/lib/format";
+import { withBasePath } from "@/lib/asset";
 import { localizeProductName, localizeStoredGameName } from "@/lib/i18n";
 import { DirectContactPanel } from "@/components/contact/DirectContactPanel";
 
@@ -19,8 +20,25 @@ export function StickyCartSidebar() {
   const summary = computeCartSummary(items, 0);
 
   return (
-    <aside className="k3-glass sticky top-20 rounded-3xl p-5">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+    <aside className="k3-glass sticky top-20 overflow-hidden rounded-3xl p-5">
+      {/* 4K Aemeath (Wuthering Waves) Cart Background */}
+      <img
+        src={withBasePath("/images/aemeath-cart-bg.webp")}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom opacity-70 select-none"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(11, 10, 24, 0.78) 0%, rgba(12, 11, 26, 0.68) 55%, rgba(11, 10, 24, 0.78) 100%)",
+        }}
+      />
+
+      <div className="relative z-10 flex items-center justify-between border-b border-white/12 pb-3.5">
         <div className="flex items-center gap-2">
           <span className="h-5 w-1 rounded-full bg-gradient-to-b from-[#8B5CF6] to-[#EC4899]" />
           <div>
@@ -46,19 +64,19 @@ export function StickyCartSidebar() {
       </div>
 
       {items.length === 0 ? (
-        <div className="my-5 rounded-2xl border border-dashed border-white/15 bg-[#080817]/40 px-4 py-7 text-center">
-          <ShoppingCart className="mx-auto h-8 w-8 text-[#A5A0B8]/50" />
+        <div className="relative z-10 my-5 rounded-2xl border border-dashed border-white/20 bg-[#0C0B1B]/72 px-4 py-7 text-center backdrop-blur-sm">
+          <ShoppingCart className="mx-auto h-8 w-8 text-[#C084FC]/70" />
           <p className="font-heading mt-2.5 text-sm font-semibold text-white">
             {isEn ? "Cart is empty" : "Giỏ hàng trống"}
           </p>
-          <p className="mt-1 text-xs font-normal leading-relaxed text-[#A5A0B8]">
+          <p className="mt-1 text-xs font-normal leading-relaxed text-[#D8D2EC]">
             {isEn
               ? "Select packs on the left to calculate your total and screenshot for 3K."
               : "Chọn gói nạp bên trái để tính tổng giá và chụp gửi cho 3K."}
           </p>
         </div>
       ) : (
-        <>
+        <div className="relative z-10">
           <div className="mt-4 max-h-64 space-y-2.5 overflow-y-auto pr-1">
             {items.map((item) => {
               const gName = localizeStoredGameName(item.gameName, language);
@@ -145,11 +163,11 @@ export function StickyCartSidebar() {
               </span>
             </div>
           </div>
-        </>
+        </div>
       )}
 
       {/* Direct Contact Methods (No online checkout) */}
-      <div className="mt-4">
+      <div className="relative z-10 mt-4">
         <DirectContactPanel
           items={items}
           totalVnd={summary.subtotalVnd}
@@ -160,7 +178,7 @@ export function StickyCartSidebar() {
       {items.length > 0 && (
         <Link
           href="/cart"
-          className="k3-btn-secondary mt-2.5 flex items-center justify-center rounded-xl py-2.5 text-xs font-medium"
+          className="k3-btn-secondary relative z-10 mt-2.5 flex items-center justify-center rounded-xl py-2.5 text-xs font-medium"
         >
           {isEn
             ? "Open cart page (easy screenshot)"
