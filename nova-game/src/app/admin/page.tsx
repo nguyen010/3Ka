@@ -3,7 +3,7 @@ import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
 
 export const metadata: Metadata = {
   title: "Quản Trị Hệ Thống",
-  description: "Bảng điều khiển quản trị 3K Game – Games, Gói nạp, Đơn hàng, Trang chủ & Thanh toán.",
+  description: "Bảng điều khiển quản trị 3Knapgame – Games, Gói nạp, Đơn hàng, Trang chủ & Thanh toán.",
 };
 
 export default function AdminPage() {

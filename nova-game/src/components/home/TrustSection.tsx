@@ -62,7 +62,7 @@ export function TrustSection() {
       >
         <div className="relative text-center">
           <span className="text-xs font-bold tracking-[0.24em] text-[#C084FC] uppercase">
-            ✦ Cách Đặt Nạp Tại 3K Game
+            ✦ Cách Đặt Nạp Tại 3Knapgame
           </span>
           <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
             Xem Giá Nhanh · Chụp Giỏ Hàng · Liên Hệ Trực Tiếp 3K

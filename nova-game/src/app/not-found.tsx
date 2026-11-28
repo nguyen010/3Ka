@@ -28,7 +28,7 @@ export default function NotFound() {
           className="k3-btn-primary mt-6 inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold"
         >
           <ArrowLeft className="h-4 w-4" />
-          {isEn ? "Back to 3K Game home" : "Quay về trang chủ 3K Game"}
+          {isEn ? "Back to 3Knapgame home" : "Quay về trang chủ 3Knapgame"}
         </Link>
       </div>
     </div>

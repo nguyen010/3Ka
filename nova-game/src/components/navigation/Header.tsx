@@ -55,8 +55,8 @@ export function Header({ games }: HeaderProps) {
     if (pathname === "/") {
       document.title =
         language === "en"
-          ? "3K Game | Multi-game official top-up store"
-          : "3K Game | Nền tảng nạp đa tựa game chuyên nghiệp";
+          ? "3Knapgame | Multi-game official top-up store"
+          : "3Knapgame | Nền tảng nạp đa tựa game chuyên nghiệp";
     }
   }, [language, pathname]);
 
@@ -115,7 +115,7 @@ export function Header({ games }: HeaderProps) {
                 <Sparkles className="h-4 w-4 text-white" />
               </div>
               <span className="font-tech whitespace-nowrap text-[16px] font-bold tracking-tight text-white sm:text-lg">
-                3K <span className="text-[#C084FC]">Game</span>
+                3K<span className="text-[#C084FC]">napgame</span>
               </span>
             </Link>
 

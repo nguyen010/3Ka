@@ -44,17 +44,39 @@ export function getDb(): DatabaseState {
     try {
       const raw = fs.readFileSync(DB_FILE, "utf8");
       const parsed = JSON.parse(raw) as DatabaseState;
-      if (Array.isArray(parsed.settings?.socialLinks)) {
-        const cleaned = parsed.settings.socialLinks.filter(
-          (s) =>
-            (s.platform as string) !== "FACEBOOK_PAGE" &&
-            !String(s.url || "").includes("61579360471944") &&
-            !/fanpage|facebook page/i.test(String(s.label || ""))
-        );
-        if (cleaned.length !== parsed.settings.socialLinks.length) {
-          parsed.settings.socialLinks = cleaned;
-          saveDb(parsed);
+      if (parsed.settings) {
+        let dirty = false;
+        if (Array.isArray(parsed.settings.socialLinks)) {
+          const cleaned = parsed.settings.socialLinks.filter(
+            (s) =>
+              (s.platform as string) !== "FACEBOOK_PAGE" &&
+              !String(s.url || "").includes("61579360471944") &&
+              !/fanpage|facebook page/i.test(String(s.label || ""))
+          );
+          if (cleaned.length !== parsed.settings.socialLinks.length) {
+            parsed.settings.socialLinks = cleaned;
+            dirty = true;
+          }
         }
+        if (parsed.settings.siteName === "3K Game") {
+          parsed.settings.siteName = "3Knapgame";
+          dirty = true;
+        }
+        if (parsed.settings.heroTitle === "3K Game") {
+          parsed.settings.heroTitle = "3Knapgame";
+          dirty = true;
+        }
+        if (parsed.settings.footerDescription?.includes("3K Game")) {
+          parsed.settings.footerDescription =
+            parsed.settings.footerDescription.replaceAll("3K Game", "3Knapgame");
+          dirty = true;
+        }
+        if (parsed.settings.announcementText?.includes("3K Game")) {
+          parsed.settings.announcementText =
+            parsed.settings.announcementText.replaceAll("3K Game", "3Knapgame");
+          dirty = true;
+        }
+        if (dirty) saveDb(parsed);
       }
       cachedDb = parsed;
       return cachedDb;

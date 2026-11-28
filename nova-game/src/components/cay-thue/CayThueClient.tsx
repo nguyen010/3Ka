@@ -193,8 +193,8 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
           src={withBasePath(sheet.imageUrl)}
           alt={
             isEn
-              ? `${sheet.name} Boosting Price Sheet - 3K Game`
-              : `Bảng giá cày thuê ${sheet.name} - 3K Game`
+              ? `${sheet.name} Boosting Price Sheet - 3Knapgame`
+              : `Bảng giá cày thuê ${sheet.name} - 3Knapgame`
           }
           loading="lazy"
           decoding="async"

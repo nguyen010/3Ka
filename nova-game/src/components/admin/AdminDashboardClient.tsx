@@ -310,7 +310,7 @@ export function AdminDashboardClient() {
       });
       if (res.ok) {
         pushToast({
-          title: "Đã lưu cấu hình 3K Game",
+          title: "Đã lưu cấu hình 3Knapgame",
           description: "Trang chủ, hồ sơ 3K, QR Donate & thanh toán đã được cập nhật.",
           variant: "success",
         });
@@ -324,7 +324,7 @@ export function AdminDashboardClient() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-[#A5A0B8]">
-        Đang tải bảng điều khiển quản trị 3K Game...
+        Đang tải bảng điều khiển quản trị 3Knapgame...
       </div>
     );
   }
@@ -379,7 +379,7 @@ export function AdminDashboardClient() {
       <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold tracking-[0.22em] text-[#EC4899] uppercase">
-            ✦ 3K GAME COMMAND CENTER
+            ✦ 3KNAPGAME COMMAND CENTER
           </span>
           <h1 className="mt-1 text-3xl font-extrabold text-white">
             Bảng Điều Khiển Quản Trị

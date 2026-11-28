@@ -98,7 +98,7 @@ export function HeroBanner({ settings, totalGames }: HeroBannerProps) {
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <img
                   src={settings.heroBannerUrl}
-                  alt="3K Game Space Fantasy Illustration"
+                  alt="3Knapgame Space Fantasy Illustration"
                   fetchPriority="high"
                   decoding="async"
                   className="h-full w-full object-cover"

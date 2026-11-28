@@ -331,8 +331,8 @@ model SupportTicket {
 
 model SiteSettings {
   id                    String   @id @default("default")
-  siteName              String   @default("3K Game")
-  heroTitle             String   @default("3K Game")
+  siteName              String   @default("3Knapgame")
+  heroTitle             String   @default("3Knapgame")
   heroTagline           String   @default("Nạp game nhanh chóng – An toàn – Giá tốt nhất!")
   heroDescription       String
   heroBannerUrl         String   @default("/images/hero-cosmic.png")

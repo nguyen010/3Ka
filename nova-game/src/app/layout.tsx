@@ -7,15 +7,20 @@ import { ToastViewport } from "@/components/layout/ToastViewport";
 import { MobileCartDrawer } from "@/components/cart/MobileCartDrawer";
 import { getDb, getResolvedGames } from "@/lib/database/store";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://3knapgame.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "3K Game | Nền tảng nạp đa tựa game chuyên nghiệp",
-    template: "%s | 3K Game",
+    default: "3Knapgame | Nền tảng nạp đa tựa game chuyên nghiệp",
+    template: "%s | 3Knapgame",
   },
   description:
-    "Nạp game nhanh chóng, an toàn và giá tốt nhất. Hỗ trợ Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE qua LOGIN & UID chính hãng bởi 3K Gaming Services.",
+    "3Knapgame – Nạp game nhanh chóng, an toàn và giá tốt nhất. Hỗ trợ Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE qua LOGIN & UID chính hãng bởi 3K Gaming Services.",
   keywords: [
-    "3K Game",
+    "3Knapgame",
+    "3knapgame",
     "nạp game",
     "nạp Wuthering Waves",
     "nạp Genshin Impact",
@@ -23,10 +28,15 @@ export const metadata: Metadata = {
     "nạp Zenless Zone Zero",
     "3K Gaming Services",
   ],
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
-    title: "3K Game – Nạp game nhanh chóng, An toàn, Giá tốt nhất",
+    title: "3Knapgame – Nạp game nhanh chóng, An toàn, Giá tốt nhất",
     description:
-      "Nền tảng nạp đa tựa game Space Fantasy Purple dành cho cộng đồng game thủ Việt.",
+      "3Knapgame – Nền tảng nạp đa tựa game Space Fantasy Purple dành cho cộng đồng game thủ Việt.",
+    url: SITE_URL,
+    siteName: "3Knapgame",
     type: "website",
     locale: "vi_VN",
   },

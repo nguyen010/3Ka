@@ -54,7 +54,7 @@ export const useAuthStore = create<AuthUIState>((set, get) => ({
     set({ user: null });
     get().pushToast({
       title: "Đã đăng xuất",
-      description: "Hẹn gặp lại bạn tại 3K Game!",
+      description: "Hẹn gặp lại bạn tại 3Knapgame!",
       variant: "info",
     });
   },

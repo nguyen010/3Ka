@@ -1,4 +1,4 @@
-name: Deploy 3K Game to GitHub Pages
+name: Deploy 3Knapgame to GitHub Pages
 
 on:
   push:

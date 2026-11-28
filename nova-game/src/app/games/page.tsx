@@ -6,7 +6,7 @@ import { GameCatalogClient } from "@/components/games/GameCatalogClient";
 export const metadata: Metadata = {
   title: "Danh Sách Game Nạp Chính Hãng",
   description:
-    "Tìm kiếm và chọn tựa game nạp LOGIN hoặc UID tại 3K Game: Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE...",
+    "Tìm kiếm và chọn tựa game nạp LOGIN hoặc UID tại 3Knapgame: Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE...",
 };
 
 export default function GamesCatalogPage() {

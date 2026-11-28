@@ -99,7 +99,7 @@ export function GameCatalogClient({
           <div>
             <span className="font-tech inline-flex items-center gap-1.5 text-xs font-medium text-[#C084FC]">
               <Sparkles className="h-3.5 w-3.5 text-[#EC4899]" />
-              {isEn ? "3K Game catalog" : "Danh mục 3K Game"}
+              {isEn ? "3Knapgame catalog" : "Danh mục 3Knapgame"}
             </span>
             <h1 className="font-heading mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
               {isEn

@@ -106,7 +106,7 @@ export function AccountClient() {
       await loadAccountData();
       pushToast({
         title: `Chào mừng ${data.user.fullName}!`,
-        description: "Bạn đã đăng nhập thành công vào 3K Game.",
+        description: "Bạn đã đăng nhập thành công vào 3Knapgame.",
         variant: "success",
       });
     } finally {
@@ -138,7 +138,7 @@ export function AccountClient() {
       await loadAccountData();
       pushToast({
         title: "Tạo tài khoản thành công",
-        description: "Chào mừng thành viên mới của 3K Game!",
+        description: "Chào mừng thành viên mới của 3Knapgame!",
         variant: "success",
       });
     } finally {
@@ -609,7 +609,7 @@ export function AccountClient() {
           <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#100D25]/90 px-4 py-2.5">
             <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#A5A0B8]">
               <Wallet className="h-3.5 w-3.5 text-[#C084FC]" />
-              Số dư ví 3K Game
+              Số dư ví 3Knapgame
             </p>
             <p className="text-lg font-extrabold text-[#C084FC]">
               {formatVnd(user.walletBalance)}

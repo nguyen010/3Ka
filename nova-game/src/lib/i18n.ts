@@ -171,9 +171,9 @@ export function localizeGameFullDesc(game: Game, lang: Language): string {
   if (lang === "vi") return game.fullDescription;
   const enName = localizeGameName(game, "en");
   if (game.topUpType === "UID") {
-    return `Official instant 1s UID top-up service for ${enName} by 3K Game. No account login required — simply provide your exact UID & Server when contacting 3K for fast, safe fulfillment.`;
+    return `Official instant 1s UID top-up service for ${enName} by 3Knapgame. No account login required — simply provide your exact UID & Server when contacting 3K for fast, safe fulfillment.`;
   }
-  return `Official LOGIN top-up service for ${enName} by 3K Game. Processed directly through official publisher channels, preserving all first-time x2 top-up bonuses with optional receipt proof on request.`;
+  return `Official LOGIN top-up service for ${enName} by 3Knapgame. Processed directly through official publisher channels, preserving all first-time x2 top-up bonuses with optional receipt proof on request.`;
 }
 
 export function localizeGameNotices(game: Game, lang: Language): string[] {

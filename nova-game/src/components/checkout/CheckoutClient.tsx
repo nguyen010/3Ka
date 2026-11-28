@@ -505,7 +505,7 @@ export function CheckoutClient({
                         Quy trình bảo mật nạp LOGIN (Không lưu mật khẩu plaintext)
                       </p>
                       <p className="mt-1 text-[#A5A0B8]">
-                        Để bảo vệ tài khoản game của bạn, 3K Game{" "}
+                        Để bảo vệ tài khoản game của bạn, 3Knapgame{" "}
                         <strong className="text-white">
                           không thu thập và không lưu trữ mật khẩu game dạng văn
                           bản thuần
