@@ -3,7 +3,7 @@ import { CartPageClient } from "@/components/cart/CartPageClient";
 
 export const metadata: Metadata = {
   title: "Giỏ Hàng",
-  description: "Xem lại các gói nạp game và áp dụng mã giảm giá tại 3Knapgame.",
+  description: "Xem lại các gói nạp game và áp dụng mã giảm giá tại 3KNapGame.",
 };
 
 export default function CartPage() {

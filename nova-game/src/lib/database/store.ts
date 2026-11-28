@@ -68,21 +68,21 @@ export function getDb(): DatabaseState {
           }
         }
         if (parsed.settings.siteName === "3K Game") {
-          parsed.settings.siteName = "3Knapgame";
+          parsed.settings.siteName = "3KNapGame";
           dirty = true;
         }
         if (parsed.settings.heroTitle === "3K Game") {
-          parsed.settings.heroTitle = "3Knapgame";
+          parsed.settings.heroTitle = "3KNapGame";
           dirty = true;
         }
         if (parsed.settings.footerDescription?.includes("3K Game")) {
           parsed.settings.footerDescription =
-            parsed.settings.footerDescription.replaceAll("3K Game", "3Knapgame");
+            parsed.settings.footerDescription.replaceAll("3K Game", "3KNapGame");
           dirty = true;
         }
         if (parsed.settings.announcementText?.includes("3K Game")) {
           parsed.settings.announcementText =
-            parsed.settings.announcementText.replaceAll("3K Game", "3Knapgame");
+            parsed.settings.announcementText.replaceAll("3K Game", "3KNapGame");
           dirty = true;
         }
         if (dirty) saveDb(parsed);

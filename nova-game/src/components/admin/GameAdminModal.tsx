@@ -147,7 +147,7 @@ export function GameAdminModal({
                 bannerUrl: bannerUrl.trim(),
                 shortDescription:
                   shortDescription.trim() ||
-                  `Dịch vụ nạp ${name.trim()} (${topUpType}) chính hãng tại 3Knapgame.`,
+                  `Dịch vụ nạp ${name.trim()} (${topUpType}) chính hãng tại 3KNapGame.`,
                 isActive: true,
               }
         ),

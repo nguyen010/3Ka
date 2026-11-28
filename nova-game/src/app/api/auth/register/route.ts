@@ -61,8 +61,8 @@ export async function POST(req: NextRequest) {
     db.notifications.unshift({
       id: generateId("notif"),
       userId: newUser.id,
-      title: "Đăng ký tài khoản 3Knapgame thành công!",
-      message: "Chào mừng bạn gia nhập vũ trụ 3Knapgame. Dùng mã 3KGAME5 để giảm 5% cho đơn nạp đầu tiên.",
+      title: "Đăng ký tài khoản 3KNapGame thành công!",
+      message: "Chào mừng bạn gia nhập vũ trụ 3KNapGame. Dùng mã 3KGAME5 để giảm 5% cho đơn nạp đầu tiên.",
       type: "SYSTEM",
       isRead: false,
       createdAt: now,

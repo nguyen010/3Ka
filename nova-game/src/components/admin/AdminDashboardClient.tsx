@@ -325,7 +325,7 @@ export function AdminDashboardClient() {
       });
       if (res.ok) {
         pushToast({
-          title: "Đã lưu cấu hình 3Knapgame",
+          title: "Đã lưu cấu hình 3KNapGame",
           description: "Trang chủ, hồ sơ 3K, QR Donate & thanh toán đã được cập nhật.",
           variant: "success",
         });
@@ -384,7 +384,7 @@ export function AdminDashboardClient() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-[#A5A0B8]">
-        Đang kiểm tra phiên quản trị 3Knapgame...
+        Đang kiểm tra phiên quản trị 3KNapGame...
       </div>
     );
   }
@@ -401,7 +401,7 @@ export function AdminDashboardClient() {
               Đăng Nhập Quản Trị
             </h1>
             <p className="mt-1.5 text-xs text-[#A5A0B8]">
-              Khu vực riêng tư dành cho chủ shop 3Knapgame.
+              Khu vực riêng tư dành cho chủ shop 3KNapGame.
             </p>
           </div>
 
