@@ -36,7 +36,11 @@ export const useCartStore = create<CartState>()(
           const nextItems = existing
             ? state.items.map((i) =>
                 i.productId === item.productId
-                  ? { ...i, quantity: Math.min(50, i.quantity + safeQty) }
+                  ? {
+                      ...i,
+                      imageUrl: item.imageUrl || i.imageUrl,
+                      quantity: Math.min(50, i.quantity + safeQty),
+                    }
                   : i
               )
             : [...state.items, { ...item, quantity: safeQty }];

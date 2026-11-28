@@ -356,7 +356,7 @@ model SiteSettings {
 
 model SocialLink {
   id        String  @id @default(cuid())
-  platform  String  // FACEBOOK | FACEBOOK_PAGE | YOUTUBE | DISCORD | TIKTOK
+  platform  String  // FACEBOOK | YOUTUBE | DISCORD | TIKTOK
   label     String
   url       String
   isActive  Boolean @default(true)

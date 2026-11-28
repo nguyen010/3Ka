@@ -84,28 +84,42 @@ export function StickyCartSidebar() {
               return (
                 <div
                   key={item.productId}
-                  className="rounded-2xl border border-white/10 bg-[#100D25]/80 p-3"
+                  className="rounded-2xl border border-white/10 bg-[#100D25]/82 p-3 backdrop-blur-sm"
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2.5">
+                    <img
+                      src={withBasePath(
+                        item.imageUrl || "/images/games/wuthering-waves/icon.jpg"
+                      )}
+                      alt={pName}
+                      width={48}
+                      height={48}
+                      decoding="async"
+                      className="h-12 w-12 shrink-0 rounded-xl border border-white/12 bg-[#080817]/90 object-contain p-1"
+                    />
                     <div className="min-w-0 flex-1">
-                      <span className="text-[11px] font-medium text-[#C084FC]">
-                        {gName.includes(`(${item.topUpType}`) ||
-                        gName.includes("LOGIN)")
-                          ? gName
-                          : `${gName} · ${item.topUpType}`}
-                      </span>
-                      <p className="font-heading mt-0.5 text-xs font-medium text-white">
-                        {pName}
-                      </p>
+                      <div className="flex items-start justify-between gap-1.5">
+                        <div className="min-w-0 flex-1">
+                          <span className="block truncate text-[11px] font-medium text-[#C084FC]">
+                            {gName.includes(`(${item.topUpType}`) ||
+                            gName.includes("LOGIN)")
+                              ? gName
+                              : `${gName} · ${item.topUpType}`}
+                          </span>
+                          <p className="font-heading mt-0.5 line-clamp-2 text-xs font-medium leading-snug text-white">
+                            {pName}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(item.productId)}
+                          className="shrink-0 rounded-lg p-1 text-[#A5A0B8] hover:bg-rose-500/15 hover:text-rose-300"
+                          aria-label={isEn ? "Remove item" : "Xóa sản phẩm"}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => removeItem(item.productId)}
-                      className="rounded-lg p-1 text-[#A5A0B8] hover:bg-rose-500/15 hover:text-rose-300"
-                      aria-label={isEn ? "Remove item" : "Xóa sản phẩm"}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
                   </div>
 
                   <div className="mt-2.5 flex items-center justify-between gap-2">

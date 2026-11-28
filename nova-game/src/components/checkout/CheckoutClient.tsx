@@ -19,6 +19,7 @@ import {
 import { computeCartSummary, useCartStore } from "@/hooks/useCartStore";
 import { useAuthStore } from "@/hooks/useAuthStore";
 import { formatVnd, ORDER_STATUS_META } from "@/lib/format";
+import { withBasePath } from "@/lib/asset";
 import type { Order, PaymentMethodConfig, BankTransferInfo } from "@/types";
 
 interface CheckoutClientProps {
@@ -637,8 +638,17 @@ export function CheckoutClient({
               {items.map((item) => (
                 <div
                   key={item.productId}
-                  className="flex items-start justify-between gap-2"
+                  className="flex items-center justify-between gap-2.5"
                 >
+                  <img
+                    src={withBasePath(
+                      item.imageUrl || "/images/games/wuthering-waves/icon.jpg"
+                    )}
+                    alt={item.productName}
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 shrink-0 rounded-lg border border-white/10 bg-[#080817] object-contain p-1"
+                  />
                   <div className="min-w-0 flex-1">
                     <p className="font-medium text-white">
                       {item.productName}{" "}

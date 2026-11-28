@@ -161,27 +161,19 @@ export function DirectContactPanel({
             </button>
           </div>
 
-          {/* Facebook & Fanpage */}
-          <div className="grid grid-cols-2 gap-1.5">
-            <a
-              href={CONTACT_3K.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#1877F2]/40 bg-[#1877F2]/12 px-2 py-2 text-xs font-medium whitespace-nowrap text-white transition-colors hover:border-[#1877F2]/80 hover:bg-[#1877F2]/22"
-            >
+          {/* Facebook */}
+          <a
+            href={CONTACT_3K.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-2 rounded-xl border border-[#1877F2]/40 bg-[#1877F2]/12 px-2.5 py-2 text-xs font-medium text-white transition-colors hover:border-[#1877F2]/80 hover:bg-[#1877F2]/22"
+          >
+            <span className="flex min-w-0 items-center gap-2">
               <BrandAppLogo brand="FACEBOOK" size={18} />
-              <span>Facebook</span>
-            </a>
-            <a
-              href={CONTACT_3K.facebookPageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/12 px-2 py-2 text-xs font-medium whitespace-nowrap text-white transition-colors hover:border-sky-400/75 hover:bg-sky-500/22"
-            >
-              <BrandAppLogo brand="FACEBOOK_PAGE" size={18} />
-              <span>Fanpage</span>
-            </a>
-          </div>
+              <span className="whitespace-nowrap">Facebook</span>
+            </span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-70" />
+          </a>
 
           {/* Discord Server */}
           <a

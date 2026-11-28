@@ -28,8 +28,6 @@ function SocialBadgeStyle(platform: SocialLink["platform"]) {
   switch (platform) {
     case "FACEBOOK":
       return "border-[#1877F2]/35 bg-[#1877F2]/10 hover:border-[#1877F2]/75 hover:bg-[#1877F2]/20 text-white";
-    case "FACEBOOK_PAGE":
-      return "border-sky-400/35 bg-sky-500/10 hover:border-sky-400/75 hover:bg-sky-500/20 text-white";
     case "YOUTUBE":
       return "border-[#FF0000]/35 bg-[#FF0000]/10 hover:border-[#FF0000]/75 hover:bg-[#FF0000]/20 text-white";
     case "DISCORD":

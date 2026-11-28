@@ -110,16 +110,6 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
               <ExternalLink className="h-3.5 w-3.5 opacity-70" />
             </a>
             <a
-              href={CONTACT_3K.facebookPageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3.5 py-2.5 text-xs font-medium text-white transition-colors hover:border-sky-400 hover:bg-sky-500/25 sm:px-4"
-            >
-              <BrandAppLogo brand="FACEBOOK_PAGE" size={20} />
-              <span>Fanpage</span>
-              <ExternalLink className="h-3.5 w-3.5 opacity-70" />
-            </a>
-            <a
               href={discordUrl}
               target="_blank"
               rel="noopener noreferrer"

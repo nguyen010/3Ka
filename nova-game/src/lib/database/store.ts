@@ -43,7 +43,20 @@ export function getDb(): DatabaseState {
   if (!IS_READONLY_ENV && ensureDataDir() && fs.existsSync(DB_FILE)) {
     try {
       const raw = fs.readFileSync(DB_FILE, "utf8");
-      cachedDb = JSON.parse(raw) as DatabaseState;
+      const parsed = JSON.parse(raw) as DatabaseState;
+      if (Array.isArray(parsed.settings?.socialLinks)) {
+        const cleaned = parsed.settings.socialLinks.filter(
+          (s) =>
+            (s.platform as string) !== "FACEBOOK_PAGE" &&
+            !String(s.url || "").includes("61579360471944") &&
+            !/fanpage|facebook page/i.test(String(s.label || ""))
+        );
+        if (cleaned.length !== parsed.settings.socialLinks.length) {
+          parsed.settings.socialLinks = cleaned;
+          saveDb(parsed);
+        }
+      }
+      cachedDb = parsed;
       return cachedDb;
     } catch {
       // Fallback to fresh seed if file is corrupted

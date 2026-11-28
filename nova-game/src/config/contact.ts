@@ -5,7 +5,6 @@ export const CONTACT_3K = {
   zaloPhone: "0914345789",
   zaloUrl: "https://zalo.me/0914345789",
   facebookUrl: "https://www.facebook.com/athoang.663155/",
-  facebookPageUrl: "https://www.facebook.com/profile.php?id=61579360471944",
   discordUrl: "https://discord.gg/q6vT3jFNKu",
   tiktokUid: "3k_Neh",
   tiktokUrl: "https://www.tiktok.com/@3k_neh",
