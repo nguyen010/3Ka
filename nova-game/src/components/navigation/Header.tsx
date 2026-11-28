@@ -7,7 +7,6 @@ import {
   Globe,
   Search,
   ShoppingCart,
-  Sparkles,
   X,
   Swords,
 } from "lucide-react";
@@ -111,8 +110,14 @@ export function Header({ games }: HeaderProps) {
           {/* Left: Logo + Boosting Nav */}
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-5">
             <Link href="/" className="group flex shrink-0 items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#8B5CF6] via-[#A855F7] to-[#EC4899]">
-                <Sparkles className="h-4 w-4 text-white" />
+              <div className="h-9 w-9 overflow-hidden rounded-xl border border-[#C084FC]/60 bg-[#120D24] shadow-[0_0_16px_-2px_rgba(168,85,247,0.55)] transition-transform duration-200 group-hover:scale-105">
+                <img
+                  src="/images/brand-hsin-chibi.png"
+                  alt="3KNapGame Chibi Hsin"
+                  width={36}
+                  height={36}
+                  className="h-full w-full object-cover"
+                />
               </div>
               <span className="font-tech whitespace-nowrap text-[16px] font-bold tracking-tight text-white sm:text-lg">
                 3K<span className="text-[#C084FC]">NapGame</span>

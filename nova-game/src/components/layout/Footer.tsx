@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Sparkles, Clock, ExternalLink, X } from "lucide-react";
+import { Clock, ExternalLink, X } from "lucide-react";
 import type { SiteSettings } from "@/types";
 import { CONTACT_3K } from "@/config/contact";
 import { BrandAppLogo } from "@/components/common/BrandAppLogo";
@@ -92,9 +92,15 @@ export function Footer({ settings }: FooterProps) {
         <div className="grid grid-cols-1 gap-9 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {/* Brand */}
           <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] via-[#A855F7] to-[#EC4899] shadow-[0_0_20px_rgba(139,92,246,0.45)]">
-                <Sparkles className="h-5 w-5 text-white" />
+            <Link href="/" className="group inline-flex items-center gap-2.5">
+              <div className="h-10 w-10 overflow-hidden rounded-xl border border-[#C084FC]/60 bg-[#120D24] shadow-[0_0_20px_rgba(139,92,246,0.45)] transition-transform duration-200 group-hover:scale-105">
+                <img
+                  src="/images/brand-hsin-chibi.png"
+                  alt="3KNapGame Chibi Hsin"
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-cover"
+                />
               </div>
               <span className="font-tech text-xl font-bold tracking-tight text-white">
                 3K<span className="text-[#C084FC]">NapGame</span>
