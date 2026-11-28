@@ -108,6 +108,8 @@ const CATEGORY_NAME_EN: Record<string, string> = {
   "Thẻ Tháng & Companion Handbook": "Monthly Pass & Companion Handbook",
   "Riftcrystal (x2 Lần Đầu)": "Riftcrystal (x2 First-Time)",
   "Gói Vật Tư & Kho Vũ Khí": "Supply & Arsenal Bundles",
+  "Credit Token (x2 Lần Đầu)": "Credit Tokens (x2 First-Time)",
+  "Gói Pack USD": "USD Shop Packs",
   "NẠP LOGIN": "LOGIN top-up",
   "NẠP UID": "UID top-up",
   "Nạp LOGIN": "LOGIN top-up",
@@ -168,6 +170,8 @@ const PRODUCT_EXACT_EN: Record<string, string> = {
   "Gói Dòng Giao Thức": "Protocol Flow Pack",
   "Gói Chiêu Mộ Thanh Ba": "Qingbo Recruitment Pack",
   "Gói Kho Vũ Khí Giảm Giá": "Discounted Arsenal Pack",
+  "Hunter's Path (BP Thường)": "Hunter's Path (Standard BP)",
+  "Broker's Pact (BP VIP)": "Broker's Pact (VIP BP)",
 };
 
 export function localizeGameName(game: Pick<Game, "slug" | "name">, lang: Language): string {
