@@ -15,9 +15,10 @@ export default function GamesCatalogPage() {
     .filter((g) => g.isActive)
     .map((g) => {
       const gameProducts = db.products.filter((p) => p.gameId === g.id);
+      const pricedProducts = gameProducts.filter((p) => p.priceVnd > 0);
       const minPriceVnd =
-        gameProducts.length > 0
-          ? Math.min(...gameProducts.map((p) => p.priceVnd))
+        pricedProducts.length > 0
+          ? Math.min(...pricedProducts.map((p) => p.priceVnd))
           : 0;
       return {
         ...g,

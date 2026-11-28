@@ -47,7 +47,10 @@ export const ProductCard = memo(function ProductCard({
     });
     pushToast({
       title: isEn ? "Added to cart" : "Đã thêm vào giỏ",
-      description: `${displayName} · ${formatVnd(product.priceVnd)}`,
+      description:
+        product.priceVnd > 0
+          ? `${displayName} · ${formatVnd(product.priceVnd)}`
+          : `${displayName} · ${isEn ? "Contact 3K for price" : "Liên hệ 3K báo giá"}`,
       variant: "success",
     });
   };
@@ -103,7 +106,11 @@ export const ProductCard = memo(function ProductCard({
 
         <div className="mt-2.5 flex items-center justify-between gap-2">
           <span className="font-tech text-sm font-semibold text-[#C084FC]">
-            {formatVnd(product.priceVnd)}
+            {product.priceVnd > 0
+              ? formatVnd(product.priceVnd)
+              : isEn
+                ? "Contact 3K"
+                : "Liên hệ"}
           </span>
           {unavailable && (
             <span className="text-[11px] font-medium text-[#A5A0B8]">

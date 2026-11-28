@@ -133,7 +133,11 @@ export function CartPageClient() {
                     <span className="font-normal text-[#E2DCF7]">
                       {isEn ? "Unit price:" : "Đơn giá:"}{" "}
                       <span className="font-tech font-medium">
-                        {formatVnd(item.unitPriceVnd)}
+                        {item.unitPriceVnd > 0
+                          ? formatVnd(item.unitPriceVnd)
+                          : isEn
+                            ? "Contact 3K"
+                            : "Liên hệ"}
                       </span>
                     </span>
                   </div>
@@ -168,7 +172,11 @@ export function CartPageClient() {
 
                   <div className="flex items-center gap-3">
                     <span className="font-tech text-base font-semibold text-[#C084FC]">
-                      {formatVnd(item.unitPriceVnd * item.quantity)}
+                      {item.unitPriceVnd > 0
+                        ? formatVnd(item.unitPriceVnd * item.quantity)
+                        : isEn
+                          ? "Contact 3K"
+                          : "Liên hệ"}
                     </span>
                     <button
                       type="button"

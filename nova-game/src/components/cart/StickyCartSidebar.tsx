@@ -149,7 +149,11 @@ export function StickyCartSidebar() {
                       </button>
                     </div>
                     <span className="font-tech text-sm font-semibold text-white">
-                      {formatVnd(item.unitPriceVnd * item.quantity)}
+                      {item.unitPriceVnd > 0
+                        ? formatVnd(item.unitPriceVnd * item.quantity)
+                        : isEn
+                          ? "Contact 3K"
+                          : "Liên hệ"}
                     </span>
                   </div>
                 </div>

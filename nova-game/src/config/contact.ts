@@ -25,9 +25,13 @@ export function formatCartOrderText(
     header,
     ...items.map(
       (item) =>
-        `• ${item.gameName} — ${item.productName} x${item.quantity}: ${formatVnd(
-          item.unitPriceVnd * item.quantity
-        )}`
+        `• ${item.gameName} — ${item.productName} x${item.quantity}: ${
+          item.unitPriceVnd > 0
+            ? formatVnd(item.unitPriceVnd * item.quantity)
+            : lang === "en"
+              ? "Contact 3K for price"
+              : "Liên hệ báo giá"
+        }`
     ),
     `${totalLabel}: ${formatVnd(totalVnd)}`,
   ];
