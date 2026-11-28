@@ -112,6 +112,7 @@ const CATEGORY_NAME_EN: Record<string, string> = {
   "Gói Pack USD": "USD Shop Packs",
   "Gói Khởi Đầu & Thẻ Ngày": "Starter & Daily Packs",
   "Carats & Pack Khác": "Carats & Other Packs",
+  "Gói Package": "Value Packages",
   "NẠP LOGIN": "LOGIN top-up",
   "NẠP UID": "UID top-up",
   "Nạp LOGIN": "LOGIN top-up",
