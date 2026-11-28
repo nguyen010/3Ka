@@ -193,36 +193,46 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
         </div>
       </div>
 
-      {/* Lightbox */}
-      {zoomOpen && (
+      {/* Smooth Lightbox */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!zoomOpen}
+        className={`fixed inset-0 z-[90] flex items-center justify-center p-4 transition-[opacity,visibility,background-color] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          zoomOpen
+            ? "pointer-events-auto visible bg-black/85 opacity-100 backdrop-blur-[2px]"
+            : "pointer-events-none invisible bg-black/0 opacity-0"
+        }`}
+        onClick={() => setZoomOpen(false)}
+      >
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/85 p-4"
-          onClick={() => setZoomOpen(false)}
+          className={`relative max-h-[90vh] max-w-5xl overflow-auto rounded-2xl border border-[#8B5CF6]/40 bg-[#0A081A] p-2 will-change-transform transition-[transform,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            zoomOpen
+              ? "translate-y-0 scale-100 opacity-100"
+              : "translate-y-3 scale-95 opacity-0"
+          }`}
+          onClick={(e) => e.stopPropagation()}
         >
-          <div
-            className="relative max-h-[90vh] max-w-5xl overflow-auto rounded-2xl border border-[#8B5CF6]/40 bg-[#0A081A] p-2"
-            onClick={(e) => e.stopPropagation()}
+          <button
+            type="button"
+            tabIndex={zoomOpen ? 0 : -1}
+            onClick={() => setZoomOpen(false)}
+            className="k3-press absolute top-3 right-3 rounded-xl bg-black/75 p-2 text-white hover:bg-[#8B5CF6]"
+            aria-label={isEn ? "Close" : "Đóng"}
           >
-            <button
-              type="button"
-              onClick={() => setZoomOpen(false)}
-              className="absolute top-3 right-3 rounded-xl bg-black/75 p-2 text-white hover:bg-[#8B5CF6]"
-              aria-label={isEn ? "Close" : "Đóng"}
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <img
-              src={withBasePath("/images/caythue.jpg")}
-              alt={
-                isEn
-                  ? "Enlarged Boosting Price Sheet"
-                  : "Bảng giá cày thuê phóng to"
-              }
-              className="h-auto w-full rounded-xl"
-            />
-          </div>
+            <X className="h-5 w-5" />
+          </button>
+          <img
+            src={withBasePath("/images/caythue.jpg")}
+            alt={
+              isEn
+                ? "Enlarged Boosting Price Sheet"
+                : "Bảng giá cày thuê phóng to"
+            }
+            className="h-auto w-full rounded-xl"
+          />
         </div>
-      )}
+      </div>
     </div>
   );
 }

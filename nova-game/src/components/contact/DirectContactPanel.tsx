@@ -123,7 +123,7 @@ export function DirectContactPanel({
 
         <div className={`mt-2.5 space-y-1.5 ${compact ? "text-xs" : "text-sm"}`}>
           {/* Zalo */}
-          <div className="flex items-center justify-between gap-1.5 rounded-xl border border-[#0068FF]/40 bg-[#0068FF]/12 px-2.5 py-2 transition-colors hover:border-[#0068FF]/80">
+          <div className="k3-press flex items-center justify-between gap-1.5 rounded-xl border border-[#0068FF]/40 bg-[#0068FF]/12 px-2.5 py-2 hover:border-[#0068FF]/80">
             <a
               href={CONTACT_3K.zaloUrl}
               target="_blank"
@@ -145,7 +145,7 @@ export function DirectContactPanel({
                   `Zalo 3K: ${CONTACT_3K.zaloPhone}`
                 )
               }
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#0068FF]/25 text-sky-200 transition hover:bg-[#0068FF] hover:text-white"
+              className="k3-press flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#0068FF]/25 text-sky-200 hover:bg-[#0068FF] hover:text-white"
               title={
                 isEn
                   ? `Copy Zalo number ${CONTACT_3K.zaloPhone}`
@@ -166,7 +166,7 @@ export function DirectContactPanel({
             href={CONTACT_3K.facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-2 rounded-xl border border-[#1877F2]/40 bg-[#1877F2]/12 px-2.5 py-2 text-xs font-medium text-white transition-colors hover:border-[#1877F2]/80 hover:bg-[#1877F2]/22"
+            className="k3-press flex items-center justify-between gap-2 rounded-xl border border-[#1877F2]/40 bg-[#1877F2]/12 px-2.5 py-2 text-xs font-medium text-white hover:border-[#1877F2]/80 hover:bg-[#1877F2]/22"
           >
             <span className="flex min-w-0 items-center gap-2">
               <BrandAppLogo brand="FACEBOOK" size={18} />
@@ -180,7 +180,7 @@ export function DirectContactPanel({
             href={CONTACT_3K.discordUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-2 rounded-xl border border-[#5865F2]/40 bg-[#5865F2]/14 px-2.5 py-2 text-xs font-medium text-white transition-colors hover:border-[#5865F2]/80 hover:bg-[#5865F2]/25"
+            className="k3-press flex items-center justify-between gap-2 rounded-xl border border-[#5865F2]/40 bg-[#5865F2]/14 px-2.5 py-2 text-xs font-medium text-white hover:border-[#5865F2]/80 hover:bg-[#5865F2]/25"
           >
             <span className="flex min-w-0 items-center gap-2">
               <BrandAppLogo brand="DISCORD" size={18} />
@@ -190,7 +190,7 @@ export function DirectContactPanel({
           </a>
 
           {/* TikTok UID */}
-          <div className="flex items-center justify-between gap-1.5 rounded-xl border border-[#FF0050]/35 bg-[#FF0050]/10 px-2.5 py-2 transition-colors hover:border-[#FF0050]/75">
+          <div className="k3-press flex items-center justify-between gap-1.5 rounded-xl border border-[#FF0050]/35 bg-[#FF0050]/10 px-2.5 py-2 hover:border-[#FF0050]/75">
             <a
               href={CONTACT_3K.tiktokUrl}
               target="_blank"
@@ -213,7 +213,7 @@ export function DirectContactPanel({
                   `TikTok UID: ${CONTACT_3K.tiktokUid}`
                 )
               }
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#FF0050]/20 text-pink-200 transition hover:bg-[#FF0050] hover:text-white"
+              className="k3-press flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#FF0050]/20 text-pink-200 hover:bg-[#FF0050] hover:text-white"
               title={
                 isEn
                   ? `Copy TikTok UID ${CONTACT_3K.tiktokUid}`

@@ -84,7 +84,7 @@ export function StickyCartSidebar() {
               return (
                 <div
                   key={item.productId}
-                  className="rounded-2xl border border-white/10 bg-[#100D25]/82 p-3 backdrop-blur-sm"
+                  className="k3-item-in rounded-2xl border border-white/10 bg-[#100D25]/82 p-3 backdrop-blur-sm transition-colors duration-200 hover:border-[#8B5CF6]/45"
                 >
                   <div className="flex items-start gap-2.5">
                     <img
@@ -129,7 +129,7 @@ export function StickyCartSidebar() {
                         onClick={() =>
                           updateQuantity(item.productId, item.quantity - 1)
                         }
-                        className="flex h-6 w-6 items-center justify-center rounded-md text-[#A5A0B8] hover:bg-white/10 hover:text-white"
+                        className="k3-press flex h-6 w-6 items-center justify-center rounded-md text-[#A5A0B8] hover:bg-white/10 hover:text-white"
                         aria-label={isEn ? "Decrease" : "Giảm"}
                       >
                         <Minus className="h-3 w-3" />
@@ -142,7 +142,7 @@ export function StickyCartSidebar() {
                         onClick={() =>
                           updateQuantity(item.productId, item.quantity + 1)
                         }
-                        className="flex h-6 w-6 items-center justify-center rounded-md text-[#A5A0B8] hover:bg-white/10 hover:text-white"
+                        className="k3-press flex h-6 w-6 items-center justify-center rounded-md text-[#A5A0B8] hover:bg-white/10 hover:text-white"
                         aria-label={isEn ? "Increase" : "Tăng"}
                       >
                         <Plus className="h-3 w-3" />

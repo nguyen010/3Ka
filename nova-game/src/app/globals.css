@@ -29,11 +29,14 @@
   --pink-accent: #EC4899;
   --text-primary: #FFFFFF;
   --text-secondary: #A5A0B8;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 html {
   background-color: #0A0B12;
   color: #ffffff;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -72,17 +75,21 @@ h4,
   box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* GPU-composited hover only on pointer devices (no box-shadow animation!) */
+/* GPU-composited hover only on pointer devices (silky 60fps cubic-bezier) */
 .k3-glass-hover {
   contain: layout style paint;
-  transition: transform 0.16s ease-out, border-color 0.16s ease-out;
+  transition: transform 0.28s var(--ease-smooth), border-color 0.24s var(--ease-smooth);
 }
 
 @media (hover: hover) {
   .k3-glass-hover:hover {
-    border-color: rgba(168, 85, 247, 0.65);
-    transform: translateY(-2px);
+    border-color: rgba(168, 85, 247, 0.7);
+    transform: translateY(-3px);
   }
+}
+
+.k3-glass-hover:active {
+  transform: translateY(-1px) scale(0.99);
 }
 
 .k3-card-perf {
@@ -94,37 +101,130 @@ h4,
   contain-intrinsic-size: auto 560px;
 }
 
-/* Crisp purple primary button (GPU-only transform/opacity transitions) */
+/* Crisp purple primary button (GPU-only smooth spring transitions) */
 .k3-btn-primary {
   background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 52%, #EC4899 100%);
   color: #ffffff;
   box-shadow: 0 6px 20px -6px rgba(139, 92, 246, 0.5);
-  transition: transform 0.14s ease-out, opacity 0.14s ease-out;
+  transition: transform 0.24s var(--ease-smooth), opacity 0.2s ease, filter 0.2s ease;
 }
 
 @media (hover: hover) {
   .k3-btn-primary:hover {
-    opacity: 0.94;
-    transform: translateY(-1px);
+    filter: brightness(1.07);
+    transform: translateY(-1.5px);
   }
 }
 
 .k3-btn-primary:active {
-  transform: scale(0.98);
+  transform: scale(0.965);
 }
 
 .k3-btn-secondary {
   background: rgba(139, 92, 246, 0.14);
   border: 1px solid rgba(192, 132, 252, 0.36);
   color: #ffffff;
-  transition: background-color 0.14s ease-out, border-color 0.14s ease-out;
+  transition: transform 0.24s var(--ease-smooth), background-color 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth);
 }
 
 @media (hover: hover) {
   .k3-btn-secondary:hover {
     background: rgba(139, 92, 246, 0.24);
-    border-color: rgba(192, 132, 252, 0.65);
+    border-color: rgba(192, 132, 252, 0.7);
+    transform: translateY(-1px);
   }
+}
+
+.k3-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Tactile smooth micro-interaction for interactive buttons across the site */
+button:not(:disabled),
+a[role="button"] {
+  transition-timing-function: var(--ease-smooth);
+}
+
+.k3-press {
+  transition: transform 0.22s var(--ease-smooth), background-color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth), opacity 0.2s var(--ease-smooth);
+}
+
+.k3-press:active {
+  transform: scale(0.96);
+}
+
+/* Smooth GPU entrance keyframes for drawers, modals, items, badges, toasts */
+@keyframes k3BackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes k3ModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes k3ItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes k3ToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes k3PopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.k3-backdrop-in {
+  animation: k3BackdropIn 0.24s var(--ease-smooth) both;
+}
+
+.k3-modal-in {
+  animation: k3ModalIn 0.28s var(--ease-smooth) both;
+}
+
+.k3-item-in {
+  animation: k3ItemIn 0.26s var(--ease-smooth) both;
+}
+
+.k3-toast-in {
+  animation: k3ToastIn 0.3s var(--ease-smooth) both;
+}
+
+.k3-pop-in {
+  animation: k3PopIn 0.24s var(--ease-spring) both;
 }
 
 /* Text gradient */

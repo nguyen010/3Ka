@@ -261,24 +261,24 @@ export function Footer({ settings }: FooterProps) {
         </div>
       </div>
 
-      {/* Policy Modal */}
+      {/* Smooth Policy Modal */}
       {policyModal && (
         <div
-          className="fixed inset-0 z-[85] flex items-center justify-center bg-black/80 p-4"
+          className="k3-backdrop-in fixed inset-0 z-[85] flex items-center justify-center bg-black/80 p-4 backdrop-blur-[2px]"
           onClick={() => setPolicyModal(null)}
         >
           <div
-            className="k3-glass w-full max-w-lg rounded-2xl p-6"
+            className="k3-glass k3-modal-in w-full max-w-lg rounded-2xl p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h4 className="text-lg font-bold text-white">
+              <h4 className="font-heading text-lg font-semibold text-white">
                 {policies[policyModal].title}
               </h4>
               <button
                 type="button"
                 onClick={() => setPolicyModal(null)}
-                className="rounded-lg p-1.5 text-[#A5A0B8] hover:bg-white/10 hover:text-white"
+                className="k3-press rounded-lg p-1.5 text-[#A5A0B8] hover:bg-white/10 hover:text-white"
                 aria-label={isEn ? "Close" : "Đóng"}
               >
                 <X className="h-4 w-4" />

@@ -38,7 +38,7 @@ export const GameCard = memo(function GameCard({
           alt={displayName}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover opacity-55"
+          className="h-full w-full object-cover opacity-55 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#17132F] via-[#17132F]/45 to-transparent" />
 
@@ -95,7 +95,7 @@ export const GameCard = memo(function GameCard({
           <span className="text-xs font-medium text-[#C084FC]">
             {isEn ? "View prices" : "Xem bảng giá"}
           </span>
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#8B5CF6]/20 text-[#C084FC] transition-colors group-hover:bg-[#8B5CF6] group-hover:text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#8B5CF6]/20 text-[#C084FC] transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:bg-[#8B5CF6] group-hover:text-white">
             <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </div>

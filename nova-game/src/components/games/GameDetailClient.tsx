@@ -177,10 +177,10 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
                 <button
                   type="button"
                   onClick={() => setActiveCategory("ALL")}
-                  className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
+                  className={`k3-press rounded-xl border px-3 py-1.5 text-xs font-medium sm:px-3.5 ${
                     activeCategory === "ALL"
-                      ? "border-[#A855F7] bg-[#8B5CF6] text-white"
-                      : "border-white/10 bg-[#100D25] text-[#A5A0B8] hover:text-white"
+                      ? "border-[#A855F7] bg-[#8B5CF6] text-white shadow-[0_4px_16px_-4px_rgba(139,92,246,0.6)]"
+                      : "border-white/10 bg-[#100D25] text-[#A5A0B8] hover:border-white/25 hover:text-white"
                   }`}
                 >
                   {isEn ? "All" : "Tất cả"} ({game.products.length})
@@ -194,10 +194,10 @@ export function GameDetailClient({ game }: GameDetailClientProps) {
                       key={cat.id}
                       type="button"
                       onClick={() => setActiveCategory(cat.id)}
-                      className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
+                      className={`k3-press rounded-xl border px-3 py-1.5 text-xs font-medium sm:px-3.5 ${
                         activeCategory === cat.id
-                          ? "border-[#A855F7] bg-[#8B5CF6] text-white"
-                          : "border-white/10 bg-[#100D25] text-[#A5A0B8] hover:text-white"
+                          ? "border-[#A855F7] bg-[#8B5CF6] text-white shadow-[0_4px_16px_-4px_rgba(139,92,246,0.6)]"
+                          : "border-white/10 bg-[#100D25] text-[#A5A0B8] hover:border-white/25 hover:text-white"
                       }`}
                     >
                       {localizeCategoryName(cat.name, language)} ({count})

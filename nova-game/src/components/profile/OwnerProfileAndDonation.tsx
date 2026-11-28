@@ -234,45 +234,55 @@ export function OwnerProfileAndDonation({
         </div>
       </div>
 
-      {/* Scannable QR Lightbox */}
-      {qrZoomOpen && (
+      {/* Smooth Scannable QR Lightbox */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!qrZoomOpen}
+        className={`fixed inset-0 z-[90] flex items-center justify-center p-4 transition-[opacity,visibility,background-color] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          qrZoomOpen
+            ? "pointer-events-auto visible bg-black/80 opacity-100 backdrop-blur-[2px]"
+            : "pointer-events-none invisible bg-black/0 opacity-0"
+        }`}
+        onClick={() => setQrZoomOpen(false)}
+      >
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4"
-          onClick={() => setQrZoomOpen(false)}
+          className={`k3-glass relative w-full max-w-sm rounded-3xl p-6 text-center will-change-transform transition-[transform,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            qrZoomOpen
+              ? "translate-y-0 scale-100 opacity-100"
+              : "translate-y-3 scale-95 opacity-0"
+          }`}
+          onClick={(e) => e.stopPropagation()}
         >
-          <div
-            className="k3-glass relative w-full max-w-sm rounded-3xl p-6 text-center"
-            onClick={(e) => e.stopPropagation()}
+          <button
+            type="button"
+            tabIndex={qrZoomOpen ? 0 : -1}
+            onClick={() => setQrZoomOpen(false)}
+            className="k3-press absolute top-4 right-4 rounded-xl bg-white/10 p-2 text-[#A5A0B8] hover:text-white"
+            aria-label={isEn ? "Close QR" : "Đóng QR"}
           >
-            <button
-              type="button"
-              onClick={() => setQrZoomOpen(false)}
-              className="absolute top-4 right-4 rounded-xl bg-white/10 p-2 text-[#A5A0B8] hover:text-white"
-              aria-label={isEn ? "Close QR" : "Đóng QR"}
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <h4 className="font-heading text-lg font-semibold text-white">
-              {donationTitle}
-            </h4>
-            <p className="mt-1 text-xs font-normal text-[#A5A0B8]">
-              {isEn
-                ? "Open your banking app or WeScan to scan the QR code"
-                : "Mở ứng dụng ngân hàng hoặc WeScan để quét mã"}
-            </p>
-            <div className="mx-auto mt-5 w-64 rounded-2xl border-2 border-[#FBBF24]/60 bg-white p-3 shadow-2xl">
-              <img
-                src={withBasePath(settings.donationQrUrl)}
-                alt={isEn ? "Enlarged 3K Donation QR" : "QR Donate 3K phóng to"}
-                className="h-auto w-full rounded-xl object-contain"
-              />
-            </div>
-            <p className="mt-4 text-xs font-medium text-[#FBBF24]">
-              {donationQrLabel}
-            </p>
+            <X className="h-4 w-4" />
+          </button>
+          <h4 className="font-heading text-lg font-semibold text-white">
+            {donationTitle}
+          </h4>
+          <p className="mt-1 text-xs font-normal text-[#A5A0B8]">
+            {isEn
+              ? "Open your banking app or WeScan to scan the QR code"
+              : "Mở ứng dụng ngân hàng hoặc WeScan để quét mã"}
+          </p>
+          <div className="mx-auto mt-5 w-64 rounded-2xl border-2 border-[#FBBF24]/60 bg-white p-3 shadow-2xl">
+            <img
+              src={withBasePath(settings.donationQrUrl)}
+              alt={isEn ? "Enlarged 3K Donation QR" : "QR Donate 3K phóng to"}
+              className="h-auto w-full rounded-xl object-contain"
+            />
           </div>
+          <p className="mt-4 text-xs font-medium text-[#FBBF24]">
+            {donationQrLabel}
+          </p>
         </div>
-      )}
+      </div>
     </section>
   );
 }

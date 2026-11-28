@@ -61,10 +61,16 @@ export function Header({ games }: HeaderProps) {
   }, [language, pathname]);
 
   useEffect(() => {
-    if (searchOpen) {
-      const id = setTimeout(() => searchInputRef.current?.focus(), 40);
-      return () => clearTimeout(id);
-    }
+    if (!searchOpen) return;
+    const id = setTimeout(() => searchInputRef.current?.focus(), 80);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSearchOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [searchOpen]);
 
   const handleToggleLanguage = () => {
@@ -142,7 +148,7 @@ export function Header({ games }: HeaderProps) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-lg text-[#D4CEE6] transition-colors hover:bg-white/[0.08] hover:text-white"
+              className="k3-press flex h-9 w-9 items-center justify-center rounded-lg text-[#D4CEE6] hover:bg-white/[0.08] hover:text-white"
               aria-label={isEn ? "Search games" : "Tìm kiếm game"}
               title={isEn ? "Search games" : "Tìm kiếm game"}
             >
@@ -153,7 +159,7 @@ export function Header({ games }: HeaderProps) {
             <button
               type="button"
               onClick={handleToggleLanguage}
-              className={`font-tech inline-flex h-9 items-center gap-1 rounded-lg border px-2 text-xs font-semibold transition-colors sm:gap-1.5 sm:px-2.5 ${
+              className={`k3-press font-tech inline-flex h-9 items-center gap-1 rounded-lg border px-2 text-xs font-semibold sm:gap-1.5 sm:px-2.5 ${
                 isEn
                   ? "border-[#C084FC]/65 bg-[#8B5CF6]/25 text-white"
                   : "border-white/15 bg-white/[0.05] text-[#E2DCF7] hover:border-[#C084FC]/50 hover:bg-white/[0.1] hover:text-white"
@@ -177,13 +183,16 @@ export function Header({ games }: HeaderProps) {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#D4CEE6] transition-colors hover:bg-white/[0.08] hover:text-white"
+              className="k3-press relative flex h-9 w-9 items-center justify-center rounded-lg text-[#D4CEE6] hover:bg-white/[0.08] hover:text-white"
               aria-label={isEn ? "Open cart" : "Mở giỏ hàng"}
               title={isEn ? "Cart" : "Giỏ hàng"}
             >
               <ShoppingCart className="h-[18px] w-[18px]" />
               {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#EC4899] px-1 text-[10px] font-bold text-white">
+                <span
+                  key={cartCount}
+                  className="k3-pop-in absolute top-0.5 right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#EC4899] px-1 text-[10px] font-bold text-white"
+                >
                   {cartCount}
                 </span>
               )}
@@ -192,89 +201,102 @@ export function Header({ games }: HeaderProps) {
         </div>
       </header>
 
-      {/* Search Modal */}
-      {searchOpen && (
+      {/* Smooth Animated Search Modal */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!searchOpen}
+        aria-label={isEn ? "Search games" : "Tìm kiếm game"}
+        className={`fixed inset-0 z-[80] flex items-start justify-center px-4 pt-16 transition-[opacity,visibility,background-color] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:pt-20 ${
+          searchOpen
+            ? "pointer-events-auto visible bg-black/75 opacity-100 backdrop-blur-[2px]"
+            : "pointer-events-none invisible bg-black/0 opacity-0"
+        }`}
+        onClick={() => setSearchOpen(false)}
+      >
         <div
-          className="fixed inset-0 z-[80] flex items-start justify-center bg-black/75 px-4 pt-16 sm:pt-20"
-          onClick={() => setSearchOpen(false)}
+          className={`k3-glass w-full max-w-xl rounded-2xl p-4 shadow-2xl will-change-transform transition-[transform,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            searchOpen
+              ? "translate-y-0 scale-100 opacity-100"
+              : "-translate-y-3 scale-[0.96] opacity-0"
+          }`}
+          onClick={(e) => e.stopPropagation()}
         >
-          <div
-            className="k3-glass w-full max-w-xl rounded-2xl p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-3 rounded-xl border border-[#8B5CF6]/35 bg-[#080817] px-3.5 py-2.5">
-              <Search className="h-5 w-5 shrink-0 text-[#C084FC]" />
-              <input
-                ref={searchInputRef}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={
-                  isEn
-                    ? "Search games (Wuthering Waves, Genshin, HSR, NIKKE...)"
-                    : "Tìm game (Wuthering Waves, Genshin, HSR, NIKKE...)"
-                }
-                className="w-full bg-transparent text-sm text-white placeholder-[#A5A0B8] focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setSearchOpen(false)}
-                className="rounded-lg p-1 text-[#A5A0B8] hover:bg-white/10 hover:text-white"
-                aria-label={isEn ? "Close search" : "Đóng tìm kiếm"}
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+          <div className="flex items-center gap-3 rounded-xl border border-[#8B5CF6]/35 bg-[#080817] px-3.5 py-2.5">
+            <Search className="h-5 w-5 shrink-0 text-[#C084FC]" />
+            <input
+              ref={searchInputRef}
+              type="text"
+              tabIndex={searchOpen ? 0 : -1}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={
+                isEn
+                  ? "Search games (Wuthering Waves, Genshin, HSR, NIKKE...)"
+                  : "Tìm game (Wuthering Waves, Genshin, HSR, NIKKE...)"
+              }
+              className="w-full bg-transparent text-sm text-white placeholder-[#A5A0B8] focus:outline-none"
+            />
+            <button
+              type="button"
+              tabIndex={searchOpen ? 0 : -1}
+              onClick={() => setSearchOpen(false)}
+              className="k3-press rounded-lg p-1 text-[#A5A0B8] hover:bg-white/10 hover:text-white"
+              aria-label={isEn ? "Close search" : "Đóng tìm kiếm"}
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
 
-            <div className="mt-3 max-h-80 space-y-1.5 overflow-y-auto">
-              {filteredGames.length === 0 ? (
-                <p className="py-8 text-center text-sm text-[#A5A0B8]">
-                  {isEn
-                    ? "No matching games found."
-                    : "Không tìm thấy tựa game phù hợp."}
-                </p>
-              ) : (
-                filteredGames.map((g) => (
-                  <Link
-                    key={g.id}
-                    href={`/games/${g.slug}`}
-                    onClick={() => {
-                      setSearchOpen(false);
-                      setSearchQuery("");
-                    }}
-                    className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#8B5CF6]/15"
+          <div className="mt-3 max-h-80 space-y-1.5 overflow-y-auto">
+            {filteredGames.length === 0 ? (
+              <p className="py-8 text-center text-sm text-[#A5A0B8]">
+                {isEn
+                  ? "No matching games found."
+                  : "Không tìm thấy tựa game phù hợp."}
+              </p>
+            ) : (
+              filteredGames.map((g) => (
+                <Link
+                  key={g.id}
+                  href={`/games/${g.slug}`}
+                  tabIndex={searchOpen ? 0 : -1}
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setSearchQuery("");
+                  }}
+                  className="k3-press flex items-center gap-3 rounded-xl p-2.5 hover:bg-[#8B5CF6]/15"
+                >
+                  <img
+                    src={g.iconUrl}
+                    alt={localizeGameName(g, language)}
+                    width={44}
+                    height={44}
+                    className="h-11 w-11 rounded-xl object-cover ring-1 ring-white/15"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-heading truncate text-sm font-semibold text-white">
+                      {localizeGameName(g, language)}
+                    </p>
+                    <p className="truncate text-xs text-[#A5A0B8]">
+                      {localizeGameSubtitle(g, language)}
+                    </p>
+                  </div>
+                  <span
+                    className={`font-tech rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                      g.topUpType === "LOGIN"
+                        ? "bg-[#8B5CF6]/20 text-[#C084FC]"
+                        : "bg-[#EC4899]/20 text-pink-300"
+                    }`}
                   >
-                    <img
-                      src={g.iconUrl}
-                      alt={localizeGameName(g, language)}
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-xl object-cover ring-1 ring-white/15"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="font-heading truncate text-sm font-semibold text-white">
-                        {localizeGameName(g, language)}
-                      </p>
-                      <p className="truncate text-xs text-[#A5A0B8]">
-                        {localizeGameSubtitle(g, language)}
-                      </p>
-                    </div>
-                    <span
-                      className={`font-tech rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                        g.topUpType === "LOGIN"
-                          ? "bg-[#8B5CF6]/20 text-[#C084FC]"
-                          : "bg-[#EC4899]/20 text-pink-300"
-                      }`}
-                    >
-                      {g.topUpType}
-                    </span>
-                  </Link>
-                ))
-              )}
-            </div>
+                    {g.topUpType}
+                  </span>
+                </Link>
+              ))
+            )}
           </div>
         </div>
-      )}
+      </div>
     </>
   );
 }

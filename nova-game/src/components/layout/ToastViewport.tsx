@@ -18,7 +18,7 @@ export function ToastViewport() {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className="k3-glass pointer-events-auto flex items-start gap-3 rounded-2xl p-4 shadow-2xl"
+          className="k3-glass k3-toast-in pointer-events-auto flex items-start gap-3 rounded-2xl p-4 shadow-2xl"
         >
           {t.variant === "success" && (
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#22C55E]" />

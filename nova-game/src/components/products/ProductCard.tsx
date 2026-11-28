@@ -64,17 +64,20 @@ export const ProductCard = memo(function ProductCard({
           handleAdd();
         }
       }}
-      className={`k3-card-perf group relative flex select-none flex-col justify-between overflow-hidden rounded-2xl border p-3 text-left transition-[transform,border-color,background-color] duration-150 ease-out sm:p-3.5 ${
+      className={`k3-card-perf group relative flex select-none flex-col justify-between overflow-hidden rounded-2xl border p-3 text-left transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-3.5 ${
         unavailable
           ? "cursor-not-allowed border-white/5 bg-[#100D25]/55 opacity-55"
           : isSelected
-            ? "cursor-pointer border-[#A855F7] bg-[#221948]"
-            : "cursor-pointer border-white/[0.08] bg-[#15112C] hover:-translate-y-0.5 hover:border-[#8B5CF6]/70 hover:bg-[#1B1638]"
+            ? "cursor-pointer border-[#A855F7] bg-[#221948] shadow-[0_0_24px_-10px_rgba(168,85,247,0.65)] active:scale-[0.97]"
+            : "cursor-pointer border-white/[0.08] bg-[#15112C] hover:-translate-y-1 hover:border-[#8B5CF6]/75 hover:bg-[#1B1638] active:scale-[0.97]"
       }`}
     >
       {/* Selected count badge */}
       {isSelected && (
-        <span className="font-tech absolute top-2 right-2 rounded-full bg-[#8B5CF6] px-2 py-0.5 text-[11px] font-semibold text-white">
+        <span
+          key={quantity}
+          className="k3-pop-in font-tech absolute top-2 right-2 rounded-full bg-[#8B5CF6] px-2 py-0.5 text-[11px] font-semibold text-white"
+        >
           ×{quantity}
         </span>
       )}
@@ -88,7 +91,7 @@ export const ProductCard = memo(function ProductCard({
           decoding="async"
           width={72}
           height={72}
-          className="h-full w-full rounded-xl object-contain"
+          className="h-full w-full rounded-xl object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
         />
       </div>
 
@@ -113,12 +116,12 @@ export const ProductCard = memo(function ProductCard({
         {isSelected && !unavailable && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mt-2.5 flex items-center justify-between rounded-lg border border-[#A855F7]/45 bg-[#0C091F] p-0.5"
+            className="k3-item-in mt-2.5 flex items-center justify-between rounded-lg border border-[#A855F7]/45 bg-[#0C091F] p-0.5"
           >
             <button
               type="button"
               onClick={() => updateQuantity(product.id, quantity - 1)}
-              className="flex h-7 w-7 items-center justify-center rounded-md text-white transition-colors hover:bg-white/10"
+              className="k3-press flex h-7 w-7 items-center justify-center rounded-md text-white hover:bg-white/10"
               aria-label={isEn ? "Decrease quantity" : "Giảm số lượng"}
             >
               <Minus className="h-3 w-3" />
@@ -129,7 +132,7 @@ export const ProductCard = memo(function ProductCard({
             <button
               type="button"
               onClick={() => updateQuantity(product.id, quantity + 1)}
-              className="flex h-7 w-7 items-center justify-center rounded-md bg-[#8B5CF6] text-white transition-colors hover:bg-[#A855F7]"
+              className="k3-press flex h-7 w-7 items-center justify-center rounded-md bg-[#8B5CF6] text-white hover:bg-[#A855F7]"
               aria-label={isEn ? "Increase quantity" : "Tăng số lượng"}
             >
               <Plus className="h-3 w-3" />
