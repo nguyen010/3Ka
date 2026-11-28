@@ -12,6 +12,7 @@ import {
 import { computeCartSummary, useCartStore } from "@/hooks/useCartStore";
 import { useAuthStore } from "@/hooks/useAuthStore";
 import { formatVnd } from "@/lib/format";
+import { withBasePath } from "@/lib/asset";
 import { localizeProductName, localizeStoredGameName } from "@/lib/i18n";
 import { DirectContactPanel } from "@/components/contact/DirectContactPanel";
 import { PriceNoticeBanner } from "@/components/common/PriceNoticeBanner";
@@ -103,7 +104,9 @@ export function CartPageClient() {
                 className="k3-glass flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:p-5"
               >
                 <img
-                  src={item.imageUrl || "/images/games/wuthering-waves.jpg"}
+                  src={withBasePath(
+                    item.imageUrl || "/images/games/wuthering-waves/icon.jpg"
+                  )}
                   alt={pName}
                   className="h-20 w-20 shrink-0 rounded-2xl border border-white/10 bg-[#080817] object-contain p-2"
                 />

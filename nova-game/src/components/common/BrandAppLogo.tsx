@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/asset";
+
 export type BrandKey =
   | "ZALO"
   | "FACEBOOK"
@@ -29,7 +31,7 @@ export function BrandAppLogo({
   const { src, alt } = BRAND_SRC[brand];
   return (
     <img
-      src={src}
+      src={withBasePath(src)}
       alt={alt}
       width={size}
       height={size}

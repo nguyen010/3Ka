@@ -14,6 +14,7 @@ import {
 import { CONTACT_3K } from "@/config/contact";
 import { BrandAppLogo } from "@/components/common/BrandAppLogo";
 import { useAuthStore } from "@/hooks/useAuthStore";
+import { withBasePath } from "@/lib/asset";
 
 interface CayThueClientProps {
   facebookUrl: string;
@@ -183,7 +184,7 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
             className="group relative block w-full overflow-hidden rounded-2xl border border-[#8B5CF6]/35 bg-[#0A081A]"
           >
             <img
-              src="/images/caythue.jpg"
+              src={withBasePath("/images/caythue.jpg")}
               alt={
                 isEn
                   ? "3K Game Boosting Price Sheet"
@@ -221,7 +222,7 @@ export function CayThueClient({ facebookUrl, discordUrl }: CayThueClientProps) {
               <X className="h-5 w-5" />
             </button>
             <img
-              src="/images/caythue.jpg"
+              src={withBasePath("/images/caythue.jpg")}
               alt={
                 isEn
                   ? "Enlarged Boosting Price Sheet"

@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/asset";
+
 export function CosmicBackdrop() {
   return (
     <div
@@ -6,7 +8,7 @@ export function CosmicBackdrop() {
     >
       {/* Full-viewport fixed Hsin (Wuthering Waves) wallpaper */}
       <img
-        src="/images/hsin-bg.webp"
+        src={withBasePath("/images/hsin-bg.webp")}
         alt=""
         decoding="async"
         fetchPriority="high"

@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { getDb, getResolvedGames } from "@/lib/database/store";
 import { GameCatalogClient } from "@/components/games/GameCatalogClient";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Danh Sách Game Nạp Chính Hãng",
   description:

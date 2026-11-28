@@ -6,6 +6,7 @@ import { ArrowRight, Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
 import { computeCartSummary, useCartStore } from "@/hooks/useCartStore";
 import { useAuthStore } from "@/hooks/useAuthStore";
 import { formatVnd } from "@/lib/format";
+import { withBasePath } from "@/lib/asset";
 import { localizeProductName, localizeStoredGameName } from "@/lib/i18n";
 import { DirectContactPanel } from "@/components/contact/DirectContactPanel";
 
@@ -114,9 +115,9 @@ export function MobileCartDrawer() {
                           className="flex gap-3 rounded-2xl border border-white/10 bg-[#17132F] p-3.5"
                         >
                           <img
-                            src={
-                              item.imageUrl || "/images/games/wuthering-waves.jpg"
-                            }
+                            src={withBasePath(
+                              item.imageUrl || "/images/games/wuthering-waves/icon.jpg"
+                            )}
                             alt={pName}
                             width={56}
                             height={56}

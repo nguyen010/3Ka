@@ -3,8 +3,6 @@ import { OwnerProfileAndDonation } from "@/components/profile/OwnerProfileAndDon
 import { GameDirectorySection } from "@/components/home/GameDirectorySection";
 import { PriceNoticeBanner } from "@/components/common/PriceNoticeBanner";
 
-export const dynamic = "force-dynamic";
-
 export default function HomePage() {
   const db = getDb();
   const activeGames = getResolvedGames(db).filter((g) => g.isActive);

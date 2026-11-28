@@ -1,9 +1,14 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getGameWithDetailsBySlug } from "@/lib/database/store";
+import { getDb, getGameWithDetailsBySlug } from "@/lib/database/store";
 import { GameDetailClient } from "@/components/games/GameDetailClient";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  const db = getDb();
+  return db.games
+    .filter((g) => g.isActive)
+    .map((g) => ({ slug: g.slug }));
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;

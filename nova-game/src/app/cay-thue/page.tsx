@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { getDb } from "@/lib/database/store";
 import { CayThueClient } from "@/components/cay-thue/CayThueClient";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Cày Thuê Game – Chạy Map & Sự Kiện",
   description:

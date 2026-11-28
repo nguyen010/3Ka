@@ -14,6 +14,7 @@ import type { SiteSettings, SocialLink } from "@/types";
 import { CONTACT_3K } from "@/config/contact";
 import { BrandAppLogo } from "@/components/common/BrandAppLogo";
 import { useAuthStore } from "@/hooks/useAuthStore";
+import { withBasePath } from "@/lib/asset";
 
 interface OwnerProfileAndDonationProps {
   settings: SiteSettings;
@@ -81,7 +82,7 @@ export function OwnerProfileAndDonation({
               <div className="relative h-24 w-24 rounded-full bg-gradient-to-tr from-[#8B5CF6] via-[#EC4899] to-[#C084FC] p-[3px] shadow-[0_0_24px_rgba(168,85,247,0.45)] sm:h-28 sm:w-28">
                 <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-[#080817] bg-[#100D25]">
                   <img
-                    src={settings.ownerAvatarUrl}
+                    src={withBasePath(settings.ownerAvatarUrl)}
                     alt={settings.ownerName}
                     width={112}
                     height={112}
@@ -93,7 +94,7 @@ export function OwnerProfileAndDonation({
               {settings.ownerBadgeUrl && (
                 <div className="absolute -right-1 -bottom-1 h-9 w-9 overflow-hidden rounded-full border-2 border-[#FBBF24] bg-[#100D25] sm:h-10 sm:w-10">
                   <img
-                    src={settings.ownerBadgeUrl}
+                    src={withBasePath(settings.ownerBadgeUrl)}
                     alt="3K Chibi"
                     width={40}
                     height={40}
@@ -208,7 +209,7 @@ export function OwnerProfileAndDonation({
                 title={isEn ? "Tap to enlarge QR code" : "Bấm để phóng to mã QR"}
               >
                 <img
-                  src={settings.donationQrUrl}
+                  src={withBasePath(settings.donationQrUrl)}
                   alt={isEn ? "3K Support QR Code" : "Mã QR ủng hộ 3K"}
                   width={144}
                   height={144}
@@ -254,7 +255,7 @@ export function OwnerProfileAndDonation({
             </p>
             <div className="mx-auto mt-5 w-64 rounded-2xl border-2 border-[#FBBF24]/60 bg-white p-3 shadow-2xl">
               <img
-                src={settings.donationQrUrl}
+                src={withBasePath(settings.donationQrUrl)}
                 alt={isEn ? "Enlarged 3K Donation QR" : "QR Donate 3K phóng to"}
                 className="h-auto w-full rounded-xl object-contain"
               />

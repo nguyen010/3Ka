@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import type { Game, Product } from "@/types";
+import { withBasePath } from "@/lib/asset";
 
 const GAMES_PUBLIC_DIR = path.join(process.cwd(), "public", "images", "games");
 const RASTER_EXTS = [".png", ".jpg", ".jpeg", ".webp"];
@@ -12,14 +13,22 @@ const RASTER_EXTS = [".png", ".jpg", ".jpeg", ".webp"];
 export function resolveGameAssets(game: Game): Game {
   const dir = path.join(GAMES_PUBLIC_DIR, game.slug);
   if (!fs.existsSync(dir)) {
-    return game;
+    return {
+      ...game,
+      iconUrl: withBasePath(game.iconUrl),
+      bannerUrl: withBasePath(game.bannerUrl),
+    };
   }
 
   let files: string[] = [];
   try {
     files = fs.readdirSync(dir);
   } catch {
-    return game;
+    return {
+      ...game,
+      iconUrl: withBasePath(game.iconUrl),
+      bannerUrl: withBasePath(game.bannerUrl),
+    };
   }
 
   const lowerMap = new Map<string, string>();
@@ -66,8 +75,8 @@ export function resolveGameAssets(game: Game): Game {
 
   return {
     ...game,
-    iconUrl: resolvedIcon,
-    bannerUrl: resolvedBanner,
+    iconUrl: withBasePath(resolvedIcon),
+    bannerUrl: withBasePath(resolvedBanner),
   };
 }
 
@@ -102,23 +111,26 @@ export function resolveGameProducts(game: Game, products: Product[]): Product[] 
     for (const ext of RASTER_EXTS) {
       const hit = lowerPackMap.get(`${skuKey}${ext}`);
       if (hit) {
-        return { ...p, imageUrl: `/images/games/${game.slug}/packs/${hit}` };
+        return {
+          ...p,
+          imageUrl: withBasePath(`/images/games/${game.slug}/packs/${hit}`),
+        };
       }
     }
 
     // 2. Keep configured imageUrl if present
     if (p.imageUrl) {
-      return p;
+      return { ...p, imageUrl: withBasePath(p.imageUrl) };
     }
 
     // 3. Fallback to first pack image in game's packs/ folder, or game icon
     if (firstPackImage) {
       return {
         ...p,
-        imageUrl: `/images/games/${game.slug}/packs/${firstPackImage}`,
+        imageUrl: withBasePath(`/images/games/${game.slug}/packs/${firstPackImage}`),
       };
     }
 
-    return { ...p, imageUrl: game.iconUrl };
+    return { ...p, imageUrl: withBasePath(game.iconUrl) };
   });
 }

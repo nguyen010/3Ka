@@ -19,19 +19,28 @@ import type {
 
 const DATA_DIR = path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DATA_DIR, "3k-game-db.json");
+const IS_READONLY_ENV =
+  process.env.VERCEL === "1" ||
+  process.env.GITHUB_PAGES === "true" ||
+  process.env.NETLIFY === "true";
 
 let cachedDb: DatabaseState | null = null;
 
-function ensureDataDir() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+function ensureDataDir(): boolean {
+  if (IS_READONLY_ENV) return false;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    return true;
+  } catch {
+    return false;
   }
 }
 
 export function getDb(): DatabaseState {
   if (cachedDb) return cachedDb;
-  ensureDataDir();
-  if (fs.existsSync(DB_FILE)) {
+  if (!IS_READONLY_ENV && ensureDataDir() && fs.existsSync(DB_FILE)) {
     try {
       const raw = fs.readFileSync(DB_FILE, "utf8");
       cachedDb = JSON.parse(raw) as DatabaseState;
@@ -46,11 +55,15 @@ export function getDb(): DatabaseState {
 }
 
 export function saveDb(state: DatabaseState): void {
-  ensureDataDir();
   cachedDb = state;
-  const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(state, null, 2), "utf8");
-  fs.renameSync(tmpFile, DB_FILE);
+  if (!ensureDataDir()) return;
+  try {
+    const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
+    fs.writeFileSync(tmpFile, JSON.stringify(state, null, 2), "utf8");
+    fs.renameSync(tmpFile, DB_FILE);
+  } catch {
+    // Gracefully stay in-memory on read-only serverless filesystems
+  }
 }
 
 export function toPublicUser(user: UserRecord): UserPublic {
