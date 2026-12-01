@@ -4,6 +4,7 @@ import { getLiveGameWithDetailsBySlug } from "@/lib/database/store";
 import { GameDetailClient } from "@/components/games/GameDetailClient";
 
 export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

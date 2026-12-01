@@ -296,10 +296,18 @@ export function AdminDashboardClient() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: prod.id, ...patch }),
     });
-    if (res.ok) {
-      pushToast({ title: `Đã lưu ${prod.name}`, variant: "success" });
-      fetchOverview();
+    if (!res.ok) {
+      const json = await res.json().catch(() => ({}));
+      pushToast({
+        title: "Lưu giá thất bại",
+        description: json.error || "Vui lòng thử lại hoặc đăng nhập lại.",
+        variant: "error",
+      });
+      return;
     }
+    pushToast({ title: `Đã lưu ${prod.name}`, variant: "success" });
+    await fetchOverview();
+    router.refresh();
   };
 
   const handleDeleteProduct = async (prod: Product) => {
@@ -1321,6 +1329,12 @@ function ProductAdminRow({
   const [name, setName] = useState(product.name);
   const [price, setPrice] = useState(String(product.priceVnd));
   const [available, setAvailable] = useState(product.isAvailable);
+
+  useEffect(() => {
+    setName(product.name);
+    setPrice(String(product.priceVnd));
+    setAvailable(product.isAvailable);
+  }, [product.name, product.priceVnd, product.isAvailable]);
 
   return (
     <div className="k3-glass flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">

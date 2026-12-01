@@ -4,6 +4,7 @@ import { getLiveDb, getResolvedGames } from "@/lib/database/store";
 import { GameCatalogClient } from "@/components/games/GameCatalogClient";
 
 export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 export const metadata: Metadata = {
   title: "Danh Sách Game Nạp Chính Hãng",

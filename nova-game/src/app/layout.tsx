@@ -12,6 +12,9 @@ import { getLiveDb, getResolvedGames } from "@/lib/database/store";
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://3knapgame.vercel.app";
 
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {

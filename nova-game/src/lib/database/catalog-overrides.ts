@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { get, list, put } from "@vercel/blob";
+import { del, list, put } from "@vercel/blob";
 import type {
   Game,
   GameCategory,
@@ -23,7 +23,8 @@ export interface CatalogOverrides {
   updatedSettings?: Partial<SiteSettings>;
 }
 
-const BLOB_PATH = "3knapgame/catalog-overrides.json";
+const BLOB_PREFIX = "3knapgame/overrides-v2/";
+const LEGACY_BLOB_PATH = "3knapgame/catalog-overrides.json";
 const DATA_DIR = path.join(process.cwd(), ".data");
 const LOCAL_OVERRIDES_FILE = path.join(DATA_DIR, "3k-catalog-overrides.json");
 const IS_READONLY_ENV =
@@ -31,9 +32,9 @@ const IS_READONLY_ENV =
   process.env.GITHUB_PAGES === "true" ||
   process.env.NETLIFY === "true";
 
-const CACHE_TTL_MS = 5_000;
+// Immutable-URL cache: keyed strictly by exact immutable Blob URL so zero stale reads can occur
+let cachedBlobUrl: string | null = null;
 let cachedOverrides: CatalogOverrides | null = null;
-let cachedAt = 0;
 
 export function createEmptyOverrides(): CatalogOverrides {
   return {
@@ -97,8 +98,8 @@ export function isPersistentStorageReady(): boolean {
 }
 
 export function invalidateCatalogOverridesCache(): void {
+  cachedBlobUrl = null;
   cachedOverrides = null;
-  cachedAt = 0;
 }
 
 function ensureLocalDataDir(): boolean {
@@ -122,8 +123,8 @@ export function loadLocalOverridesSync(): CatalogOverrides {
     try {
       const raw = fs.readFileSync(LOCAL_OVERRIDES_FILE, "utf8");
       const normalized = normalizeOverrides(JSON.parse(raw));
+      cachedBlobUrl = null;
       cachedOverrides = normalized;
-      cachedAt = Date.now();
       return cloneOverrides(normalized);
     } catch {
       return createEmptyOverrides();
@@ -132,57 +133,67 @@ export function loadLocalOverridesSync(): CatalogOverrides {
   return cachedOverrides ? cloneOverrides(cachedOverrides) : createEmptyOverrides();
 }
 
+function sortBlobsNewestFirst<T extends { pathname: string; uploadedAt: Date }>(
+  blobs: T[]
+): T[] {
+  return [...blobs].sort((a, b) => {
+    const cmp = b.pathname.localeCompare(a.pathname);
+    if (cmp !== 0) return cmp;
+    return new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime();
+  });
+}
+
 export async function loadCatalogOverrides(
   forceRefresh = false
 ): Promise<CatalogOverrides> {
-  if (
-    !forceRefresh &&
-    cachedOverrides &&
-    Date.now() - cachedAt < CACHE_TTL_MS
-  ) {
-    return cloneOverrides(cachedOverrides);
-  }
-
   if (hasBlobStorage()) {
     try {
-      const result = await get(BLOB_PATH, {
-        access: "public",
-        useCache: false,
-      });
-      if (result && result.statusCode === 200 && result.stream) {
-        const text = await new Response(result.stream).text();
-        const normalized = normalizeOverrides(JSON.parse(text));
-        cachedOverrides = normalized;
-        cachedAt = Date.now();
-        return cloneOverrides(normalized);
+      // list() queries authoritative Blob metadata (never Edge-CDN cached)
+      const listed = await list({ prefix: BLOB_PREFIX, limit: 100 });
+      const sorted = sortBlobsNewestFirst(listed.blobs);
+      const latest = sorted[0];
+
+      if (latest) {
+        if (!forceRefresh && cachedBlobUrl === latest.url && cachedOverrides) {
+          return cloneOverrides(cachedOverrides);
+        }
+        const res = await fetch(latest.url, { cache: "no-store" });
+        if (res.ok) {
+          const normalized = normalizeOverrides(await res.json());
+          cachedBlobUrl = latest.url;
+          cachedOverrides = normalized;
+          return cloneOverrides(normalized);
+        }
       }
 
-      // Fallback lookup via list in case path differs slightly
-      const listed = await list({ prefix: BLOB_PATH, limit: 1 });
-      const blob =
-        listed.blobs.find((b) => b.pathname === BLOB_PATH) ?? listed.blobs[0];
-      if (!blob) {
-        const empty = createEmptyOverrides();
-        cachedOverrides = empty;
-        cachedAt = Date.now();
-        return cloneOverrides(empty);
+      // First migration fallback: check legacy fixed-path blob if v2 doesn't exist yet
+      const legacyListed = await list({ prefix: LEGACY_BLOB_PATH, limit: 5 });
+      const legacyBlob =
+        legacyListed.blobs.find((b) => b.pathname === LEGACY_BLOB_PATH) ??
+        legacyListed.blobs[0];
+      if (legacyBlob) {
+        const res = await fetch(`${legacyBlob.url}?t=${Date.now()}`, {
+          cache: "no-store",
+        });
+        if (res.ok) {
+          const normalized = normalizeOverrides(await res.json());
+          cachedBlobUrl = null;
+          cachedOverrides = normalized;
+          return cloneOverrides(normalized);
+        }
       }
-      const res = await fetch(`${blob.url}?t=${Date.now()}`, {
-        cache: "no-store",
-      });
-      if (res.ok) {
-        const normalized = normalizeOverrides(await res.json());
-        cachedOverrides = normalized;
-        cachedAt = Date.now();
-        return cloneOverrides(normalized);
-      }
+
+      const empty = createEmptyOverrides();
+      cachedBlobUrl = null;
+      cachedOverrides = empty;
+      return cloneOverrides(empty);
     } catch (err) {
       console.error("[catalog-overrides] Failed reading Vercel Blob:", err);
       if (cachedOverrides) {
         return cloneOverrides(cachedOverrides);
       }
+      return createEmptyOverrides();
     }
-    return createEmptyOverrides();
   }
 
   return loadLocalOverridesSync();
@@ -196,20 +207,34 @@ export async function saveCatalogOverrides(
     version: 1,
     updatedAt: new Date().toISOString(),
   };
-  cachedOverrides = cloneOverrides(stamped);
-  cachedAt = Date.now();
 
   if (hasBlobStorage()) {
-    await put(BLOB_PATH, JSON.stringify(stamped), {
+    // Write a new immutable snapshot URL so Vercel Edge CDN can never serve stale overrides
+    const pathname = `${BLOB_PREFIX}${String(Date.now()).padStart(15, "0")}.json`;
+    const blob = await put(pathname, JSON.stringify(stamped), {
       access: "public",
       contentType: "application/json",
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      cacheControlMaxAge: 60,
+      addRandomSuffix: true,
     });
+    cachedBlobUrl = blob.url;
+    cachedOverrides = cloneOverrides(stamped);
+
+    // Keep newest 2 v2 snapshots; delete older snapshots safely in background
+    try {
+      const listed = await list({ prefix: BLOB_PREFIX, limit: 100 });
+      const sorted = sortBlobsNewestFirst(listed.blobs);
+      const stale = sorted.slice(2);
+      if (stale.length > 0) {
+        await del(stale.map((b) => b.url));
+      }
+    } catch (cleanupErr) {
+      console.warn("[catalog-overrides] Old snapshot cleanup failed:", cleanupErr);
+    }
     return;
   }
 
+  cachedBlobUrl = null;
+  cachedOverrides = cloneOverrides(stamped);
   if (!ensureLocalDataDir()) return;
   const tmpFile = `${LOCAL_OVERRIDES_FILE}.${process.pid}.tmp`;
   fs.writeFileSync(tmpFile, JSON.stringify(stamped, null, 2), "utf8");

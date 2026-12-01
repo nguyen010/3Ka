@@ -3,6 +3,7 @@ import { getLiveDb } from "@/lib/database/store";
 import { CayThueClient } from "@/components/cay-thue/CayThueClient";
 
 export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 export const metadata: Metadata = {
   title: "Cày Thuê Game – Chạy Map & Sự Kiện",

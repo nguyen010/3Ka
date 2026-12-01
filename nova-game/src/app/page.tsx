@@ -4,6 +4,7 @@ import { GameDirectorySection } from "@/components/home/GameDirectorySection";
 import { PriceNoticeBanner } from "@/components/common/PriceNoticeBanner";
 
 export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 export default async function HomePage() {
   const db = await getLiveDb();

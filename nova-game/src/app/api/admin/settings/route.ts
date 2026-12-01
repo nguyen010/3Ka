@@ -1,5 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
 import { sanitizeText } from "@/lib/auth/crypto";
 import { requireAdmin } from "@/lib/auth/session";
 import {
