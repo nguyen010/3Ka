@@ -123,7 +123,7 @@ export function Footer({ settings }: FooterProps) {
             <ul className="space-y-2.5 text-sm font-normal text-[#A5A0B8]">
               <li>
                 <Link href="/games" className="transition hover:text-[#C084FC]">
-                  {isEn ? "All 24 games" : "Tất cả 24 tựa game"}
+                  {isEn ? "All 25 games" : "Tất cả 25 tựa game"}
                 </Link>
               </li>
               <li>

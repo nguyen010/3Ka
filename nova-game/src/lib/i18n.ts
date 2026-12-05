@@ -16,6 +16,7 @@ const GAME_SUBTITLE_EN: Record<string, string> = {
   "honkai-star-rail": "HoYoverse · Oneiric Shards",
   "zenless-zone-zero-steam": "HoYoverse · Steam LOGIN Channel",
   "zenless-zone-zero": "HoYoverse · New Eridu Monochrome",
+  "petit-planet": "HoYoverse · Starberries & Monthly Pass",
   aniimo: "Official LOGIN Top-Up · Fast Delivery",
   "wuthering-waves": "Kuro Games · Official LOGIN Top-Up",
   "where-winds-meet": "NetEase · Official LOGIN Top-Up",
@@ -48,6 +49,8 @@ const GAME_SHORT_DESC_EN: Record<string, string> = {
     "Inter-Knot Membership, New Eridu Fund, Monochrome & Eridu Welcome Gifts via Steam LOGIN.",
   "zenless-zone-zero":
     "Inter-Knot Membership, Monochrome & New Eridu Fund for Proxies.",
+  "petit-planet":
+    "Star-Nurture Monthly Pass & all 6 Starberry tiers for HoYoverse's Petit Planet via official LOGIN.",
   aniimo:
     "Monthly Pass, Companion Handbook & Lumin Crystals for Aniimo via official LOGIN.",
   "wuthering-waves":
@@ -114,6 +117,8 @@ const CATEGORY_NAME_EN: Record<string, string> = {
   "Carats & Pack Khác": "Carats & Other Packs",
   "Gói Package": "Value Packages",
   "Thẻ Tháng Aurum Pass": "Aurum Pass",
+  "Thẻ Tháng Ươm Sao": "Star-Nurture Monthly Pass",
+  "Quả Sao (x2 Lần Đầu)": "Starberries (x2 First-Time)",
   "NẠP LOGIN": "LOGIN top-up",
   "NẠP UID": "UID top-up",
   "Nạp LOGIN": "LOGIN top-up",
