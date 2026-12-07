@@ -175,6 +175,34 @@ export function DirectContactPanel({
             <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-70" />
           </a>
 
+          {/* Page */}
+          <a
+            href={CONTACT_3K.facebookPageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="k3-press flex items-center justify-between gap-2 rounded-xl border border-[#0084FF]/40 bg-[#0084FF]/12 px-2.5 py-2 text-xs font-medium text-white hover:border-[#0084FF]/80 hover:bg-[#0084FF]/22"
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              <BrandAppLogo brand="FACEBOOK_PAGE" size={18} />
+              <span className="whitespace-nowrap">Page 3K</span>
+            </span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-70" />
+          </a>
+
+          {/* Instagram */}
+          <a
+            href={CONTACT_3K.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="k3-press flex items-center justify-between gap-2 rounded-xl border border-[#E1306C]/40 bg-[#E1306C]/12 px-2.5 py-2 text-xs font-medium text-white hover:border-[#E1306C]/80 hover:bg-[#E1306C]/22"
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              <BrandAppLogo brand="INSTAGRAM" size={18} />
+              <span className="whitespace-nowrap">Instagram: {CONTACT_3K.instagramHandle}</span>
+            </span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-70" />
+          </a>
+
           {/* Discord Server */}
           <a
             href={CONTACT_3K.discordUrl}

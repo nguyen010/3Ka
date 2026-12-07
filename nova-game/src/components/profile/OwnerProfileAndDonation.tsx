@@ -28,12 +28,16 @@ function SocialBadgeStyle(platform: SocialLink["platform"]) {
   switch (platform) {
     case "FACEBOOK":
       return "border-[#1877F2]/35 bg-[#1877F2]/10 hover:border-[#1877F2]/75 hover:bg-[#1877F2]/20 text-white";
+    case "FACEBOOK_PAGE":
+      return "border-[#0084FF]/35 bg-[#0084FF]/10 hover:border-[#0084FF]/75 hover:bg-[#0084FF]/20 text-white";
     case "YOUTUBE":
       return "border-[#FF0000]/35 bg-[#FF0000]/10 hover:border-[#FF0000]/75 hover:bg-[#FF0000]/20 text-white";
     case "DISCORD":
       return "border-[#5865F2]/35 bg-[#5865F2]/12 hover:border-[#5865F2]/75 hover:bg-[#5865F2]/22 text-white";
     case "TIKTOK":
       return "border-[#FF0050]/35 bg-[#FF0050]/10 hover:border-[#FF0050]/75 hover:bg-[#FF0050]/20 text-white";
+    case "INSTAGRAM":
+      return "border-[#E1306C]/40 bg-[#E1306C]/12 hover:border-[#E1306C]/80 hover:bg-[#E1306C]/22 text-white";
   }
 }
 

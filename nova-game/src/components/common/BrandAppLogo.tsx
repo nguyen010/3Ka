@@ -3,16 +3,20 @@ import { withBasePath } from "@/lib/asset";
 export type BrandKey =
   | "ZALO"
   | "FACEBOOK"
+  | "FACEBOOK_PAGE"
   | "DISCORD"
   | "TIKTOK"
-  | "YOUTUBE";
+  | "YOUTUBE"
+  | "INSTAGRAM";
 
 const BRAND_SRC: Record<BrandKey, { src: string; alt: string }> = {
   ZALO: { src: "/images/brands/zalo.png", alt: "Zalo" },
   FACEBOOK: { src: "/images/brands/facebook.png", alt: "Facebook" },
+  FACEBOOK_PAGE: { src: "/images/brands/facebook-page.png", alt: "Page" },
   DISCORD: { src: "/images/brands/discord.png", alt: "Discord" },
   TIKTOK: { src: "/images/brands/tiktok.png", alt: "TikTok" },
   YOUTUBE: { src: "/images/brands/youtube.png", alt: "YouTube" },
+  INSTAGRAM: { src: "/images/brands/instagram.png", alt: "Instagram" },
 };
 
 interface BrandAppLogoProps {

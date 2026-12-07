@@ -57,10 +57,7 @@ export function getDb(): DatabaseState {
         let dirty = false;
         if (Array.isArray(parsed.settings.socialLinks)) {
           const cleaned = parsed.settings.socialLinks.filter(
-            (s) =>
-              (s.platform as string) !== "FACEBOOK_PAGE" &&
-              !String(s.url || "").includes("61579360471944") &&
-              !/fanpage|facebook page/i.test(String(s.label || ""))
+            (s) => !String(s.url || "").includes("61579360471944")
           );
           if (cleaned.length !== parsed.settings.socialLinks.length) {
             parsed.settings.socialLinks = cleaned;

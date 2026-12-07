@@ -220,7 +220,13 @@ export interface SupportTicket {
 
 export interface SocialLink {
   id: string;
-  platform: "FACEBOOK" | "YOUTUBE" | "DISCORD" | "TIKTOK";
+  platform:
+    | "FACEBOOK"
+    | "FACEBOOK_PAGE"
+    | "YOUTUBE"
+    | "DISCORD"
+    | "TIKTOK"
+    | "INSTAGRAM";
   label: string;
   url: string;
   isActive: boolean;
