@@ -1046,7 +1046,7 @@ export function createInitialSeedData(): DatabaseState {
       { id: "pcat_zzz_mono", gameId: "game_zzz", slug: "monochrome", name: "Monochrome (x2 Lần Đầu)", sortOrder: 2 },
       { id: "pcat_zzz_ridu", gameId: "game_zzz", slug: "ridu-chao-don", name: "Ridu Chào Đón", sortOrder: 3 },
       // Petit Planet (LOGIN)
-      { id: "pcat_petit_pass", gameId: "game_petit_planet", slug: "the-thang-uom-sao", name: "Thẻ Tháng Ươm Sao", sortOrder: 1 },
+      { id: "pcat_petit_pass", gameId: "game_petit_planet", slug: "the-thang-uom-sao", name: "Thẻ Tháng & Thẻ Du Hành", sortOrder: 1 },
       { id: "pcat_petit_star", gameId: "game_petit_planet", slug: "qua-sao", name: "Quả Sao (x2 Lần Đầu)", sortOrder: 2 },
       // Silver Palace (LOGIN)
       { id: "pcat_sp_pass", gameId: "game_silver_palace", slug: "lunas-grace-bp", name: "Thẻ Tháng & Battle Pass", sortOrder: 1 },
@@ -3988,7 +3988,7 @@ export function createInitialSeedData(): DatabaseState {
         sortOrder: 8,
       },
 
-      // === PETIT PLANET (LOGIN) — 7 OFFICIAL PACKS ===
+      // === PETIT PLANET (LOGIN) — 11 OFFICIAL PACKS ===
       {
         id: "prod_petit_monthly",
         gameId: "game_petit_planet",
@@ -4004,6 +4004,54 @@ export function createInitialSeedData(): DatabaseState {
         sortOrder: 1,
       },
       {
+        id: "prod_petit_travel",
+        gameId: "game_petit_planet",
+        productCategoryId: "pcat_petit_pass",
+        sku: "PP-TRAVEL-PASS",
+        name: "Thẻ Du Hành",
+        description: "Thẻ Du Hành chính hãng HoYoverse cho Petit Planet.",
+        imageUrl: "/images/games/petit-planet/packs/travel-pass.png",
+        priceVnd: 210_000,
+        isAvailable: true,
+        sortOrder: 2,
+      },
+      {
+        id: "prod_petit_travel_adv",
+        gameId: "game_petit_planet",
+        productCategoryId: "pcat_petit_pass",
+        sku: "PP-TRAVEL-ADV",
+        name: "Thẻ Du Hành Kỳ Ngộ",
+        description: "Thẻ Du Hành Kỳ Ngộ chính hãng HoYoverse kèm quà độc quyền.",
+        imageUrl: "/images/games/petit-planet/packs/travel-pass-adventure.png",
+        priceVnd: 315_000,
+        isAvailable: true,
+        sortOrder: 3,
+      },
+      {
+        id: "prod_petit_travel_duo",
+        gameId: "game_petit_planet",
+        productCategoryId: "pcat_petit_pass",
+        sku: "PP-TRAVEL-DUO",
+        name: "Thẻ Du Hành Đôi",
+        description: "Gói Thẻ Du Hành Đôi chính hãng HoYoverse tiết kiệm hơn.",
+        imageUrl: "/images/games/petit-planet/packs/travel-pass-duo.png",
+        priceVnd: 345_000,
+        isAvailable: true,
+        sortOrder: 4,
+      },
+      {
+        id: "prod_petit_travel_adv_duo",
+        gameId: "game_petit_planet",
+        productCategoryId: "pcat_petit_pass",
+        sku: "PP-TRAVEL-ADV-DUO",
+        name: "Thẻ Du Hành Kỳ Ngộ Đôi",
+        description: "Gói Thẻ Du Hành Kỳ Ngộ Đôi cao cấp chính hãng HoYoverse.",
+        imageUrl: "/images/games/petit-planet/packs/travel-pass-adventure-duo.png",
+        priceVnd: 540_000,
+        isAvailable: true,
+        sortOrder: 5,
+      },
+      {
         id: "prod_petit_60",
         gameId: "game_petit_planet",
         productCategoryId: "pcat_petit_star",
@@ -4014,7 +4062,7 @@ export function createInitialSeedData(): DatabaseState {
         imageUrl: "/images/games/petit-planet/packs/star-60.png",
         priceVnd: 25_000,
         isAvailable: true,
-        sortOrder: 2,
+        sortOrder: 6,
       },
       {
         id: "prod_petit_300",
@@ -4027,7 +4075,7 @@ export function createInitialSeedData(): DatabaseState {
         imageUrl: "/images/games/petit-planet/packs/star-300.png",
         priceVnd: 104_000,
         isAvailable: true,
-        sortOrder: 3,
+        sortOrder: 7,
       },
       {
         id: "prod_petit_980",
@@ -4040,7 +4088,7 @@ export function createInitialSeedData(): DatabaseState {
         imageUrl: "/images/games/petit-planet/packs/star-980.png",
         priceVnd: 313_000,
         isAvailable: true,
-        sortOrder: 4,
+        sortOrder: 8,
       },
       {
         id: "prod_petit_1980",
@@ -4053,7 +4101,7 @@ export function createInitialSeedData(): DatabaseState {
         imageUrl: "/images/games/petit-planet/packs/star-1980.png",
         priceVnd: 623_000,
         isAvailable: true,
-        sortOrder: 5,
+        sortOrder: 9,
       },
       {
         id: "prod_petit_3280",
@@ -4066,7 +4114,7 @@ export function createInitialSeedData(): DatabaseState {
         imageUrl: "/images/games/petit-planet/packs/star-3280.png",
         priceVnd: 1_050_000,
         isAvailable: true,
-        sortOrder: 6,
+        sortOrder: 10,
       },
       {
         id: "prod_petit_6480",
@@ -4080,7 +4128,7 @@ export function createInitialSeedData(): DatabaseState {
         priceVnd: 2_040_000,
         isAvailable: true,
         badge: "HOT",
-        sortOrder: 7,
+        sortOrder: 11,
       },
 
       // === SILVER PALACE (LOGIN) — 12 OFFICIAL PACKS ===

@@ -121,6 +121,7 @@ const CATEGORY_NAME_EN: Record<string, string> = {
   "Gói Package": "Value Packages",
   "Thẻ Tháng Aurum Pass": "Aurum Pass",
   "Thẻ Tháng Ươm Sao": "Star-Nurture Monthly Pass",
+  "Thẻ Tháng & Thẻ Du Hành": "Monthly & Travel Passes",
   "Quả Sao (x2 Lần Đầu)": "Starberries (x2 First-Time)",
   "Gói Box & Ưu Đãi": "Special Boxes & Offers",
   "Philosopher's Stone (x2 Lần Đầu)": "Philosopher's Stone (x2 First-Time)",
