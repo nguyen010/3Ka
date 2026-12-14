@@ -17,6 +17,7 @@ const GAME_SUBTITLE_EN: Record<string, string> = {
   "zenless-zone-zero-steam": "HoYoverse · Steam LOGIN Channel",
   "zenless-zone-zero": "HoYoverse · New Eridu Monochrome",
   "petit-planet": "HoYoverse · Starberries & Monthly Pass",
+  "silver-palace": "Elementa · Philosopher's Stone & Battle Pass",
   aniimo: "Official LOGIN Top-Up · Fast Delivery",
   "wuthering-waves": "Kuro Games · Official LOGIN Top-Up",
   "where-winds-meet": "NetEase · Official LOGIN Top-Up",
@@ -51,6 +52,8 @@ const GAME_SHORT_DESC_EN: Record<string, string> = {
     "Inter-Knot Membership, Monochrome & New Eridu Fund for Proxies.",
   "petit-planet":
     "Star-Nurture Monthly Pass & all 6 Starberry tiers for HoYoverse's Petit Planet via official LOGIN.",
+  "silver-palace":
+    "Luna's Grace, Battle Pass, special boxes & all 6 Philosopher's Stone tiers for Silver Palace via official LOGIN.",
   aniimo:
     "Monthly Pass, Companion Handbook & Lumin Crystals for Aniimo via official LOGIN.",
   "wuthering-waves":
@@ -119,6 +122,8 @@ const CATEGORY_NAME_EN: Record<string, string> = {
   "Thẻ Tháng Aurum Pass": "Aurum Pass",
   "Thẻ Tháng Ươm Sao": "Star-Nurture Monthly Pass",
   "Quả Sao (x2 Lần Đầu)": "Starberries (x2 First-Time)",
+  "Gói Box & Ưu Đãi": "Special Boxes & Offers",
+  "Philosopher's Stone (x2 Lần Đầu)": "Philosopher's Stone (x2 First-Time)",
   "NẠP LOGIN": "LOGIN top-up",
   "NẠP UID": "UID top-up",
   "Nạp LOGIN": "LOGIN top-up",
