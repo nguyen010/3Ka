@@ -1686,7 +1686,7 @@ export function createInitialSeedData(): DatabaseState {
         description: "Nhận ngay 300 Đá Sáng Thế + 90 Nguyên Thạch mỗi ngày trong 30 ngày.",
         bonusLabel: "Tiết kiệm nhất",
         imageUrl: "/images/games/genshin-impact/packs/welkin.png",
-        priceVnd: 105_850,
+        priceVnd: 90_000,
         isAvailable: true,
         badge: "Bán chạy",
         sortOrder: 1,
