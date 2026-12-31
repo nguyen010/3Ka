@@ -1,11 +1,5 @@
-﻿import type { Metadata } from "next";
-import { CartPageClient } from "@/components/cart/CartPageClient";
+﻿import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Giỏ Hàng",
-  description: "Xem lại các gói nạp game và áp dụng mã giảm giá tại 3KNapGame.",
-};
-
-export default function CartPage() {
-  return <CartPageClient />;
+export default function CartRedirectPage() {
+  redirect("/");
 }

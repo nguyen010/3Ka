@@ -8,7 +8,7 @@ export const fetchCache = "force-no-store";
 export const metadata: Metadata = {
   title: "Cày Thuê Game – Chạy Map & Sự Kiện",
   description:
-    "Dịch vụ cày thuê game, chạy map 100%, cày sự kiện thủ công an toàn bởi 3K Gaming Services.",
+    "Dịch vụ cày thuê game, chạy map 100%, cày sự kiện thủ công an toàn bởi 3K.",
 };
 
 export default async function CayThuePage() {
