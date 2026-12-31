@@ -9,7 +9,7 @@ import { AdminToolbar } from "@/components/admin/AdminToolbar";
 import { getLiveDb } from "@/lib/database/store";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://3knapgame.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://3kneh.vercel.app";
 
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";

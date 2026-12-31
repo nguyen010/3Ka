@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://3knapgame.vercel.app";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://3kneh.vercel.app";
   return {
     rules: [
       {
