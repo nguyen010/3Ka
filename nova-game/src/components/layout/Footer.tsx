@@ -176,7 +176,11 @@ export function Footer({ settings }: FooterProps) {
                       <span>
                         {s.platform === "TIKTOK"
                           ? `TikTok: ${CONTACT_3K.tiktokUid}`
-                          : s.label}
+                          : s.platform === "FACEBOOK_PAGE"
+                            ? "Facebook Page (3K)"
+                            : s.platform === "FACEBOOK"
+                              ? "Facebook (Bằng Nguyên)"
+                              : s.label}
                       </span>
                       <ExternalLink className="h-3.5 w-3.5 opacity-60" />
                     </a>

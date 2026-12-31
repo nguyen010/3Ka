@@ -51,7 +51,7 @@ function buildExtraGameData(
       bannerUrl: `/images/games/${s.slug}/banner.webp`,
       shortDescription: s.shortDescription,
       fullDescription: isLogin
-        ? `Dịch vụ nạp ${s.name} chính hãng bởi 3KNapGame. Xử lý an toàn qua kênh nhà phát hành chính thức, giữ nguyên ưu đãi x2 lần đầu và hỗ trợ cấp bill đầy đủ.`
+        ? `Dịch vụ nạp ${s.name} chính hãng bởi 3K. Xử lý an toàn qua kênh nhà phát hành chính thức, giữ nguyên ưu đãi x2 lần đầu và hỗ trợ cấp bill đầy đủ.`
         : `Dịch vụ nạp ${s.name} siêu tốc qua UID — không cần đăng nhập tài khoản, chỉ cần nhập đúng UID & Server và nhận gói nạp trong vài phút.`,
       accentColor: s.accentColor,
       gradientFrom: s.gradientFrom,
@@ -505,7 +505,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Kỷ Niệm Kỳ Vực, Sử Thi Kỳ Vực & Thời Không Tinh Thạch (Chronal Nexus) cho Thiên Tinh Kỳ Vực giá tốt.",
     fullDescription:
-      "Dịch vụ nạp Thiên Tinh Kỳ Vực (Miliastra Wonderland) qua kênh LOGIN chính hãng bởi 3KNapGame. Giữ nguyên toàn bộ ưu đãi x2 lần đầu, xử lý nhanh qua OTP và hỗ trợ cấp bill đầy đủ.",
+      "Dịch vụ nạp Thiên Tinh Kỳ Vực (Miliastra Wonderland) qua kênh LOGIN chính hãng bởi 3K. Giữ nguyên toàn bộ ưu đãi x2 lần đầu, xử lý nhanh qua OTP và hỗ trợ cấp bill đầy đủ.",
     accentColor: "#A855F7",
     gradientFrom: "#2B1E68",
     gradientTo: "#100D25",
@@ -539,7 +539,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Hội Viên Inter-Knot, Quỹ New Eridu, Monochrome & Ridu Chào Đón qua kênh LOGIN Steam siêu tối ưu.",
     fullDescription:
-      "Dịch vụ nạp Zenless Zone Zero qua kênh LOGIN Steam chính hãng bởi 3KNapGame — mức giá tối ưu nhất thị trường, giữ nguyên ưu đãi x2 Monochrome lần đầu và hỗ trợ xuất bill đầy đủ.",
+      "Dịch vụ nạp Zenless Zone Zero qua kênh LOGIN Steam chính hãng bởi 3K — mức giá tối ưu nhất thị trường, giữ nguyên ưu đãi x2 Monochrome lần đầu và hỗ trợ xuất bill đầy đủ.",
     accentColor: "#EC4899",
     gradientFrom: "#43144F",
     gradientTo: "#130D29",
@@ -607,7 +607,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Monthly Pass, Battle Pass & đầy đủ 9 mốc Echo Beads cho Where Winds Meet chính hãng giá tốt.",
     fullDescription:
-      "Dịch vụ nạp Where Winds Meet (Yến Vân Thập Lục Thanh) qua LOGIN chính hãng bởi 3KNapGame. Đầy đủ từ 60 đến 12.000 Echo Beads, nhận đủ ưu đãi lần đầu và có thể xuất bill đầy đủ.",
+      "Dịch vụ nạp Where Winds Meet (Yến Vân Thập Lục Thanh) qua LOGIN chính hãng bởi 3K. Đầy đủ từ 60 đến 12.000 Echo Beads, nhận đủ ưu đãi lần đầu và có thể xuất bill đầy đủ.",
     accentColor: "#F59E0B",
     gradientFrom: "#3C2558",
     gradientTo: "#110D26",
@@ -641,7 +641,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Riftcrystal Mining Permit, Hunter Supplies, đủ 6 mốc Riftcrystal & toàn bộ gói Shop NTE giá tốt.",
     fullDescription:
-      "Dịch vụ nạp Neverness to Everness (NTE) qua LOGIN chính hãng bởi 3KNapGame. Đầy đủ Riftcrystal Mining Permit, Elite/Honor Hunter Supplies, 6 mốc Riftcrystal (x2 lần đầu) và toàn bộ gói Dice, Bond, Skin & Supersonic Pack.",
+      "Dịch vụ nạp Neverness to Everness (NTE) qua LOGIN chính hãng bởi 3K. Đầy đủ Riftcrystal Mining Permit, Elite/Honor Hunter Supplies, 6 mốc Riftcrystal (x2 lần đầu) và toàn bộ gói Dice, Bond, Skin & Supersonic Pack.",
     accentColor: "#14B8A6",
     gradientFrom: "#1D2F59",
     gradientTo: "#0D0C24",
@@ -675,7 +675,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp đủ 8 mốc Rainbow Cards (5 RC đến 600 RC) PGR qua LOGIN giá rẻ hơn UID, nhận đầy đủ quyền lợi.",
     fullDescription:
-      "Dịch vụ nạp Punishing: Gray Raven (PGR) qua LOGIN chính hãng bởi 3KNapGame. Đầy đủ toàn bộ 8 mốc Rainbow Cards từ 5 RC đến 600 RC, xử lý nhanh qua kênh nhà phát hành chính thức và có thể cấp bill đầy đủ.",
+      "Dịch vụ nạp Punishing: Gray Raven (PGR) qua LOGIN chính hãng bởi 3K. Đầy đủ toàn bộ 8 mốc Rainbow Cards từ 5 RC đến 600 RC, xử lý nhanh qua kênh nhà phát hành chính thức và có thể cấp bill đầy đủ.",
     accentColor: "#EC4899",
     gradientFrom: "#3B154A",
     gradientTo: "#100B24",
@@ -709,7 +709,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Monthly Pass, Giao Thức Tuỳ Chỉnh, đủ 6 mốc Origeometry & toàn bộ gói Vật Tư / Kho Vũ Khí cho Arknights: Endfield.",
     fullDescription:
-      "Dịch vụ nạp Arknights: Endfield (LOGIN) chính hãng bởi 3KNapGame. Đầy đủ Monthly Pass, Giao Thức Tuỳ Chỉnh (Battle Pass), 6 mốc Origeometry (2$ đến 70$) cùng toàn bộ gói Kho Vũ Khí, Vật Tư và Chiêu Mộ, giữ nguyên ưu đãi nạp lần đầu và hỗ trợ cấp bill đầy đủ.",
+      "Dịch vụ nạp Arknights: Endfield (LOGIN) chính hãng bởi 3K. Đầy đủ Monthly Pass, Giao Thức Tuỳ Chỉnh (Battle Pass), 6 mốc Origeometry (2$ đến 70$) cùng toàn bộ gói Kho Vũ Khí, Vật Tư và Chiêu Mộ, giữ nguyên ưu đãi nạp lần đầu và hỗ trợ cấp bill đầy đủ.",
     accentColor: "#A855F7",
     gradientFrom: "#2F1E63",
     gradientTo: "#0F0C24",
@@ -743,7 +743,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Monthly Contract, Hunter's Path, Broker's Pact, đủ 6 mốc Credit Token & toàn bộ gói Pack USD cho GFL2: Exilium.",
     fullDescription:
-      "Dịch vụ nạp Girl' Frontline 2: Exilium (LOGIN) chính hãng bởi 3KNapGame. Đầy đủ Monthly Incremental/Crystal Contract, Battle Pass (Hunter's Path & Broker's Pact), 6 mốc Credit Token giữ nguyên x2 lần đầu và toàn bộ 13 gói Pack USD từ 4.99$ đến 99.99$, hỗ trợ cấp bill đầy đủ.",
+      "Dịch vụ nạp Girl' Frontline 2: Exilium (LOGIN) chính hãng bởi 3K. Đầy đủ Monthly Incremental/Crystal Contract, Battle Pass (Hunter's Path & Broker's Pact), 6 mốc Credit Token giữ nguyên x2 lần đầu và toàn bộ 13 gói Pack USD từ 4.99$ đến 99.99$, hỗ trợ cấp bill đầy đủ.",
     accentColor: "#F97316",
     gradientFrom: "#3D1D55",
     gradientTo: "#110C24",
@@ -777,7 +777,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Rookie Starter Pack A, Daily Carats Pack & đủ các mốc 60–5000 Carats chính hãng cho Umamusume: Pretty Derby.",
     fullDescription:
-      "Dịch vụ nạp Umamusume: Pretty Derby (LOGIN) chính hãng bởi 3KNapGame. Đầy đủ Rookie Starter Pack A, Daily Carats Pack, 1500 Carats (Limited), tất cả các mốc từ 60 đến 5000 Carats và hỗ trợ nạp các pack khác theo yêu cầu.",
+      "Dịch vụ nạp Umamusume: Pretty Derby (LOGIN) chính hãng bởi 3K. Đầy đủ Rookie Starter Pack A, Daily Carats Pack, 1500 Carats (Limited), tất cả các mốc từ 60 đến 5000 Carats và hỗ trợ nạp các pack khác theo yêu cầu.",
     accentColor: "#EC4899",
     gradientFrom: "#441A59",
     gradientTo: "#120D29",
@@ -811,7 +811,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Inspirations, Clues, Memory Sphere & đủ 6 mốc Echoes Identity V siêu tốc qua UID — không cần đăng nhập.",
     fullDescription:
-      "Dịch vụ nạp Identity V (UID) siêu tốc bởi 3KNapGame — không cần mật khẩu, chỉ cần nhập chính xác User ID & Server. Đầy đủ Inspirations Package, Clues Package, Memory Sphere Package và 6 mốc Echoes (60 đến 3330+333 Echoes), giữ nguyên ưu đãi x2 và bonus như Cửa Hàng trong game.",
+      "Dịch vụ nạp Identity V (UID) siêu tốc bởi 3K — không cần mật khẩu, chỉ cần nhập chính xác User ID & Server. Đầy đủ Inspirations Package, Clues Package, Memory Sphere Package và 6 mốc Echoes (60 đến 3330+333 Echoes), giữ nguyên ưu đãi x2 và bonus như Cửa Hàng trong game.",
     accentColor: "#C084FC",
     gradientFrom: "#2B1B54",
     gradientTo: "#0D0C21",
@@ -845,7 +845,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Aurum Pass (30 Days) & đủ 7 mốc Crystals + Diamonds cho Love And Deepspace siêu tốc qua Hunter ID.",
     fullDescription:
-      "Dịch vụ nạp Love And Deepspace (UID) siêu tốc bởi 3KNapGame — không cần mật khẩu, chỉ cần Hunter ID & Server. Đầy đủ Aurum Pass (30 Days) và 7 mốc Crystals từ 60 đến 6480+1600, nhận đủ ưu đãi x2 & bonus giống hệt Cửa Hàng trong game.",
+      "Dịch vụ nạp Love And Deepspace (UID) siêu tốc bởi 3K — không cần mật khẩu, chỉ cần Hunter ID & Server. Đầy đủ Aurum Pass (30 Days) và 7 mốc Crystals từ 60 đến 6480+1600, nhận đủ ưu đãi x2 & bonus giống hệt Cửa Hàng trong game.",
     accentColor: "#EC4899",
     gradientFrom: "#4B175B",
     gradientTo: "#140D2A",
@@ -879,7 +879,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Thẻ Tháng Ươm Sao & đủ 6 mốc Quả Sao cho Petit Planet (HoYoverse) qua LOGIN chính hãng, giữ nguyên ưu đãi x2 lần đầu.",
     fullDescription:
-      "Dịch vụ nạp Petit Planet (LOGIN) chính hãng bởi 3KNapGame — tựa game mô phỏng hành tinh mới của HoYoverse. Đầy đủ Thẻ Tháng Ươm Sao và 6 mốc Quả Sao (60 đến 6480 + 1600 Quả Sao), giữ nguyên ưu đãi x2 lần đầu và hỗ trợ cấp bill đầy đủ.",
+      "Dịch vụ nạp Petit Planet (LOGIN) chính hãng bởi 3K — tựa game mô phỏng hành tinh mới của HoYoverse. Đầy đủ Thẻ Tháng Ươm Sao và 6 mốc Quả Sao (60 đến 6480 + 1600 Quả Sao), giữ nguyên ưu đãi x2 lần đầu và hỗ trợ cấp bill đầy đủ.",
     accentColor: "#38BDF8",
     gradientFrom: "#1A3B5C",
     gradientTo: "#0D1528",
@@ -913,7 +913,7 @@ export function createInitialSeedData(): DatabaseState {
     shortDescription:
       "Nạp Luna's Grace, Battle Pass, Box đặc biệt & đủ 6 mốc Philosopher's Stone cho Silver Palace qua LOGIN chính hãng.",
     fullDescription:
-      "Dịch vụ nạp Silver Palace (LOGIN) chính hãng bởi 3KNapGame. Đầy đủ Luna's Grace, Beacon of Truth (BP Thường), Vision of Truth (BP Vip), Grand Opening, Pluzzler's Box, Verity's Box và 6 mốc Philosopher's Stone (60 đến 6480), giữ nguyên ưu đãi x2 lần đầu và hỗ trợ cấp bill đầy đủ.",
+      "Dịch vụ nạp Silver Palace (LOGIN) chính hãng bởi 3K. Đầy đủ Luna's Grace, Beacon of Truth (BP Thường), Vision of Truth (BP Vip), Grand Opening, Pluzzler's Box, Verity's Box và 6 mốc Philosopher's Stone (60 đến 6480), giữ nguyên ưu đãi x2 lần đầu và hỗ trợ cấp bill đầy đủ.",
     accentColor: "#F43F5E",
     gradientFrom: "#3D1C2E",
     gradientTo: "#120D1E",
@@ -3123,7 +3123,7 @@ export function createInitialSeedData(): DatabaseState {
         productCategoryId: "pcat_pgr_login_rc",
         sku: "PGRL-RC-600",
         name: "600 RC",
-        description: "600 Rainbow Cards mốc lớn nhất — tiết kiệm tối đa tại 3KNapGame.",
+        description: "600 Rainbow Cards mốc lớn nhất — tiết kiệm tối đa tại 3K.",
         imageUrl: "/images/games/punishing-gray-raven-login/packs/rc-600.png",
         priceVnd: 1_880_000,
         isAvailable: true,
@@ -4122,7 +4122,7 @@ export function createInitialSeedData(): DatabaseState {
         productCategoryId: "pcat_petit_star",
         sku: "PP-STAR-6480",
         name: "6480 + 1600 Quả Sao",
-        description: "Mốc 6480 + 1600 Quả Sao lớn nhất — tối ưu chi phí quay gacha tại 3KNapGame.",
+        description: "Mốc 6480 + 1600 Quả Sao lớn nhất — tối ưu chi phí quay gacha tại 3K.",
         bonusLabel: "✦ x2 lần đầu in-game",
         imageUrl: "/images/games/petit-planet/packs/star-6480.png",
         priceVnd: 2_040_000,
@@ -4277,7 +4277,7 @@ export function createInitialSeedData(): DatabaseState {
         productCategoryId: "pcat_sp_stone",
         sku: "SP-STONE-6480",
         name: "6480 Philosopher's Stone",
-        description: "Mốc 6480 Philosopher's Stone lớn nhất — tối ưu chi phí quay gacha tại 3KNapGame.",
+        description: "Mốc 6480 Philosopher's Stone lớn nhất — tối ưu chi phí quay gacha tại 3K.",
         bonusLabel: "✦ x2 lần đầu in-game",
         imageUrl: "/images/games/silver-palace/packs/stone-6480.png",
         priceVnd: 1_970_000,
@@ -4453,7 +4453,7 @@ export function createInitialSeedData(): DatabaseState {
       },
       {
         id: "promo_2",
-        title: "Ưu đãi Tân Thủ 3KNapGame – Giảm 5% mọi tựa game",
+        title: "Ưu đãi Tân Thủ 3K – Giảm 5% mọi tựa game",
         subtitle:
           "Nhập mã 3KGAME5 tại giỏ hàng hoặc trang thanh toán. Áp dụng cho cả LOGIN và UID Top-up.",
         badge: "MÃ GIẢM GIÁ",
@@ -4484,7 +4484,7 @@ export function createInitialSeedData(): DatabaseState {
       {
         id: "notif_1",
         userId: null,
-        title: "Chào mừng đến với 3KNapGame!",
+        title: "Chào mừng đến với 3K!",
         message:
           "Nhập mã 3KGAME5 để nhận ưu đãi 5% cho đơn nạp đầu tiên từ 100.000 đ. Chúc bạn gacha nổ vàng!",
         type: "PROMO",
@@ -4511,7 +4511,7 @@ export function createInitialSeedData(): DatabaseState {
         orderCode: "3KGAME-20261126-8421",
         subject: "Yêu cầu gửi ảnh bill nạp gói WuWa",
         message: "Shop cho mình xin ảnh bill giao dịch của đơn 3KGAME-20261126-8421 để lưu lại nhé.",
-        adminReply: "3K đã gửi bill chi tiết qua Facebook của bạn rồi ạ. Cảm ơn bạn đã ủng hộ 3KNapGame!",
+        adminReply: "3K đã gửi bill chi tiết qua Facebook của bạn rồi ạ. Cảm ơn bạn đã ủng hộ 3K!",
         status: "RESOLVED",
         createdAt: new Date(Date.now() - 86400_000).toISOString(),
         updatedAt: new Date(Date.now() - 43200_000).toISOString(),
@@ -4659,7 +4659,7 @@ export function createInitialSeedData(): DatabaseState {
         action: "SYSTEM_INITIALIZED",
         entityType: "SiteSettings",
         entityId: "default",
-        details: { message: "Khởi tạo dữ liệu nền tảng 3KNapGame (26 tựa game)" },
+        details: { message: "Khởi tạo dữ liệu nền tảng 3K (26 tựa game)" },
         createdAt: now,
       },
     ],

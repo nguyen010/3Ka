@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  ArrowUpRight,
   Check,
   Clock,
   Copy,
@@ -30,14 +31,16 @@ interface PersonalIntroHubProps {
 interface SocialCardItem {
   id: string;
   brand: SocialLink["platform"] | "ZALO";
+  avatarUrl: string;
   titleVi: string;
   titleEn: string;
-  handle: string;
+  accountName: string;
   descVi: string;
   descEn: string;
   url: string;
   copyValue?: string;
   borderClass: string;
+  ringClass: string;
 }
 
 export function PersonalIntroHub({ settings }: PersonalIntroHubProps) {
@@ -86,83 +89,97 @@ export function PersonalIntroHub({ settings }: PersonalIntroHubProps) {
 
   const socialCards: SocialCardItem[] = [
     {
-      id: "zalo",
-      brand: "ZALO",
-      titleVi: "Zalo cá nhân",
-      titleEn: "Personal Zalo",
-      handle: CONTACT_3K.zaloPhone,
-      descVi: "Liên hệ đặt lịch cày thuê & trao đổi nhanh nhất",
-      descEn: "Fastest way to book boosting & chat directly",
-      url: CONTACT_3K.zaloUrl,
-      copyValue: CONTACT_3K.zaloPhone,
-      borderClass: "border-[#0068FF]/35 hover:border-[#0068FF]/80",
-    },
-    {
       id: "facebook",
       brand: "FACEBOOK",
+      avatarUrl: "/images/socials/facebook.jpg",
       titleVi: "Facebook cá nhân",
       titleEn: "Personal Facebook",
-      handle: "athoang.663155",
+      accountName: "Bằng Nguyên",
       descVi: "Trang cá nhân chính chủ của 3K",
       descEn: "3K's official personal profile",
       url: findSocialUrl("FACEBOOK", CONTACT_3K.facebookUrl),
-      borderClass: "border-[#1877F2]/35 hover:border-[#1877F2]/80",
+      borderClass: "border-[#1877F2]/35 hover:border-[#1877F2]/85",
+      ringClass: "ring-[#1877F2]/55",
     },
     {
       id: "facebook-page",
       brand: "FACEBOOK_PAGE",
+      avatarUrl: "/images/socials/facebook-page.jpg",
       titleVi: "Facebook Page",
       titleEn: "Facebook Page",
-      handle: "Page 3K",
+      accountName: "3K",
       descVi: "Cập nhật thông báo, lịch cày & bài đăng mới",
       descEn: "Announcements, schedules & latest posts",
       url: findSocialUrl("FACEBOOK_PAGE", CONTACT_3K.facebookPageUrl),
-      borderClass: "border-[#0084FF]/35 hover:border-[#0084FF]/80",
+      borderClass: "border-[#3B82F6]/35 hover:border-[#60A5FA]/85",
+      ringClass: "ring-[#3B82F6]/55",
+    },
+    {
+      id: "zalo",
+      brand: "ZALO",
+      avatarUrl: settings.ownerAvatarUrl || "/images/owner-3k.jpg",
+      titleVi: "Zalo cá nhân",
+      titleEn: "Personal Zalo",
+      accountName: CONTACT_3K.zaloPhone,
+      descVi: "Nhắn trực tiếp đặt lịch cày thuê nhanh nhất",
+      descEn: "Fastest way to book boosting & chat directly",
+      url: CONTACT_3K.zaloUrl,
+      copyValue: CONTACT_3K.zaloPhone,
+      borderClass: "border-[#0068FF]/35 hover:border-[#0068FF]/85",
+      ringClass: "ring-[#0068FF]/55",
     },
     {
       id: "instagram",
       brand: "INSTAGRAM",
+      avatarUrl: "/images/socials/instagram.jpg",
       titleVi: "Instagram",
       titleEn: "Instagram",
-      handle: `@${CONTACT_3K.instagramHandle}`,
+      accountName: `Three K · @${CONTACT_3K.instagramHandle}`,
       descVi: "Khoảnh khắc game & cập nhật hàng ngày",
       descEn: "Gaming highlights & daily updates",
       url: findSocialUrl("INSTAGRAM", CONTACT_3K.instagramUrl),
-      borderClass: "border-[#E1306C]/35 hover:border-[#E1306C]/80",
-    },
-    {
-      id: "discord",
-      brand: "DISCORD",
-      titleVi: "Discord Server",
-      titleEn: "Discord Server",
-      handle: "3K Community",
-      descVi: "Giao lưu, hỏi đáp & theo dõi tiến độ cày",
-      descEn: "Hang out, ask questions & track progress",
-      url: findSocialUrl("DISCORD", CONTACT_3K.discordUrl),
-      borderClass: "border-[#5865F2]/35 hover:border-[#5865F2]/80",
+      borderClass: "border-[#E1306C]/35 hover:border-[#E1306C]/85",
+      ringClass: "ring-[#E1306C]/55",
     },
     {
       id: "tiktok",
       brand: "TIKTOK",
+      avatarUrl: "/images/socials/tiktok.jpg",
       titleVi: "TikTok",
       titleEn: "TikTok",
-      handle: `@${CONTACT_3K.tiktokUid}`,
+      accountName: `3K · @${CONTACT_3K.tiktokUid}`,
       descVi: "Clip ngắn Gacha, showcase & giải trí",
       descEn: "Short Gacha clips, showcases & fun edits",
       url: findSocialUrl("TIKTOK", CONTACT_3K.tiktokUrl),
       copyValue: CONTACT_3K.tiktokUid,
-      borderClass: "border-[#FF0050]/35 hover:border-[#FF0050]/80",
+      borderClass: "border-[#FF0050]/35 hover:border-[#FF0050]/85",
+      ringClass: "ring-[#FF0050]/55",
+    },
+    {
+      id: "discord",
+      brand: "DISCORD",
+      avatarUrl: "/images/socials/discord.png",
+      titleVi: "Discord Server",
+      titleEn: "Discord Server",
+      accountName: "Aurelia",
+      descVi: "Cộng đồng giao lưu, hỏi đáp & báo tiến độ",
+      descEn: "Community hangout, Q&A & progress updates",
+      url: findSocialUrl("DISCORD", CONTACT_3K.discordUrl),
+      borderClass: "border-[#5865F2]/35 hover:border-[#5865F2]/85",
+      ringClass: "ring-[#5865F2]/55",
     },
     {
       id: "youtube",
       brand: "YOUTUBE",
+      avatarUrl: "/images/socials/youtube.jpg",
       titleVi: "YouTube",
       titleEn: "YouTube",
-      handle: "@3Kneh",
+      accountName: "3K · @3Kneh",
       descVi: "Video gameplay, hướng dẫn & lưu trữ",
       descEn: "Gameplay videos, guides & archives",
       url: findSocialUrl("YOUTUBE", CONTACT_3K.youtubeUrl),
-      borderClass: "border-[#FF0000]/35 hover:border-[#FF0000]/80",
+      borderClass: "border-[#FF0000]/35 hover:border-[#FF0000]/85",
+      ringClass: "ring-[#FF0000]/55",
     },
   ];
 
@@ -317,7 +334,9 @@ export function PersonalIntroHub({ settings }: PersonalIntroHubProps) {
                 className="k3-press mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-4 py-2.5 text-xs font-semibold text-[#140C00] shadow-md hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
               >
                 <QrCode className="h-4 w-4" aria-hidden="true" />
-                {isEn ? "Donate via WeScan / Bank" : "Donate qua WeScan / Ngân hàng"}
+                {isEn
+                  ? "Donate via WeScan / Bank"
+                  : "Donate qua WeScan / Ngân hàng"}
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -351,7 +370,7 @@ export function PersonalIntroHub({ settings }: PersonalIntroHubProps) {
         </div>
       </section>
 
-      {/* SECTION 2: OFFICIAL SOCIAL LINKS & CONTACT HUB */}
+      {/* SECTION 2: OFFICIAL SOCIAL LINKS & CONTACT HUB (WITH REAL PROFILE AVATARS) */}
       <section id="lien-he" className="scroll-mt-20">
         <div className="k3-glass rounded-3xl p-5 sm:p-8">
           <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -364,8 +383,8 @@ export function PersonalIntroHub({ settings }: PersonalIntroHubProps) {
               </h2>
               <p className="mt-1.5 text-sm text-[#A5A0B8]">
                 {isEn
-                  ? "Connect with 3K directly via any of the verified platforms below."
-                  : "Tất cả tài khoản cá nhân, Facebook Page và cộng đồng chính thức của 3K."}
+                  ? "Tap any avatar or card below to open 3K's verified profile directly."
+                  : "Bấm trực tiếp vào ảnh đại diện hoặc thẻ bên dưới để mở thẳng trang chính chủ của 3K."}
               </p>
             </div>
           </div>
@@ -374,29 +393,50 @@ export function PersonalIntroHub({ settings }: PersonalIntroHubProps) {
             {socialCards.map((item) => (
               <div
                 key={item.id}
-                className={`k3-glass-hover flex items-center justify-between gap-3 rounded-2xl border bg-[#100D25]/90 p-4 ${item.borderClass}`}
+                className={`k3-glass-hover group relative flex items-center justify-between gap-3 rounded-2xl border bg-[#100D25]/92 p-3.5 sm:p-4 ${item.borderClass}`}
               >
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-w-0 flex-1 items-center gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C084FC]"
+                  className="flex min-w-0 flex-1 items-center gap-3.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C084FC]"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05]">
-                    <BrandAppLogo brand={item.brand} size={26} />
+                  {/* Real Account Avatar + Corner Platform Badge */}
+                  <div className="relative shrink-0">
+                    <div
+                      className={`h-14 w-14 overflow-hidden rounded-full bg-[#17132F] ring-2 transition-transform duration-300 group-hover:scale-105 ${item.ringClass}`}
+                    >
+                      <img
+                        src={withBasePath(item.avatarUrl)}
+                        alt={`${isEn ? item.titleEn : item.titleVi} – ${item.accountName}`}
+                        width={56}
+                        height={56}
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <span className="absolute -right-0.5 -bottom-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#100D25] bg-[#100D25] shadow-md">
+                      <BrandAppLogo
+                        brand={item.brand}
+                        size={18}
+                        className="rounded-full"
+                      />
+                    </span>
                   </div>
+
+                  {/* Account Info */}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <p className="font-heading truncate text-sm font-semibold text-white">
+                      <p className="font-heading truncate text-sm font-semibold text-white group-hover:text-[#E9D5FF]">
                         {isEn ? item.titleEn : item.titleVi}
                       </p>
-                      <ExternalLink
-                        className="h-3.5 w-3.5 shrink-0 text-[#A5A0B8]"
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 shrink-0 text-[#A5A0B8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="font-tech truncate text-xs font-medium text-[#C084FC]">
-                      {item.handle}
+                    <p className="font-tech truncate text-xs font-semibold text-[#C084FC]">
+                      {item.accountName}
                     </p>
                     <p className="mt-0.5 line-clamp-1 text-[11px] text-[#A5A0B8]">
                       {isEn ? item.descEn : item.descVi}
@@ -416,10 +456,14 @@ export function PersonalIntroHub({ settings }: PersonalIntroHubProps) {
                     }
                     className="k3-press flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-[#D4CEE6] hover:border-[#C084FC]/60 hover:bg-[#8B5CF6]/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C084FC]"
                     aria-label={
-                      isEn ? `Copy ${item.handle}` : `Sao chép ${item.handle}`
+                      isEn
+                        ? `Copy ${item.accountName}`
+                        : `Sao chép ${item.accountName}`
                     }
                     title={
-                      isEn ? `Copy ${item.handle}` : `Sao chép ${item.handle}`
+                      isEn
+                        ? `Copy ${item.accountName}`
+                        : `Sao chép ${item.accountName}`
                     }
                   >
                     {copiedId === item.id ? (

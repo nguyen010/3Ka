@@ -12,7 +12,7 @@ export type BrandKey =
 const BRAND_SRC: Record<BrandKey, { src: string; alt: string }> = {
   ZALO: { src: "/images/brands/zalo.png", alt: "Zalo" },
   FACEBOOK: { src: "/images/brands/facebook.png", alt: "Facebook" },
-  FACEBOOK_PAGE: { src: "/images/brands/facebook-page.png", alt: "Page" },
+  FACEBOOK_PAGE: { src: "/images/brands/facebook.png", alt: "Facebook Page" },
   DISCORD: { src: "/images/brands/discord.png", alt: "Discord" },
   TIKTOK: { src: "/images/brands/tiktok.png", alt: "TikTok" },
   YOUTUBE: { src: "/images/brands/youtube.png", alt: "YouTube" },
