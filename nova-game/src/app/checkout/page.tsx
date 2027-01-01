@@ -1,5 +1,12 @@
-﻿import { redirect } from "next/navigation";
+﻿"use client";
 
-export default function CheckoutRedirectPage() {
-  redirect("/");
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+export default function CheckoutPage() {
+  const router = useRouter();
+  useEffect(() => {
+    router.replace("/cart");
+  }, [router]);
+  return null;
 }

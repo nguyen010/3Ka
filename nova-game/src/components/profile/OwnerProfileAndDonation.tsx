@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Heart,
   QrCode,
@@ -9,36 +10,16 @@ import {
   X,
   Gamepad2,
   Compass,
+  Clock,
+  MessageCircle,
+  Swords,
 } from "lucide-react";
-import type { SiteSettings, SocialLink } from "@/types";
-import { CONTACT_3K } from "@/config/contact";
-import { BrandAppLogo } from "@/components/common/BrandAppLogo";
+import type { SiteSettings } from "@/types";
 import { useAuthStore } from "@/hooks/useAuthStore";
 import { withBasePath } from "@/lib/asset";
 
 interface OwnerProfileAndDonationProps {
   settings: SiteSettings;
-}
-
-function SocialBrandIcon({ platform }: { platform: SocialLink["platform"] }) {
-  return <BrandAppLogo brand={platform} size={18} />;
-}
-
-function SocialBadgeStyle(platform: SocialLink["platform"]) {
-  switch (platform) {
-    case "FACEBOOK":
-      return "border-[#1877F2]/35 bg-[#1877F2]/10 hover:border-[#1877F2]/75 hover:bg-[#1877F2]/20 text-white";
-    case "FACEBOOK_PAGE":
-      return "border-[#0084FF]/35 bg-[#0084FF]/10 hover:border-[#0084FF]/75 hover:bg-[#0084FF]/20 text-white";
-    case "YOUTUBE":
-      return "border-[#FF0000]/35 bg-[#FF0000]/10 hover:border-[#FF0000]/75 hover:bg-[#FF0000]/20 text-white";
-    case "DISCORD":
-      return "border-[#5865F2]/35 bg-[#5865F2]/12 hover:border-[#5865F2]/75 hover:bg-[#5865F2]/22 text-white";
-    case "TIKTOK":
-      return "border-[#FF0050]/35 bg-[#FF0050]/10 hover:border-[#FF0050]/75 hover:bg-[#FF0050]/20 text-white";
-    case "INSTAGRAM":
-      return "border-[#E1306C]/40 bg-[#E1306C]/12 hover:border-[#E1306C]/80 hover:bg-[#E1306C]/22 text-white";
-  }
 }
 
 export function OwnerProfileAndDonation({
@@ -140,38 +121,30 @@ export function OwnerProfileAndDonation({
                 </p>
               </div>
 
-              {/* Social Links with Official Brand Logos */}
-              <div className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-5 sm:justify-start sm:gap-2.5">
+              {/* Support Hours + Quick Jump Actions */}
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5 sm:justify-start">
                 <a
-                  href={CONTACT_3K.zaloUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#0068FF]/45 bg-[#0068FF]/15 px-3 py-2 text-xs font-medium text-white transition-colors hover:border-[#0068FF]/85 hover:bg-[#0068FF]/25 sm:px-3.5"
+                  href="#lien-he"
+                  className="k3-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
                 >
-                  <BrandAppLogo brand="ZALO" size={18} />
-                  <span>Zalo: {CONTACT_3K.zaloPhone}</span>
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {isEn ? "Official social channels" : "Kênh liên hệ MXH"}
+                  </span>
                 </a>
-                {settings.socialLinks
-                  .filter((s) => s.isActive)
-                  .sort((a, b) => a.sortOrder - b.sortOrder)
-                  .map((s) => (
-                    <a
-                      key={s.id}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-colors sm:px-3.5 ${SocialBadgeStyle(
-                        s.platform
-                      )}`}
-                    >
-                      <SocialBrandIcon platform={s.platform} />
-                      <span>
-                        {s.platform === "TIKTOK"
-                          ? `TikTok: ${CONTACT_3K.tiktokUid}`
-                          : s.label}
-                      </span>
-                    </a>
-                  ))}
+                <Link
+                  href="/cay-thue"
+                  className="k3-btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium sm:text-sm"
+                >
+                  <Swords className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+                  <span>{isEn ? "Game boosting" : "Cày thuê game"}</span>
+                </Link>
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#100D25]/85 px-3 py-2 text-xs text-[#C7C1D9]">
+                  <Clock className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />
+                  <span>
+                    {isEn ? "08:00 – 02:00 daily" : settings.supportHours}
+                  </span>
+                </span>
               </div>
             </div>
           </div>
