@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
       const gameId = generateId("game");
       const fallbackDesc =
         parsed.data.shortDescription?.trim() ||
-        `Dịch vụ nạp ${parsed.data.name} (${parsed.data.topUpType}) chính hãng tại 3KNapGame.`;
+        `Dịch vụ nạp ${parsed.data.name} (${parsed.data.topUpType}) chính hãng tại 3K.`;
 
       newGame = {
         id: gameId,

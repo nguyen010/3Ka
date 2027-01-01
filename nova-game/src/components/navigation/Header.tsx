@@ -55,8 +55,8 @@ export function Header({ games }: HeaderProps) {
     if (pathname === "/") {
       document.title =
         language === "en"
-          ? "3KNapGame | Multi-game official top-up store"
-          : "3KNapGame | Nền tảng nạp đa tựa game chuyên nghiệp";
+          ? "3K | Multi-game official top-up store"
+          : "3K | Nền tảng nạp đa tựa game chuyên nghiệp";
     }
   }, [language, pathname]);
 
@@ -114,14 +114,14 @@ export function Header({ games }: HeaderProps) {
               <div className="h-9 w-9 overflow-hidden rounded-xl border border-[#C084FC]/60 bg-[#120D24] shadow-[0_0_16px_-2px_rgba(168,85,247,0.55)] transition-transform duration-200 group-hover:scale-105">
                 <img
                   src="/images/brand-hsin-chibi.png"
-                  alt="3KNapGame Chibi Hsin"
+                  alt="3K Chibi Hsin"
                   width={36}
                   height={36}
                   className="h-full w-full object-cover"
                 />
               </div>
               <span className="font-tech whitespace-nowrap text-[16px] font-bold tracking-tight text-white sm:text-lg">
-                3K<span className="text-[#C084FC]">NapGame</span>
+                3K
               </span>
             </Link>
 

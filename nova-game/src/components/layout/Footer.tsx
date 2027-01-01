@@ -19,7 +19,7 @@ const POLICIES_VI: Record<
   { title: string; bullets: string[] }
 > = {
   terms: {
-    title: "Hướng dẫn đặt nạp – 3KNapGame",
+    title: "Hướng dẫn đặt nạp – 3K",
     bullets: [
       "Website dùng để xem bảng giá và thêm các gói bạn muốn mua vào giỏ hàng để tự động tính tổng tiền.",
       `Sau khi chọn xong, hãy chụp màn hình giỏ hàng hoặc sao chép danh sách gửi trực tiếp cho 3K qua Zalo (${CONTACT_3K.zaloPhone}), Facebook, Discord Server hoặc TikTok (${CONTACT_3K.tiktokUid}).`,
@@ -27,7 +27,7 @@ const POLICIES_VI: Record<
     ],
   },
   privacy: {
-    title: "Chính sách bảo mật – 3KNapGame",
+    title: "Chính sách bảo mật – 3K",
     bullets: [
       "Website không yêu cầu đăng nhập tài khoản và không thu thập hay lưu trữ thông tin đăng nhập game của khách hàng.",
       "Với các đơn nạp LOGIN, 3K chỉ trao đổi trực tiếp 1-1 qua kênh liên hệ chính chủ và ưu tiên xác thực OTP khi vào nạp.",
@@ -35,7 +35,7 @@ const POLICIES_VI: Record<
     ],
   },
   refund: {
-    title: "Chính sách hoàn tiền – 3KNapGame",
+    title: "Chính sách hoàn tiền – 3K",
     bullets: [
       "Hoàn tiền 100% nếu gói nạp chưa được xử lý hoặc phát sinh sự cố từ phía kênh nạp.",
       "Với đơn nạp UID đã chuyển thành công vào đúng UID khách hàng cung cấp, giao dịch không thể hoàn tác theo quy định nhà phát hành.",
@@ -49,7 +49,7 @@ const POLICIES_EN: Record<
   { title: string; bullets: string[] }
 > = {
   terms: {
-    title: "How to Order – 3KNapGame",
+    title: "How to Order – 3K",
     bullets: [
       "Use this website to browse up-to-date prices and add packs to your cart to automatically calculate the total.",
       `Once ready, take a screenshot of your cart or copy the order list and send it directly to 3K via Zalo (${CONTACT_3K.zaloPhone}), Facebook, Discord Server, or TikTok (${CONTACT_3K.tiktokUid}).`,
@@ -57,7 +57,7 @@ const POLICIES_EN: Record<
     ],
   },
   privacy: {
-    title: "Privacy Policy – 3KNapGame",
+    title: "Privacy Policy – 3K",
     bullets: [
       "This website does not require user login and never collects or stores your game account credentials.",
       "For LOGIN top-ups, 3K communicates strictly 1-on-1 via official channels and prioritizes OTP verification during fulfillment.",
@@ -65,7 +65,7 @@ const POLICIES_EN: Record<
     ],
   },
   refund: {
-    title: "Refund Policy – 3KNapGame",
+    title: "Refund Policy – 3K",
     bullets: [
       "100% refund if your order has not yet been processed or encounters an issue on the top-up channel.",
       "For UID top-ups already delivered to the exact UID you provided, transactions cannot be reversed per publisher policy.",
@@ -81,7 +81,7 @@ export function Footer({ settings }: FooterProps) {
   const policies = isEn ? POLICIES_EN : POLICIES_VI;
 
   const footerDesc = isEn
-    ? "3KNapGame is a trusted multi-game top-up and boosting platform for gamers. Transparent pricing, safe official processing, strict account security, and dedicated daily 1-on-1 support."
+    ? "3K is a trusted multi-game top-up and boosting platform for gamers. Transparent pricing, safe official processing, strict account security, and dedicated daily 1-on-1 support."
     : settings.footerDescription;
 
   const supportHours = isEn ? "08:00 – 02:00 daily" : settings.supportHours;
@@ -96,14 +96,14 @@ export function Footer({ settings }: FooterProps) {
               <div className="h-10 w-10 overflow-hidden rounded-xl border border-[#C084FC]/60 bg-[#120D24] shadow-[0_0_20px_rgba(139,92,246,0.45)] transition-transform duration-200 group-hover:scale-105">
                 <img
                   src="/images/brand-hsin-chibi.png"
-                  alt="3KNapGame Chibi Hsin"
+                  alt="3K Chibi Hsin"
                   width={40}
                   height={40}
                   className="h-full w-full object-cover"
                 />
               </div>
               <span className="font-tech text-xl font-bold tracking-tight text-white">
-                3K<span className="text-[#C084FC]">NapGame</span>
+                3K
               </span>
             </Link>
             <p className="text-sm font-normal leading-relaxed text-[#A5A0B8]">
@@ -260,12 +260,12 @@ export function Footer({ settings }: FooterProps) {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center text-xs text-[#A5A0B8] sm:mt-12 sm:flex-row sm:text-left">
           <p>
-            © {new Date().getFullYear()} 3KNapGame · 3K Gaming Services. All rights
+            © {new Date().getFullYear()} 3K · 3K Gaming Services. All rights
             reserved.
           </p>
           <p className="text-[#A5A0B8]/80">
             {isEn
-              ? "3KNapGame Edition · Reference top-up prices in Vietnamese Dong (VND)"
+              ? "3K Edition · Reference top-up prices in Vietnamese Dong (VND)"
               : "Space Fantasy Purple Edition · Bảng giá tham khảo bằng Việt Nam Đồng (VND)"}
           </p>
         </div>

@@ -18,14 +18,14 @@ export const fetchCache = "force-no-store";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "3KNapGame | Nền tảng nạp đa tựa game chuyên nghiệp",
-    template: "%s | 3KNapGame",
+    default: "3K | Nền tảng nạp đa tựa game chuyên nghiệp",
+    template: "%s | 3K",
   },
   description:
-    "3KNapGame – Nạp game nhanh chóng, an toàn và giá tốt nhất. Hỗ trợ Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE qua LOGIN & UID chính hãng bởi 3K Gaming Services.",
+    "3K – Nạp game nhanh chóng, an toàn và giá tốt nhất. Hỗ trợ Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE qua LOGIN & UID chính hãng bởi 3K Gaming Services.",
   keywords: [
-    "3KNapGame",
-    "3knapgame",
+    "3K",
+    "3K Gaming",
     "nạp game",
     "nạp Wuthering Waves",
     "nạp Genshin Impact",
@@ -45,11 +45,11 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "3KNapGame – Nạp game nhanh chóng, An toàn, Giá tốt nhất",
+    title: "3K – Nạp game nhanh chóng, An toàn, Giá tốt nhất",
     description:
-      "3KNapGame – Nền tảng nạp đa tựa game Space Fantasy Purple dành cho cộng đồng game thủ Việt.",
+      "3K – Nền tảng nạp đa tựa game Space Fantasy Purple dành cho cộng đồng game thủ Việt.",
     url: SITE_URL,
-    siteName: "3KNapGame",
+    siteName: "3K",
     type: "website",
     locale: "vi_VN",
   },

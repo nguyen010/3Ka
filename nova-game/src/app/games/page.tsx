@@ -9,7 +9,7 @@ export const fetchCache = "force-no-store";
 export const metadata: Metadata = {
   title: "Danh Sách Game Nạp Chính Hãng",
   description:
-    "Tìm kiếm và chọn tựa game nạp LOGIN hoặc UID tại 3KNapGame: Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE...",
+    "Tìm kiếm và chọn tựa game nạp LOGIN hoặc UID tại 3K: Wuthering Waves, Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, PGR, NIKKE...",
 };
 
 export default async function GamesCatalogPage() {

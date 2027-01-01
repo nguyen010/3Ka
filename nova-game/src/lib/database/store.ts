@@ -64,22 +64,36 @@ export function getDb(): DatabaseState {
             dirty = true;
           }
         }
-        if (parsed.settings.siteName === "3K Game") {
-          parsed.settings.siteName = "3KNapGame";
+        if (
+          parsed.settings.siteName === "3K Game" ||
+          parsed.settings.siteName === "3KNapGame"
+        ) {
+          parsed.settings.siteName = "3K";
           dirty = true;
         }
-        if (parsed.settings.heroTitle === "3K Game") {
-          parsed.settings.heroTitle = "3KNapGame";
+        if (
+          parsed.settings.heroTitle === "3K Game" ||
+          parsed.settings.heroTitle === "3KNapGame"
+        ) {
+          parsed.settings.heroTitle = "3K";
           dirty = true;
         }
-        if (parsed.settings.footerDescription?.includes("3K Game")) {
-          parsed.settings.footerDescription =
-            parsed.settings.footerDescription.replaceAll("3K Game", "3KNapGame");
+        if (
+          parsed.settings.footerDescription?.includes("3K Game") ||
+          parsed.settings.footerDescription?.includes("3KNapGame")
+        ) {
+          parsed.settings.footerDescription = parsed.settings.footerDescription
+            .replaceAll("3KNapGame", "3K")
+            .replaceAll("3K Game", "3K");
           dirty = true;
         }
-        if (parsed.settings.announcementText?.includes("3K Game")) {
-          parsed.settings.announcementText =
-            parsed.settings.announcementText.replaceAll("3K Game", "3KNapGame");
+        if (
+          parsed.settings.announcementText?.includes("3K Game") ||
+          parsed.settings.announcementText?.includes("3KNapGame")
+        ) {
+          parsed.settings.announcementText = parsed.settings.announcementText
+            .replaceAll("3KNapGame", "3K")
+            .replaceAll("3K Game", "3K");
           dirty = true;
         }
         if (dirty) saveDb(parsed);

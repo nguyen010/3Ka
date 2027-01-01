@@ -333,7 +333,7 @@ export function AdminDashboardClient() {
       });
       if (res.ok) {
         pushToast({
-          title: "Đã lưu cấu hình 3KNapGame",
+          title: "Đã lưu cấu hình 3K",
           description: "Trang chủ, hồ sơ 3K, QR Donate & thanh toán đã được cập nhật.",
           variant: "success",
         });
@@ -392,7 +392,7 @@ export function AdminDashboardClient() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-[#A5A0B8]">
-        Đang kiểm tra phiên quản trị 3KNapGame...
+        Đang kiểm tra phiên quản trị 3K...
       </div>
     );
   }
@@ -409,7 +409,7 @@ export function AdminDashboardClient() {
               Đăng Nhập Quản Trị
             </h1>
             <p className="mt-1.5 text-xs text-[#A5A0B8]">
-              Khu vực riêng tư dành cho chủ shop 3KNapGame.
+              Khu vực riêng tư dành cho chủ shop 3K.
             </p>
           </div>
 
@@ -484,7 +484,7 @@ export function AdminDashboardClient() {
       <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold tracking-[0.22em] text-[#EC4899] uppercase">
-            ✦ 3KNAPGAME COMMAND CENTER
+            ✦ 3K COMMAND CENTER
           </span>
           <h1 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
             Bảng Điều Khiển Quản Trị
